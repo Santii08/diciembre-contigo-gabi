@@ -1,7 +1,7 @@
 export const HERO_CONTENT = {
   title: 'Diciembre contigo, Gabi ♡',
   subtitle:
-    'Preparé algo para ti. No son grandes regalos ni cosas extraordinarias. Son pequeños pedacitos de cariño, uno para cada día, hasta que llegue la Navidad. Espero que disfrutes descubrirlos tanto como yo disfruté prepararlos.',
+    'Preparé algo para ti, te hice mi propio calendario de adviento, cada día te espera algo bonito que hice con todo mi cariño por ti. Son pequeños pedacitos de amor, uno para cada día, hasta que llegue la Navidad, en verdad espero que te guste cada uno, así como yo disfruté de hacértelos.',
   cta: 'Descubrir mi calendario',
 }
 
