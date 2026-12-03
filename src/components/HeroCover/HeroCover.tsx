@@ -1,8 +1,10 @@
-import { motion } from 'framer-motion'
-import { CalendarHeart, Gift, Sparkles } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { HERO_CONTENT } from '../../data/messages'
 import { getCountdownToChristmas, TOTAL_DAYS } from '../../utils/dateUtils'
+import { soundEngine } from '../../utils/sound'
+import { ChristmasClock } from './ChristmasClock'
+import { ChristmasScene } from './ChristmasScene'
 
 interface HeroCoverProps {
   completedCount: number
@@ -11,6 +13,8 @@ interface HeroCoverProps {
 
 export function HeroCover({ completedCount, onDiscover }: HeroCoverProps) {
   const [countdown, setCountdown] = useState(() => getCountdownToChristmas())
+  const [isOpening, setIsOpening] = useState(false)
+  const prefersReduced = useReducedMotion()
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -19,191 +23,249 @@ export function HeroCover({ completedCount, onDiscover }: HeroCoverProps) {
     return () => window.clearInterval(id)
   }, [])
 
-  return (
-    <section className="relative z-10 flex min-h-[100dvh] flex-col items-center justify-center px-4 py-12 sm:px-6">
-      <div className="paper-card relative w-full max-w-3xl overflow-clip rounded-[2rem] border border-dorado/40 px-6 py-10 text-center shadow-[0_24px_70px_-20px_rgba(118,45,69,0.24)] sm:px-12 sm:py-14">
-        {/* Delicate gold inner border */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-dorado/25"
-        />
+  const handleDiscoverClick = () => {
+    if (isOpening) return
+    setIsOpening(true)
+    soundEngine.playOpenGift()
+    const delay = prefersReduced ? 200 : 980
+    window.setTimeout(() => {
+      onDiscover()
+    }, delay)
+  }
 
-        {/* Delicate Christmas Tree with Lights */}
-        <div className="relative mx-auto mb-5 flex items-center justify-center gap-6">
+  const progressPct = Math.round((completedCount / TOTAL_DAYS) * 100)
+
+  return (
+    <motion.section
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+      animate={
+        isOpening
+          ? { opacity: 0, scale: prefersReduced ? 1 : 1.02 }
+          : { opacity: 1, scale: 1 }
+      }
+      transition={{
+        duration: isOpening ? (prefersReduced ? 0.2 : 0.45) : 0.55,
+        delay: isOpening ? (prefersReduced ? 0 : 0.52) : 0,
+        ease: 'easeOut',
+      }}
+      className="relative z-10 flex min-h-[100dvh] flex-col items-center justify-center px-4 py-6 sm:px-8 sm:py-8"
+    >
+      {/* Subtle outer editorial double-hairline frame around the page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-3 hidden rounded-[1.5rem] border border-dorado/25 sm:inset-5 sm:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-5 hidden rounded-[1.15rem] border border-rosa/45 md:inset-7 md:block"
+      />
+
+      <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center text-center">
+        {/* 1. Upper Illustrated Christmas Scene */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: 'easeOut' }}
+          className="w-full"
+        >
+          <ChristmasScene isOpening={isOpening} />
+        </motion.div>
+
+        {/* 2. Printed Editorial Special Edition Stamp */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.12 }}
+          className="mt-1 inline-flex items-center gap-2 border-y border-dorado/55 bg-blanco/65 px-3.5 py-1 sm:gap-2.5 sm:px-4 sm:py-1.5"
+        >
+          <svg viewBox="0 0 12 12" className="h-2 w-2 shrink-0 text-dorado-dark sm:h-2.5 sm:w-2.5" aria-hidden="true">
+            <path d="M6 0.5 L7.4 4.6 L11.5 6 L7.4 7.4 L6 11.5 L4.6 7.4 L0.5 6 L4.6 4.6 Z" fill="currentColor" />
+          </svg>
+          <span className="text-[9.5px] font-semibold tracking-[0.15em] whitespace-nowrap text-vino uppercase sm:text-[11px] sm:tracking-[0.22em]">
+            Edición especial · 3 al 24 de diciembre
+          </span>
+          <svg viewBox="0 0 12 12" className="h-2 w-2 shrink-0 text-dorado-dark sm:h-2.5 sm:w-2.5" aria-hidden="true">
+            <path d="M6 0.5 L7.4 4.6 L11.5 6 L7.4 7.4 L6 11.5 L4.6 7.4 L0.5 6 L4.6 4.6 Z" fill="currentColor" />
+          </svg>
+        </motion.div>
+
+        {/* 3. Hero Editorial Title */}
+        <motion.h1
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.22 }}
+          className="font-display mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[2.15rem] leading-[1.12] font-semibold tracking-tight text-vino sm:text-5xl md:text-[3.2rem]"
+        >
+          <span>Diciembre</span>
+          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+            <span className="font-letter text-[1.08em] font-semibold italic text-vino-dark">
+              contigo, Gabi
+            </span>
+            <span className="inline-flex items-center" aria-label="corazón">
+              <svg
+                viewBox="0 0 32 30"
+                className="h-6 w-6 text-vino sm:h-8 sm:w-8"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 27.5 C16 27.5 3.5 19.2 3.5 10.6 C3.5 6 7 2.8 11.2 2.8 C13.6 2.8 15.2 4.1 16 5.6 C16.8 4.1 18.4 2.8 20.8 2.8 C25 2.8 28.5 6 28.5 10.6 C28.5 19.2 16 27.5 16 27.5 Z"
+                  fill="#EFCFD4"
+                  fillOpacity="0.65"
+                  stroke="#792D47"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M9.5 8.5 C10.3 7.2 11.8 6.6 13 6.8"
+                  stroke="#D9B77E"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </span>
+        </motion.h1>
+
+        {/* Subtle ornamental divider */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, scaleX: 0.7 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          aria-hidden="true"
+          className="mt-2.5 flex items-center justify-center gap-3 text-dorado-dark"
+        >
+          <span className="h-px w-12 bg-gradient-to-r from-transparent to-dorado" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-dorado" />
+          <span className="h-px w-12 bg-gradient-to-l from-transparent to-dorado" />
+        </motion.div>
+
+        {/* 4. Dedication Letter Note Card (slightly asymmetric crafted feel) */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.32 }}
+          className="paper-artisan relative mt-4 w-full max-w-[34rem] rounded-xl border border-dorado/50 px-6 py-5 shadow-[0_18px_38px_-22px_rgba(121,45,71,0.32),0_3px_10px_-4px_rgba(121,45,71,0.08)] sm:px-9 sm:py-6 md:-rotate-[0.45deg]"
+        >
+          {/* Blind-debossed inner stationery border */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-2 rounded-lg border border-rosa/60"
+          />
+
+          {/* Pressed-tulip corner ornament on top right of the note */}
           <svg
-            className="h-36 w-32 drop-shadow-sm sm:h-44 sm:w-36"
-            viewBox="0 0 160 190"
+            viewBox="0 0 48 48"
+            className="pointer-events-none absolute top-2.5 right-2.5 h-10 w-10 opacity-85"
             fill="none"
-            role="img"
-            aria-label="Árbol de Navidad delicado con luces doradas"
+            aria-hidden="true"
           >
-            {/* Star on top */}
-            <path
-              d="M80 10 L84.5 21 L96 22 L87 29.5 L89.5 41 L80 35 L70.5 41 L73 29.5 L64 22 L75.5 21 Z"
-              fill="#D6B16D"
-              className="animate-twinkle origin-center"
-            />
-            {/* Tree tiers */}
-            <path
-              d="M80 34 L46 82 L114 82 Z"
-              fill="#762D45"
-              fillOpacity="0.92"
-              stroke="#D6B16D"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M80 62 L34 120 L126 120 Z"
-              fill="#762D45"
-              fillOpacity="0.86"
-              stroke="#D6B16D"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M80 94 L24 156 L136 156 Z"
-              fill="#762D45"
-              fillOpacity="0.82"
-              stroke="#D6B16D"
-              strokeWidth="1.2"
-            />
-            {/* Trunk */}
-            <rect x="70" y="156" width="20" height="20" rx="3" fill="#B18A44" />
-            {/* Garlands */}
-            <path
-              d="M54 74 Q80 86 106 74"
-              stroke="#EBD19E"
-              strokeWidth="1.4"
-              strokeDasharray="3 3"
-              fill="none"
-            />
-            <path
-              d="M42 110 Q80 126 118 110"
-              stroke="#EBD19E"
-              strokeWidth="1.4"
-              strokeDasharray="3 3"
-              fill="none"
-            />
-            <path
-              d="M32 145 Q80 162 128 145"
-              stroke="#EBD19E"
-              strokeWidth="1.4"
-              strokeDasharray="3 3"
-              fill="none"
-            />
-            {/* Lights & Hearts */}
-            {[
-              { cx: 78, cy: 62, c: '#F5DCE2', d: '0s' },
-              { cx: 64, cy: 96, c: '#D6B16D', d: '0.5s' },
-              { cx: 95, cy: 102, c: '#E8B9C4', d: '1s' },
-              { cx: 52, cy: 136, c: '#D6B16D', d: '0.3s' },
-              { cx: 82, cy: 130, c: '#FFFCF8', d: '0.9s' },
-              { cx: 108, cy: 140, c: '#E8B9C4', d: '1.3s' },
-            ].map((light, idx) => (
-              <circle
-                key={idx}
-                cx={light.cx}
-                cy={light.cy}
-                r="4"
-                fill={light.c}
-                className="animate-twinkle"
-                style={{ animationDelay: light.d }}
-              />
-            ))}
+            <path d="M12 38 C18 28, 23 21, 29 14" stroke="#456556" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M18 32 C12 29, 10 24, 13 21 C16 23, 17 27, 18 32 Z" fill="#456556" fillOpacity="0.4" />
+            <path d="M29 14 C22 17, 20 11, 24 7 C27 9, 28 11, 29 14 Z" fill="#EFCFD4" stroke="#792D47" strokeWidth="1" />
+            <path d="M29 14 C36 16, 37 10, 33 6 C30 8, 29 11, 29 14 Z" fill="#792D47" fillOpacity="0.65" />
+            <circle cx="38" cy="20" r="1.4" fill="#D9B77E" />
           </svg>
 
-          {/* Central Gift Box */}
-          <motion.div
-            whileHover={{ y: -4, scale: 1.03 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-            className="animate-float-slow relative flex h-28 w-28 flex-col items-center justify-center rounded-2xl border border-dorado/50 bg-gradient-to-br from-rosa-suave via-blanco to-rosa/40 shadow-lg sm:h-32 sm:w-32"
-          >
-            <div className="absolute inset-y-0 left-1/2 w-3 -translate-x-1/2 bg-vino/85" />
-            <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 bg-vino/85" />
-            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-dorado bg-blanco shadow-md">
-              <Gift className="h-6 w-6 text-vino" aria-hidden="true" />
-            </div>
-            <span className="relative z-10 mt-1 rounded-full bg-vino px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-crema uppercase">
-              Para Gabi
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Eyebrow */}
-        <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-dorado/40 bg-rosa-suave/60 px-3.5 py-1 text-xs font-medium tracking-[0.16em] text-vino uppercase">
-          <Sparkles className="h-3.5 w-3.5 text-dorado-dark" aria-hidden="true" />
-          Edición Especial · 3 al 24 de diciembre
-        </p>
-
-        {/* Main Title */}
-        <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-vino sm:text-5xl">
-          {HERO_CONTENT.title}
-        </h1>
-
-        {/* Romantic Subtitle */}
-        <p className="font-letter mx-auto mt-5 max-w-xl text-xl leading-relaxed text-tinta/90 italic sm:text-2xl">
-          “{HERO_CONTENT.subtitle}”
-        </p>
-
-        {/* Countdown to Christmas */}
-        <div className="mx-auto mt-7 max-w-md rounded-2xl border border-rosa/70 bg-blanco/80 px-4 py-4 shadow-inner">
-          <p className="mb-2.5 text-xs font-medium tracking-[0.15em] text-tinta-suave uppercase">
-            {countdown.reached ? '¡Llegó la Navidad!' : 'Cuenta regresiva para Navidad (Hora Colombia)'}
+          <p className="font-letter relative z-10 mx-auto max-w-[46ch] text-[1.18rem] leading-[1.68] text-tinta italic sm:text-[1.3rem]">
+            “{HERO_CONTENT.subtitle}”
           </p>
-          {countdown.reached ? (
-            <p className="font-display text-xl font-semibold text-vino">
-              ¡Feliz Navidad, Gabi! ♡
-            </p>
-          ) : (
-            <div className="grid grid-cols-4 gap-2 text-center">
-              {[
-                { label: 'Días', value: countdown.days },
-                { label: 'Horas', value: countdown.hours },
-                { label: 'Min', value: countdown.minutes },
-                { label: 'Seg', value: countdown.seconds },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-dorado/30 bg-crema px-2 py-2"
-                >
-                  <div className="font-display text-xl font-bold text-vino tabular-nums sm:text-2xl">
-                    {String(item.value).padStart(2, '0')}
-                  </div>
-                  <div className="text-[11px] font-medium text-tinta-suave">{item.label}</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
 
-        {/* Progress Indicator */}
-        <div className="mx-auto mt-6 max-w-sm">
-          <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-tinta-suave">
-            <span>Tu progreso</span>
-            <span className="font-semibold text-vino">
+          <div className="relative z-10 mt-2.5 flex items-center justify-center gap-2 text-xs tracking-[0.16em] text-tinta-suave uppercase">
+            <span className="h-px w-5 bg-dorado/70" />
+            <span className="font-letter text-sm font-semibold tracking-normal text-vino normal-case italic">
+              Con todo mi cariño, Daniel
+            </span>
+            <span className="h-px w-5 bg-dorado/70" />
+          </div>
+        </motion.div>
+
+        {/* 5. Collector's Christmas Countdown */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.42 }}
+          className="mt-6 w-full"
+        >
+          <ChristmasClock countdown={countdown} />
+        </motion.div>
+
+        {/* 6. Embroidered Silk-Ribbon Progress Indicator */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mx-auto mt-5 w-full max-w-sm"
+        >
+          <div className="mb-1.5 flex items-baseline justify-between text-xs">
+            <span className="font-medium tracking-[0.12em] text-tinta-suave uppercase">
+              Tu progreso
+            </span>
+            <span className="font-letter text-base font-semibold text-vino">
               {completedCount} de {TOTAL_DAYS} regalos descubiertos
             </span>
           </div>
-          <div className="h-2.5 w-full overflow-clip rounded-full bg-rosa-suave">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-vino to-dorado transition-all duration-500"
-              style={{ width: `${Math.round((completedCount / TOTAL_DAYS) * 100)}%` }}
-            />
-          </div>
-        </div>
 
-        {/* CTA Button */}
-        <div className="mt-8 flex justify-center">
+          <div className="ribbon-track relative h-3 w-full rounded-full p-[2px]">
+            <div
+              className="relative h-full rounded-full bg-gradient-to-r from-vino-dark via-vino to-vino-light transition-all duration-700 ease-out"
+              style={{ width: `${Math.max(progressPct, completedCount > 0 ? 6 : 0)}%` }}
+            >
+              {/* Small gold-rimmed heart charm at the tip of progress */}
+              <span
+                aria-hidden="true"
+                className="absolute top-1/2 -right-2 flex h-4.5 w-4.5 -translate-y-1/2 items-center justify-center rounded-full border border-dorado bg-blanco shadow-xs"
+              >
+                <svg viewBox="0 0 14 14" className="h-2.5 w-2.5 text-vino" fill="currentColor">
+                  <path d="M7 12.2S1.5 8.5 1.5 4.8C1.5 2.9 3 1.6 4.7 1.6c1 0 1.8.5 2.3 1.2.5-.7 1.3-1.2 2.3-1.2 1.7 0 3.2 1.3 3.2 3.2C12.5 8.5 7 12.2 7 12.2z" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* 7. Crafted Wine Primary Action Button */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.58 }}
+          className="mt-6"
+        >
           <motion.button
             type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={onDiscover}
-            className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-vino px-8 py-3.5 text-base font-medium text-blanco shadow-[0_12px_30px_-8px_rgba(118,45,69,0.55)] transition-colors hover:bg-vino-dark"
+            disabled={isOpening}
+            onClick={handleDiscoverClick}
+            whileHover={isOpening ? undefined : { y: -2 }}
+            whileTap={isOpening ? undefined : { scale: 0.98 }}
+            className="btn-artisan-wine group inline-flex min-h-13 cursor-pointer items-center gap-3 rounded-full border border-dorado/60 px-8 py-3.5 text-base font-medium tracking-wide text-blanco disabled:cursor-wait"
           >
-            <CalendarHeart className="h-5 w-5 text-dorado-light" aria-hidden="true" />
-            <span>{HERO_CONTENT.cta}</span>
+            {/* Custom Illustrated Calendar-Heart Icon */}
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5 text-dorado-light transition-transform duration-300 group-hover:scale-110"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="16"
+                rx="3"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+              <path d="M3 9.5 H21" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8 3 V6.5 M16 3 V6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              <path
+                d="M12 18.2 C12 18.2 8.6 16 8.6 13.8 C8.6 12.6 9.5 11.8 10.6 11.8 C11.3 11.8 11.8 12.2 12 12.6 C12.2 12.2 12.7 11.8 13.4 11.8 C14.5 11.8 15.4 12.6 15.4 13.8 C15.4 16 12 18.2 12 18.2 Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>{isOpening ? 'Abriendo tu calendario...' : HERO_CONTENT.cta}</span>
           </motion.button>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   )
 }

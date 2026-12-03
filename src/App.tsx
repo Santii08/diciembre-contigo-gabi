@@ -1,4 +1,4 @@
-import { MotionConfig } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { AdventCalendar } from './components/AdventCalendar/AdventCalendar'
 import { AmbientBackdrop } from './components/AmbientBackdrop/AmbientBackdrop'
@@ -39,33 +39,38 @@ export function App() {
         <AmbientBackdrop paused={progress.animationsPaused} />
 
         <main className="relative z-10">
-          {view === 'cover' ? (
-            <HeroCover
-              completedCount={progress.completedDays.length}
-              onDiscover={() => {
-                soundEngine.playOpenGift()
-                setView('calendar')
-              }}
-            />
-          ) : (
-            <AdventCalendar
-              completedDays={progress.completedDays}
-              prizesCount={progress.prizes.length}
-              muted={progress.muted}
-              animationsPaused={progress.animationsPaused}
-              onToggleMuted={progress.toggleMuted}
-              onToggleAnimations={progress.toggleAnimationsPaused}
-              onSelectDay={handleSelectDay}
-              onOpenVault={() => {
-                soundEngine.playSoftTap()
-                setVaultOpen(true)
-              }}
-              onBackToCover={() => {
-                soundEngine.playSoftTap()
-                setView('cover')
-              }}
-            />
-          )}
+          <AnimatePresence mode="wait">
+            {view === 'cover' ? (
+              <HeroCover
+                key="cover"
+                completedCount={progress.completedDays.length}
+                onDiscover={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  setView('calendar')
+                }}
+              />
+            ) : (
+              <AdventCalendar
+                key="calendar"
+                completedDays={progress.completedDays}
+                prizesCount={progress.prizes.length}
+                muted={progress.muted}
+                animationsPaused={progress.animationsPaused}
+                onToggleMuted={progress.toggleMuted}
+                onToggleAnimations={progress.toggleAnimationsPaused}
+                onSelectDay={handleSelectDay}
+                onOpenVault={() => {
+                  soundEngine.playSoftTap()
+                  setVaultOpen(true)
+                }}
+                onBackToCover={() => {
+                  soundEngine.playSoftTap()
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  setView('cover')
+                }}
+              />
+            )}
+          </AnimatePresence>
         </main>
 
         <DayExperienceModal
