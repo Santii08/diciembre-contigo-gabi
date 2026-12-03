@@ -156,7 +156,7 @@ export function HeroCover({ completedCount, onDiscover }: HeroCoverProps) {
           {/* Pressed-tulip corner ornament on top right of the note */}
           <svg
             viewBox="0 0 48 48"
-            className="pointer-events-none absolute top-2.5 right-2.5 h-10 w-10 opacity-85"
+            className="pointer-events-none absolute top-1.5 right-1.5 h-7 w-7 opacity-80 sm:top-2.5 sm:right-2.5 sm:h-9 sm:w-9"
             fill="none"
             aria-hidden="true"
           >
@@ -167,7 +167,7 @@ export function HeroCover({ completedCount, onDiscover }: HeroCoverProps) {
             <circle cx="38" cy="20" r="1.4" fill="#D9B77E" />
           </svg>
 
-          <p className="font-letter relative z-10 mx-auto max-w-[46ch] text-[1.18rem] leading-[1.68] text-tinta italic sm:text-[1.3rem]">
+          <p className="font-letter relative z-10 mx-auto max-w-[44ch] px-3 pt-1 text-[1.16rem] leading-[1.68] text-tinta italic sm:px-4 sm:text-[1.3rem]">
             “{HERO_CONTENT.subtitle}”
           </p>
 
