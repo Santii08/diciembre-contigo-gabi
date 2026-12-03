@@ -23,7 +23,7 @@ export const PERSONAL_CONFIG = {
   notifications: {
     whatsappNumber: '573013453853',
     // Canal instantáneo gratuito (sin registro): instala la app "ntfy" en tu celular y suscríbete a este tema:
-    ntfyTopic: 'diciembre-gabi-2026-aviso-9f4k8w',
+    ntfyTopic: 'diciembre-gabi-2026-real-7m3p9x',
     // Para recibirlo directamente como mensaje de WhatsApp en +57 3013453853:
     // 1. Guarda +34 644 52 74 88 (CallMeBot) y envíale: "I allow callmebot to send me messages"
     // 2. Pega aquí el apikey que te responda el bot:

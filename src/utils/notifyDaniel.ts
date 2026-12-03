@@ -1,6 +1,6 @@
 import { PERSONAL_CONFIG } from '../data/config'
 
-const NOTIFIED_STORAGE_KEY = 'diciembre_gabi_notified_events_v1'
+const NOTIFIED_STORAGE_KEY = 'diciembre_gabi_notified_events_v2'
 
 function getNotifiedKeys(): string[] {
   try {

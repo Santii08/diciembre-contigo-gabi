@@ -12,6 +12,7 @@ interface YTPlayer {
   pauseVideo: () => void
   mute: () => void
   unMute: () => void
+  isMuted?: () => boolean
   setVolume: (vol: number) => void
   getPlayerState?: () => number
   destroy: () => void
@@ -55,16 +56,21 @@ export function BackgroundMusicPlayer({
   const ytPlayerRef = useRef<YTPlayer | null>(null)
   const userPausedRef = useRef(false)
   const wantsPlayRef = useRef(true)
+  const audibleRef = useRef(false)
 
   const startPlayback = useCallback(() => {
     if (userPausedRef.current || muted) return
     wantsPlayRef.current = true
 
     if (useLocalMp3 && audioRef.current) {
+      audioRef.current.muted = false
       audioRef.current.volume = 0.36
       void audioRef.current
         .play()
-        .then(() => setPlaying(true))
+        .then(() => {
+          audibleRef.current = true
+          setPlaying(true)
+        })
         .catch(() => {})
       return
     }
@@ -74,19 +80,21 @@ export function BackgroundMusicPlayer({
         ytPlayerRef.current.unMute()
         ytPlayerRef.current.setVolume(40)
         ytPlayerRef.current.playVideo()
+        audibleRef.current = true
+        setPlaying(true)
       } catch {
-        // Browser may require a direct user interaction
+        // Browser blocked unmuted play until next gesture
       }
     }
   }, [useLocalMp3, ytReady, muted])
 
-  // Attempt immediate playback for local MP3 on mount
+  // Attempt immediate playback for local MP3 on Home mount
   useEffect(() => {
     if (!useLocalMp3 || muted) return
     startPlayback()
   }, [useLocalMp3, muted, startPlayback])
 
-  // Load YouTube IFrame API immediately on mount and autoplay from the beginning
+  // Load YouTube IFrame API immediately on Home mount and try playing from the start
   useEffect(() => {
     if (useLocalMp3) return
 
@@ -110,23 +118,43 @@ export function BackgroundMusicPlayer({
         },
         events: {
           onReady: (event) => {
+            setYtReady(true)
             event.target.setVolume(40)
-            if (muted) {
+            if (muted || userPausedRef.current) {
               event.target.mute()
-              setYtReady(true)
               return
             }
-            setYtReady(true)
-            if (wantsPlayRef.current && !userPausedRef.current) {
-              event.target.unMute()
-              event.target.playVideo()
-            }
+
+            // Try immediate unmuted playback on Home load
+            event.target.unMute()
+            event.target.playVideo()
+
+            // Verify after 450ms whether the browser allowed unmuted autoplay
+            window.setTimeout(() => {
+              if (!ytPlayerRef.current || userPausedRef.current || muted) return
+              const state = ytPlayerRef.current.getPlayerState?.()
+              if (state === 1 && !ytPlayerRef.current.isMuted?.()) {
+                audibleRef.current = true
+                setPlaying(true)
+              } else {
+                // Browser blocked unmuted autoplay: keep muted playback primed at 0:00
+                // so the very first tap anywhere on Home unmutes instantaneously
+                audibleRef.current = false
+                setPlaying(false)
+                ytPlayerRef.current.mute()
+                ytPlayerRef.current.playVideo()
+              }
+            }, 450)
           },
           onStateChange: (event) => {
             // 1 = playing, 2 = paused, 0 = ended
             if (event.data === 1) {
-              setPlaying(true)
+              if (!ytPlayerRef.current?.isMuted?.() && !muted && !userPausedRef.current) {
+                audibleRef.current = true
+                setPlaying(true)
+              }
             } else if (event.data === 2) {
+              audibleRef.current = false
               setPlaying(false)
             } else if (event.data === 0) {
               ytPlayerRef.current?.playVideo()
@@ -134,6 +162,7 @@ export function BackgroundMusicPlayer({
           },
           onError: () => {
             setYtBlocked(true)
+            audibleRef.current = false
             setPlaying(false)
           },
         },
@@ -170,19 +199,21 @@ export function BackgroundMusicPlayer({
     if (ytPlayerRef.current && ytReady) {
       if (muted) {
         ytPlayerRef.current.mute()
+        audibleRef.current = false
         setPlaying(false)
-      } else {
+      } else if (!userPausedRef.current && wantsPlayRef.current) {
         ytPlayerRef.current.unMute()
+        ytPlayerRef.current.playVideo()
       }
     }
   }, [muted, ytReady])
 
-  // Auto-start on first user interaction anywhere if browser blocked unmuted autoplay on load
+  // Unlock/unmute immediately on the very first interaction anywhere on Home
   useEffect(() => {
     const handleFirstGesture = (e: Event) => {
       const target = e.target as HTMLElement | null
       if (target?.closest?.('[data-music-toggle="true"]')) return
-      if (!userPausedRef.current && !playing && !muted) {
+      if (!userPausedRef.current && !audibleRef.current && !muted) {
         startPlayback()
       }
     }
@@ -196,12 +227,11 @@ export function BackgroundMusicPlayer({
       window.removeEventListener('click', handleFirstGesture, { capture: true })
       window.removeEventListener('keydown', handleFirstGesture, { capture: true })
     }
-  }, [startPlayback, playing, muted])
+  }, [startPlayback, muted])
 
   // Explicit signal from synchronous cover CTA click
   useEffect(() => {
-    if (playTriggerSignal > 0) {
-      userPausedRef.current = false
+    if (playTriggerSignal > 0 && !userPausedRef.current) {
       startPlayback()
     }
   }, [playTriggerSignal, startPlayback])
@@ -210,21 +240,30 @@ export function BackgroundMusicPlayer({
     e.stopPropagation()
 
     if (ytBlocked && !useLocalMp3) {
-      window.open(`https://www.youtube.com/watch?v=${youtubeVideoId}`, '_blank', 'noopener,noreferrer')
+      window.open(
+        `https://www.youtube.com/watch?v=${youtubeVideoId}`,
+        '_blank',
+        'noopener,noreferrer',
+      )
       return
     }
 
     if (useLocalMp3 && audioRef.current) {
       if (playing) {
         audioRef.current.pause()
+        audibleRef.current = false
         setPlaying(false)
         userPausedRef.current = true
         wantsPlayRef.current = false
       } else {
         userPausedRef.current = false
         wantsPlayRef.current = true
+        audioRef.current.muted = false
         audioRef.current.volume = 0.36
-        void audioRef.current.play().then(() => setPlaying(true))
+        void audioRef.current.play().then(() => {
+          audibleRef.current = true
+          setPlaying(true)
+        })
       }
       return
     }
@@ -232,6 +271,7 @@ export function BackgroundMusicPlayer({
     if (ytPlayerRef.current && ytReady) {
       if (playing) {
         ytPlayerRef.current.pauseVideo()
+        audibleRef.current = false
         setPlaying(false)
         userPausedRef.current = true
         wantsPlayRef.current = false
@@ -241,6 +281,8 @@ export function BackgroundMusicPlayer({
         ytPlayerRef.current.unMute()
         ytPlayerRef.current.setVolume(40)
         ytPlayerRef.current.playVideo()
+        audibleRef.current = true
+        setPlaying(true)
       }
     } else {
       userPausedRef.current = false
@@ -250,13 +292,13 @@ export function BackgroundMusicPlayer({
 
   return (
     <>
-      {useLocalMp3 && <audio ref={audioRef} src={localMp3Path} loop preload="auto" />}
+      {useLocalMp3 && <audio ref={audioRef} src={localMp3Path} autoPlay loop preload="auto" />}
 
-      {/* 200x200 in-viewport practically-invisible player so YouTube permits playback cleanly */}
+      {/* 200x200 in-viewport player with >0 opacity so browsers keep media primed cleanly */}
       {!useLocalMp3 && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed right-0 bottom-0 z-0 h-[200px] w-[200px] overflow-hidden opacity-[0.001]"
+          className="pointer-events-none fixed right-0 bottom-0 z-0 h-[200px] w-[200px] overflow-hidden opacity-[0.01]"
         >
           <div ref={ytContainerRef} />
         </div>
