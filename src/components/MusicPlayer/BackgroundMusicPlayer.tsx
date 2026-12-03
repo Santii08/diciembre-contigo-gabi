@@ -54,7 +54,7 @@ export function BackgroundMusicPlayer({
   const ytContainerRef = useRef<HTMLDivElement>(null)
   const ytPlayerRef = useRef<YTPlayer | null>(null)
   const userPausedRef = useRef(false)
-  const wantsPlayRef = useRef(false)
+  const wantsPlayRef = useRef(true)
 
   const startPlayback = useCallback(() => {
     if (userPausedRef.current || muted) return
@@ -75,12 +75,18 @@ export function BackgroundMusicPlayer({
         ytPlayerRef.current.setVolume(40)
         ytPlayerRef.current.playVideo()
       } catch {
-        // Browser may require another direct click on the button
+        // Browser may require a direct user interaction
       }
     }
   }, [useLocalMp3, ytReady, muted])
 
-  // Load YouTube IFrame API immediately on mount
+  // Attempt immediate playback for local MP3 on mount
+  useEffect(() => {
+    if (!useLocalMp3 || muted) return
+    startPlayback()
+  }, [useLocalMp3, muted, startPlayback])
+
+  // Load YouTube IFrame API immediately on mount and autoplay from the beginning
   useEffect(() => {
     if (useLocalMp3) return
 
@@ -91,7 +97,7 @@ export function BackgroundMusicPlayer({
         height: 200,
         videoId: youtubeVideoId,
         playerVars: {
-          autoplay: 0,
+          autoplay: 1,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -105,9 +111,13 @@ export function BackgroundMusicPlayer({
         events: {
           onReady: (event) => {
             event.target.setVolume(40)
-            if (muted) event.target.mute()
+            if (muted) {
+              event.target.mute()
+              setYtReady(true)
+              return
+            }
             setYtReady(true)
-            if (wantsPlayRef.current && !userPausedRef.current && !muted) {
+            if (wantsPlayRef.current && !userPausedRef.current) {
               event.target.unMute()
               event.target.playVideo()
             }
@@ -167,18 +177,24 @@ export function BackgroundMusicPlayer({
     }
   }, [muted, ytReady])
 
-  // Auto-start on first user interaction anywhere on the page (pointerdown / keydown)
+  // Auto-start on first user interaction anywhere if browser blocked unmuted autoplay on load
   useEffect(() => {
-    const handleFirstGesture = () => {
+    const handleFirstGesture = (e: Event) => {
+      const target = e.target as HTMLElement | null
+      if (target?.closest?.('[data-music-toggle="true"]')) return
       if (!userPausedRef.current && !playing && !muted) {
         startPlayback()
       }
     }
-    window.addEventListener('pointerdown', handleFirstGesture, { passive: true })
-    window.addEventListener('keydown', handleFirstGesture, { passive: true })
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true, capture: true })
+    window.addEventListener('touchstart', handleFirstGesture, { passive: true, capture: true })
+    window.addEventListener('click', handleFirstGesture, { passive: true, capture: true })
+    window.addEventListener('keydown', handleFirstGesture, { passive: true, capture: true })
     return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture)
-      window.removeEventListener('keydown', handleFirstGesture)
+      window.removeEventListener('pointerdown', handleFirstGesture, { capture: true })
+      window.removeEventListener('touchstart', handleFirstGesture, { capture: true })
+      window.removeEventListener('click', handleFirstGesture, { capture: true })
+      window.removeEventListener('keydown', handleFirstGesture, { capture: true })
     }
   }, [startPlayback, playing, muted])
 
@@ -203,8 +219,10 @@ export function BackgroundMusicPlayer({
         audioRef.current.pause()
         setPlaying(false)
         userPausedRef.current = true
+        wantsPlayRef.current = false
       } else {
         userPausedRef.current = false
+        wantsPlayRef.current = true
         audioRef.current.volume = 0.36
         void audioRef.current.play().then(() => setPlaying(true))
       }
@@ -216,6 +234,7 @@ export function BackgroundMusicPlayer({
         ytPlayerRef.current.pauseVideo()
         setPlaying(false)
         userPausedRef.current = true
+        wantsPlayRef.current = false
       } else {
         userPausedRef.current = false
         wantsPlayRef.current = true
@@ -247,6 +266,7 @@ export function BackgroundMusicPlayer({
       <div className="fixed right-3 bottom-3 z-30 sm:right-5 sm:bottom-5">
         <button
           type="button"
+          data-music-toggle="true"
           onClick={handleToggle}
           aria-label={
             playing
