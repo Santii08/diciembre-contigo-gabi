@@ -43,9 +43,9 @@ P. D. No intentes abrir los regalos antes de tiempo. Hay un señor que trabajó 
 }
 
 export const DAY_3_CONTENT = {
-  title: '¡Has ganado!',
+  title: 'Esta es tu primera sorpresita grande',
   intro:
-    '¡Bienvenida a tu primer regalito! Raspa la tarjeta y descubre qué premio te preparé. Y no hagas trampa, ¿eh? JAJAJA',
+    '¿Recuerdas cuando me preguntaste qué era un raspa y gana cuando me acompañaste a llenar gasolina? Esto es lo mismo, espero haberte enseñado bien jajaja ♡',
   prize:
     '¡FELICIDADES! Has ganado una cita sorpresa.\n\nEsta vez yo me encargo de organizarlo todo. Tú solamente tienes que venir con ganas de pasar un momento bonito conmigo. Incluye un plan especial, algo rico para comer y, por supuesto, muchos abrazos.',
   buttonLabel: 'Guardar mi cupón',

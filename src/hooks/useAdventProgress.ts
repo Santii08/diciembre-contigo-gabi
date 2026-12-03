@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { SavedPrize } from '../data/gifts'
+import { notifyDanielGiftCompleted } from '../utils/notifyDaniel'
 
 const STORAGE_KEY = 'diciembre_gabi_progress_v1'
 
@@ -59,6 +60,7 @@ export function useAdventProgress() {
   }, [state])
 
   const markDayCompleted = useCallback((day: number) => {
+    notifyDanielGiftCompleted(day)
     setState((prev) => {
       if (prev.completedDays.includes(day)) return prev
       return {

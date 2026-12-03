@@ -70,8 +70,7 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
     day: 3,
     title: 'Raspa y gana',
     category: 'Primer regalito',
-    instructions:
-      'Desliza tu dedo o el cursor sobre la lámina dorada para descubrir tu primer premio.',
+    instructions: 'Mueve tu dedo sobre la tarjeta dorada para que puedas rasparlo.',
     mosaic: {
       colStart: 10,
       colSpan: 3,
