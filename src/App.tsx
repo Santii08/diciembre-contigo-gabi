@@ -8,7 +8,7 @@ import { LockedDayModal } from './components/Modal/LockedDayModal'
 import { PrizesVaultModal } from './components/PrizesVaultModal/PrizesVaultModal'
 import type { CalendarDayMeta } from './data/calendarDays'
 import { useAdventProgress } from './hooks/useAdventProgress'
-import { isDayUnlocked } from './utils/dateUtils'
+import { countCompletedGifts, isDayUnlocked } from './utils/dateUtils'
 import { soundEngine } from './utils/sound'
 
 export function App() {
@@ -43,7 +43,7 @@ export function App() {
             {view === 'cover' ? (
               <HeroCover
                 key="cover"
-                completedCount={progress.completedDays.length}
+                completedCount={countCompletedGifts(progress.completedDays)}
                 onDiscover={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                   setView('calendar')

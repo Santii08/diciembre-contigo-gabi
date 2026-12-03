@@ -5,6 +5,43 @@ export const HERO_CONTENT = {
   cta: 'Descubrir mi calendario',
 }
 
+export const DAY_2_CONTENT = {
+  title: 'Antes de que comience la magia... ♡',
+  body: `Gabi:
+
+¡Bienvenida a diciembre! ❤️
+
+Bueno, antes de que empieces a descubrir todos los regalitos que preparé para ti, quería dejarte unas palabritas por aquí. Porque, aunque mañana comienza oficialmente esta pequeña aventura, hay algo que quería contarte desde hoy.
+
+Hace un tiempo se me ocurrió una idea: ¿y si este diciembre te regalaba algo diferente? No quería que fuera simplemente un regalo que recibieras un día y guardaras después. Aunque sí te llegarán regalitos así, no creas que no te tengo un regalito para Navidad, pero quería preparar algo que pudieras descubrir poquito a poquito, que te sacara una sonrisa en medio de tus días y que te recordara lo especial que eres.
+
+Así nació este pequeño calendario.
+
+Detrás de cada casillita hay un pedacito de tiempo que dediqué a pensar en ti. Hay cartas que escribí con mucho cariño, pequeños juegos, acertijos, sorpresas, canciones, recuerdos, premios y algunas cositas que espero que te hagan sonreír. También hay flores, estrellas, corazones y uno que otro detalle que probablemente te hará decir: «JAJAJA, ¿y este qué se inventó ahora?».
+
+Quise que no todos los días fueran iguales. Algunos tendrán pequeñas sorpresas para jugar, otros te invitarán a recordar momentos bonitos, algunos tendrán palabras que quizás no siempre encuentro la manera de decirte y también habrá regalitos que podremos disfrutar juntos.
+
+Y sí, tengo que confesarte que hubo días en los que me quedé pensando bastante en qué podía preparar, y aún no está terminado del todo; cada noche llego a mi casa después de trabajar y te estoy haciendo el día siguiente, pienso en cómo hacerlo y qué detalle podría gustarte más. Y es que me emociono tan solo imaginando tu reacción y otras veces me daba risa pensar en todas las ocurrencias que estaba metiendo en este regalito que hice pensando en ti.
+
+Pero creo que esa es precisamente la parte más bonita de todo esto, poder dedicarle tiempo a algo que hice pensando en ti.
+
+No espero que cada regalo sea perfecto ni que todos los días sean extraordinarios, solo quiero que sepas que los hice con mis más bonitas intenciones para ti, y que cada noche estoy pensando en tu siguiente día. Quiero que veas que en todos ellos hay un poquito del cariño que tengo por ti, porque nunca se acabará, y todo el amor con el que fueron preparados no es ni siquiera un granito de arena de esta inmensa playa a tu nombre que creaste en mi corazón, y solo quiero que en verdad te diviertas, que te sorprendas, que te rías y que, de vez en cuando, alguno de estos detalles consiga hacerte sentir tan especial como realmente eres. Sé que hay cosas que te dan cringe, y créeme que intento estar en el punto perfecto e intermedio entre lo tierno y lo bonito, siempre intentando que no te dé cringe, porque te conozco y sé que aunque te dé cringe en el fondo toco tu corazón.
+
+Así que quiero pedirte algo: disfruta cada día sin adelantarte a los demás. Abre cada regalito cuando llegue su momento, juega, resuelve las pistas, descubre las sorpresas y no hagas trampa, que te conozcooo jajaja.
+
+Mañana comienza nuestro pequeño recorrido hasta Navidad. Veintidós días, veintidós detallitos y muchas ganas de regalarte sonrisas.
+
+Gracias por ser parte de mis días y por permitirme compartir contigo momentos que también se han vuelto especiales para mí.
+
+Ojalá, cuando llegues al último regalo, puedas mirar hacia atrás y recordar este diciembre con una sonrisa.
+
+Con muchísimo cariño,
+
+Daniel ♡
+
+P. D. No intentes abrir los regalos antes de tiempo. Hay un señor que trabajó bastante preparando todo esto y merece que respetes las fechas. JAJAJA.`,
+}
+
 export const DAY_3_CONTENT = {
   title: '¡Has ganado!',
   intro:

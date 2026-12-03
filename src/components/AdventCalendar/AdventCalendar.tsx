@@ -1,9 +1,15 @@
-import { motion } from 'framer-motion'
-import { Gift, Home, Pause, Play, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Gift, Home, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { CALENDAR_DAYS, type CalendarDayMeta } from '../../data/calendarDays'
-import { formatBogotaNow, isDayUnlocked, isTodayAdventDay, TOTAL_DAYS } from '../../utils/dateUtils'
-import { GiftCard } from '../GiftCard/GiftCard'
+import {
+  countCompletedGifts,
+  formatBogotaNow,
+  isDayUnlocked,
+  isTodayAdventDay,
+  TOTAL_DAYS,
+} from '../../utils/dateUtils'
+import { MosaicTile } from './MosaicTile'
 
 interface AdventCalendarProps {
   completedDays: number[]
@@ -29,131 +35,132 @@ export function AdventCalendar({
   onBackToCover,
 }: AdventCalendarProps) {
   const [now, setNow] = useState(() => new Date())
+  const prefersReduced = useReducedMotion()
 
-  // Keep Bogota clock current every 15s so midnight unlocks appear cleanly
+  // Keep Bogota clock current every 15s so midnight unlocks appear automatically
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 15000)
     return () => window.clearInterval(id)
   }, [])
 
+  const completedGiftCount = countCompletedGifts(completedDays)
+
   return (
     <motion.section
-      initial={{ opacity: 0, y: 12 }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45 }}
-      className="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10"
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      className="relative z-10 mx-auto flex min-h-[100dvh] max-w-5xl flex-col items-center px-3 py-4 sm:px-6 sm:py-6"
     >
-      {/* Top Toolbar */}
-      <header className="paper-card mb-8 flex flex-col gap-4 rounded-3xl border border-dorado/40 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-7">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={onBackToCover}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-rosa bg-blanco px-3 py-1 text-xs font-medium text-vino transition-colors hover:bg-rosa-suave"
-            >
-              <Home className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Portada</span>
-            </button>
-            <span className="text-xs text-tinta-suave">
-              Colombia: <strong className="font-medium text-vino">{formatBogotaNow(now)}</strong>
-            </span>
+      {/* Compact Editorial Header Bar (keeps Mosaic as absolute hero) */}
+      <header className="mb-4 flex w-full max-w-[720px] flex-col gap-2.5 border-b border-dorado/40 pb-3 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-3 sm:justify-start">
+          <button
+            type="button"
+            onClick={onBackToCover}
+            aria-label="Volver a la portada"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-dorado/55 bg-blanco/85 px-3 py-1 text-xs font-medium text-vino transition-colors hover:bg-rosa-suave"
+          >
+            <Home className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Portada</span>
+          </button>
+
+          <div className="min-w-0">
+            <h1 className="font-display truncate text-lg font-semibold text-vino sm:text-xl">
+              Diciembre contigo, Gabi ♡
+            </h1>
+            <p className="text-[11px] text-tinta-suave">
+              <strong className="font-semibold text-vino">
+                {completedGiftCount} de {TOTAL_DAYS}
+              </strong>{' '}
+              regalos descubiertos · {formatBogotaNow(now)}
+            </p>
           </div>
-          <h1 className="font-display mt-2 text-2xl font-semibold text-vino sm:text-3xl">
-            Diciembre contigo, Gabi ♡
-          </h1>
-          <p className="mt-0.5 text-sm text-tinta-suave">
-            Has descubierto <strong className="text-vino">{completedDays.length}</strong> de{' '}
-            {TOTAL_DAYS} regalos. Cada día a medianoche (hora Colombia) se abre uno nuevo.
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
           <button
             type="button"
             onClick={onOpenVault}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-vino px-4 py-2 text-sm font-medium text-blanco shadow-sm transition-colors hover:bg-vino-dark"
+            className="btn-artisan-wine inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-dorado/60 px-3.5 py-1.5 text-xs font-medium text-blanco"
           >
-            <Gift className="h-4 w-4 text-dorado-light" aria-hidden="true" />
-            <span>Mis premios y recuerdos</span>
+            <Gift className="h-3.5 w-3.5 text-dorado-light" aria-hidden="true" />
+            <span>Premios y recuerdos</span>
             {prizesCount > 0 && (
-              <span className="rounded-full bg-dorado px-2 py-0.5 text-xs font-bold text-tinta">
+              <span className="rounded-full bg-dorado px-1.5 py-0.2 text-[10px] font-bold text-tinta">
                 {prizesCount}
               </span>
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleMuted}
-            aria-label={muted ? 'Activar sonidos suaves' : 'Silenciar sonidos'}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-dorado/45 bg-blanco px-3.5 py-2 text-xs font-medium text-vino transition-colors hover:bg-rosa-suave"
-          >
-            {muted ? (
-              <VolumeX className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Volume2 className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>{muted ? 'Silencio' : 'Sonido'}</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onToggleMuted}
+              aria-label={muted ? 'Activar sonidos suaves' : 'Silenciar sonidos'}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-dorado/45 bg-blanco/85 px-2.5 py-1 text-[11px] font-medium text-vino transition-colors hover:bg-rosa-suave"
+            >
+              {muted ? (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{muted ? 'Silencio' : 'Sonido'}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={onToggleAnimations}
-            aria-label={animationsPaused ? 'Reanudar nieve y brillos' : 'Pausar nieve y brillos'}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-dorado/45 bg-blanco px-3.5 py-2 text-xs font-medium text-vino transition-colors hover:bg-rosa-suave"
-          >
-            {animationsPaused ? (
-              <Play className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Pause className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>{animationsPaused ? 'Animar' : 'Pausar nieve'}</span>
-          </button>
+            <button
+              type="button"
+              onClick={onToggleAnimations}
+              aria-label={animationsPaused ? 'Reanudar nieve' : 'Pausar nieve'}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-dorado/45 bg-blanco/85 px-2.5 py-1 text-[11px] font-medium text-vino transition-colors hover:bg-rosa-suave"
+            >
+              {animationsPaused ? (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{animationsPaused ? 'Animar' : 'Nieve'}</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Progress bar */}
-      <div className="mb-7 rounded-2xl border border-rosa/70 bg-blanco/80 px-5 py-3.5 shadow-xs">
-        <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-tinta-suave">
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-dorado-dark" aria-hidden="true" />
-            Camino a Navidad
-          </span>
-          <span className="font-semibold text-vino">
-            {completedDays.length} / {TOTAL_DAYS} completados
-          </span>
-        </div>
-        <div className="h-2 w-full overflow-clip rounded-full bg-rosa-suave">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-vino via-vino-light to-dorado transition-all duration-500"
-            style={{ width: `${Math.round((completedDays.length / TOTAL_DAYS) * 100)}%` }}
-          />
+      {/* === ADVENT MOSAIC CENTERPIECE (12x12 Gap-Free Square Puzzle) === */}
+      <div className="paper-artisan relative w-full max-w-[700px] rounded-2xl border border-dorado/60 p-2 shadow-[0_24px_60px_-24px_rgba(121,45,71,0.34),0_4px_14px_-4px_rgba(121,45,71,0.1)] sm:rounded-3xl sm:p-3.5">
+        {/* Delicate outer gallery hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1 rounded-xl border border-rosa/50 sm:inset-2 sm:rounded-2xl"
+        />
+
+        <div
+          className="relative z-10 grid aspect-square w-full grid-cols-12 grid-rows-12 gap-[4px] sm:gap-[7px]"
+          role="region"
+          aria-label="Mosaico de Adviento con 23 sorpresas del 2 al 24 de diciembre"
+        >
+          {CALENDAR_DAYS.map((meta) => {
+            const unlocked = isDayUnlocked(meta.day, now)
+            const completed = completedDays.includes(meta.day)
+            const isToday = isTodayAdventDay(meta.day, now)
+            return (
+              <MosaicTile
+                key={meta.day}
+                meta={meta}
+                unlocked={unlocked}
+                completed={completed}
+                isToday={isToday}
+                onSelect={onSelectDay}
+              />
+            )
+          })}
         </div>
       </div>
 
-      {/* Grid of 22 Gifts */}
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:gap-5">
-        {CALENDAR_DAYS.map((meta) => {
-          const unlocked = isDayUnlocked(meta.day, now)
-          const completed = completedDays.includes(meta.day)
-          const isToday = isTodayAdventDay(meta.day, now)
-          return (
-            <GiftCard
-              key={meta.day}
-              meta={meta}
-              unlocked={unlocked}
-              completed={completed}
-              isToday={isToday}
-              onSelect={onSelectDay}
-            />
-          )
-        })}
-      </div>
-
-      {/* Footer note */}
-      <footer className="mt-10 text-center text-xs text-tinta-suave">
-        Hecho con muchísimo cariño por Daniel para Gabi · Diciembre 2026 ♡
+      {/* Subtle Storybook Footer Note */}
+      <footer className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-[11px] text-tinta-suave">
+        <span>Cada casilla se desbloquea a medianoche (hora de Colombia) ♡</span>
+        <span>·</span>
+        <span>Hecho con cariño por Daniel para Gabi</span>
       </footer>
     </motion.section>
   )

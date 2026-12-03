@@ -1,9 +1,13 @@
 export const BOGOTA_TIMEZONE = 'America/Bogota'
 export const ADVENT_YEAR = 2026
 export const ADVENT_MONTH = 12
-export const ADVENT_FIRST_DAY = 3
+export const ADVENT_FIRST_DAY = 2
 export const ADVENT_LAST_DAY = 24
 export const TOTAL_DAYS = 22
+
+export function countCompletedGifts(completedDays: number[]): number {
+  return completedDays.filter((d) => d >= 3 && d <= ADVENT_LAST_DAY).length
+}
 
 export interface BogotaDateParts {
   year: number

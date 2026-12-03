@@ -24,6 +24,7 @@ import { SnowGlobeGame } from '../SnowGlobe/SnowGlobeGame'
 import { StarConnectGame } from '../StarGame/StarConnectGame'
 import { TreasureHuntGame } from '../TreasureHunt/TreasureHuntGame'
 import { VoiceMessageGame } from '../VoiceMessage/VoiceMessageGame'
+import { WelcomeLetterDay2 } from '../WelcomeLetter/WelcomeLetterDay2'
 
 interface DayExperienceModalProps {
   dayMeta: CalendarDayMeta | null
@@ -49,6 +50,14 @@ export function DayExperienceModal({
 
   const renderContent = () => {
     switch (dayMeta.day) {
+      case 2:
+        return (
+          <WelcomeLetterDay2
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
       case 3:
         return (
           <ScratchCardGame
