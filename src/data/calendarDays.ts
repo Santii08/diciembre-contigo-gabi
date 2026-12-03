@@ -396,14 +396,11 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
 ]
 
-export const LOCKED_DAY_MESSAGES: string[] = [
-  '¡Ehhh, tramposa! Todavía no puedes abrir este regalito. Tendrás que esperar un poquito. ♡',
-  '¡Quieta ahí, curiosa! Este detallito aún está envuelto esperando su día en Colombia. ♡',
-  'Mmm... casi, pero no. Cada sorpresa tiene su momento perfecto, ten un poquito de paciencia. ♡',
-  '¡Nada de hacer trampa, Gabi! Prometo que la espera va a valer muchísimo la pena. ♡',
-  'Este sobre todavía tiene el sello fresco. Vuelve a medianoche de su día para abrirlo. ♡',
-]
+export const LOCKED_DAY_MESSAGE =
+  'Gabii no te afaneeees, confía en miii, ¿cuándo te he defraudado?, cuando llegue el díaa sé que te va a encantar lo que tenga preparado para ti... te quiero muchooo ♡'
 
-export function getLockedMessageForDay(day: number): string {
-  return LOCKED_DAY_MESSAGES[day % LOCKED_DAY_MESSAGES.length]
+export const LOCKED_DAY_MESSAGES: string[] = [LOCKED_DAY_MESSAGE]
+
+export function getLockedMessageForDay(_day: number): string {
+  return LOCKED_DAY_MESSAGE
 }
