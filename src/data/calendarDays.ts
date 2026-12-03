@@ -396,11 +396,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
 ]
 
-export const LOCKED_DAY_MESSAGE =
-  'Gabii no te afaneeees, confía en miii, ¿cuándo te he defraudado?, cuando llegue el díaa sé que te va a encantar lo que tenga preparado para ti... te quiero muchooo ♡'
-
-export const LOCKED_DAY_MESSAGES: string[] = [LOCKED_DAY_MESSAGE]
+export const LOCKED_DAY_MESSAGES: string[] = [
+  'Gabii no te afaneeees, confía en miii, ¿cuándo te he defraudado?, cuando llegue el diaa sé que te va a encantar lo que tenga preparado para ti... te quiero muchooo ♡',
+]
 
 export function getLockedMessageForDay(_day: number): string {
-  return LOCKED_DAY_MESSAGE
+  return LOCKED_DAY_MESSAGES[0]
 }
