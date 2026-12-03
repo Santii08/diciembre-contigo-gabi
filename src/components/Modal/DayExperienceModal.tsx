@@ -1,4 +1,3 @@
-import { Info } from 'lucide-react'
 import type { CalendarDayMeta } from '../../data/calendarDays'
 import { DAY_18_CONTENT, DAY_3_CONTENT } from '../../data/messages'
 import type { useAdventProgress } from '../../hooks/useAdventProgress'
@@ -10,7 +9,6 @@ import { FortuneCookieGame } from '../FortuneCookie/FortuneCookieGame'
 import { HeartPopGame } from '../HeartGame/HeartPopGame'
 import { HeartKeysGame } from '../HeartKeys/HeartKeysGame'
 import { MemoryGame } from '../MemoryGame/MemoryGame'
-import { Modal } from '../Modal/Modal'
 import { MusicDiscsGame } from '../MusicDiscs/MusicDiscsGame'
 import { MysteryBoxesGame } from '../MysteryBoxes/MysteryBoxesGame'
 import { NatureGiftsGame } from '../NatureGifts/NatureGiftsGame'
@@ -25,11 +23,43 @@ import { StarConnectGame } from '../StarGame/StarConnectGame'
 import { TreasureHuntGame } from '../TreasureHunt/TreasureHuntGame'
 import { VoiceMessageGame } from '../VoiceMessage/VoiceMessageGame'
 import { WelcomeLetterDay2 } from '../WelcomeLetter/WelcomeLetterDay2'
+import { EditorialModal, type EditorialTemplate } from './EditorialModal'
+import { NarrativeReveal } from './NarrativeReveal'
 
 interface DayExperienceModalProps {
   dayMeta: CalendarDayMeta | null
   progress: ReturnType<typeof useAdventProgress>
   onClose: () => void
+}
+
+function getTemplateForDay(day: number): EditorialTemplate {
+  switch (day) {
+    case 2:
+    case 5:
+    case 14:
+    case 23:
+      return 'letter'
+    case 21:
+      return 'poem'
+    case 3:
+    case 18:
+      return 'lottery'
+    case 6:
+    case 9:
+      return 'memory'
+    case 13:
+      return 'crossword'
+    case 11:
+      return 'treasure'
+    case 19:
+      return 'photos'
+    case 7:
+    case 12:
+    case 20:
+      return 'prize'
+    default:
+      return 'keepsake'
+  }
 }
 
 export function DayExperienceModal({
@@ -39,14 +69,15 @@ export function DayExperienceModal({
 }: DayExperienceModalProps) {
   if (!dayMeta) {
     return (
-      <Modal open={false} onClose={onClose} title="">
+      <EditorialModal open={false} onClose={onClose} title="">
         <div />
-      </Modal>
+      </EditorialModal>
     )
   }
 
   const alreadyCompleted = progress.completedDays.includes(dayMeta.day)
   const completeDay = () => progress.markDayCompleted(dayMeta.day)
+  const template = getTemplateForDay(dayMeta.day)
 
   const renderContent = () => {
     switch (dayMeta.day) {
@@ -290,19 +321,26 @@ export function DayExperienceModal({
   }
 
   return (
-    <Modal
+    <EditorialModal
       open={Boolean(dayMeta)}
       onClose={onClose}
-      title={`Día ${dayMeta.day} — ${dayMeta.title}`}
+      dayNumber={dayMeta.day}
+      title={dayMeta.title}
       subtitle={`${dayMeta.day} de diciembre de 2026 · ${dayMeta.category}`}
+      template={template}
     >
-      {/* Clear Instructions Banner */}
-      <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-rosa/70 bg-rosa-suave/35 px-4 py-3 text-left text-xs leading-relaxed text-tinta-suave sm:text-sm">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-vino" aria-hidden="true" />
-        <p>{dayMeta.instructions}</p>
-      </div>
+      <NarrativeReveal
+        day={dayMeta.day}
+        template={template}
+        skipInitially={alreadyCompleted}
+      >
+        {/* Editorial Epigraph Instructions (replaces generic UI alert box) */}
+        <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
+          {dayMeta.instructions}
+        </p>
 
-      {renderContent()}
-    </Modal>
+        {renderContent()}
+      </NarrativeReveal>
+    </EditorialModal>
   )
 }

@@ -1,1 +1,4 @@
-(Opcional) Si prefieres usar un archivo MP3 local para la canción del Día 8 en vez de un enlace de Spotify/YouTube, colócalo aquí como `nuestra-cancion.mp3` o configura `externalUrl` en `src/data/config.ts`.
+La música de fondo («Frank Sinatra - Jingle Bells») ya viene integrada mediante el reproductor oficial de YouTube.
+(Opcional) Si prefieres usar un archivo MP3 local sin depender de internet para la música de fondo, colócalo aquí con el nombre exacto `frank-sinatra-jingle-bells.mp3`.
+
+Si deseas usar un archivo MP3 local para la canción del Día 8, colócalo aquí como `nuestra-cancion.mp3` o configura `externalUrl` en `src/data/config.ts`.

@@ -121,7 +121,7 @@ export function HeartKeysGame({
               <span>Volver a cerrar</span>
             </button>
           </div>
-          <Letter title={DAY_21_CONTENT.poemTitle} body={DAY_21_CONTENT.poem} />
+          <Letter title={DAY_21_CONTENT.poemTitle} body={DAY_21_CONTENT.poem} isPoem />
           <CelebrationBanner day={21} onReturn={onReturn} />
         </motion.div>
       )}

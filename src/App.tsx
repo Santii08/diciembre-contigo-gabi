@@ -5,6 +5,7 @@ import { AmbientBackdrop } from './components/AmbientBackdrop/AmbientBackdrop'
 import { HeroCover } from './components/HeroCover/HeroCover'
 import { DayExperienceModal } from './components/Modal/DayExperienceModal'
 import { LockedDayModal } from './components/Modal/LockedDayModal'
+import { BackgroundMusicPlayer } from './components/MusicPlayer/BackgroundMusicPlayer'
 import { PrizesVaultModal } from './components/PrizesVaultModal/PrizesVaultModal'
 import type { CalendarDayMeta } from './data/calendarDays'
 import { useAdventProgress } from './hooks/useAdventProgress'
@@ -17,6 +18,7 @@ export function App() {
   const [activeDay, setActiveDay] = useState<CalendarDayMeta | null>(null)
   const [lockedDay, setLockedDay] = useState<number | null>(null)
   const [vaultOpen, setVaultOpen] = useState(false)
+  const [musicStartSignal, setMusicStartSignal] = useState(0)
 
   useEffect(() => {
     soundEngine.setMuted(progress.muted)
@@ -45,6 +47,7 @@ export function App() {
                 key="cover"
                 completedCount={countCompletedGifts(progress.completedDays)}
                 onDiscover={() => {
+                  setMusicStartSignal((s) => s + 1)
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                   setView('calendar')
                 }}
@@ -72,6 +75,11 @@ export function App() {
             )}
           </AnimatePresence>
         </main>
+
+        <BackgroundMusicPlayer
+          autoStartSignal={musicStartSignal}
+          muted={progress.muted}
+        />
 
         <DayExperienceModal
           dayMeta={activeDay}
