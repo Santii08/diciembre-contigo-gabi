@@ -125,6 +125,12 @@ export function AdventCalendar({
         </div>
       </header>
 
+      {/* === ROMANTIC PROMISE EPIGRAPH === */}
+      <p className="font-letter mb-4 max-w-xl px-2 text-center text-base leading-relaxed text-vino italic sm:text-lg">
+        “Puede que sea el primer diciembre a tu lado, y con este te prometo que siempre encontraré una
+        forma para que cada diciembre sea especial.”
+      </p>
+
       {/* === ADVENT MOSAIC CENTERPIECE (12x12 Gap-Free Square Puzzle) === */}
       <div className="paper-artisan relative w-full max-w-[700px] rounded-2xl border border-dorado/60 p-2 shadow-[0_24px_60px_-24px_rgba(121,45,71,0.34),0_4px_14px_-4px_rgba(121,45,71,0.1)] sm:rounded-3xl sm:p-3.5">
         {/* Delicate outer gallery hairline */}
@@ -157,10 +163,15 @@ export function AdventCalendar({
       </div>
 
       {/* Subtle Storybook Footer Note */}
-      <footer className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-[11px] text-tinta-suave">
-        <span>Cada casilla se desbloquea a medianoche (hora de Colombia) ♡</span>
-        <span>·</span>
-        <span>Hecho con cariño por Daniel para Gabi</span>
+      <footer className="mt-5 flex max-w-xl flex-col items-center gap-1.5 px-2 pb-12 text-center sm:pb-4">
+        <p className="font-letter text-base leading-snug text-vino italic sm:text-lg">
+          Cada casilla se desbloquea a medianoche Gabii, y yo sé que aún estarás despierta para
+          abrirlas a cada medianoche ♡
+        </p>
+        <p className="text-[11px] text-tinta-suave">
+          © 2026 Todos los derechos reservados · Página hecha por{' '}
+          <strong className="font-semibold text-vino">DanielQuiereAGaby S.A.S.</strong> jajaja ♡
+        </p>
       </footer>
     </motion.section>
   )
