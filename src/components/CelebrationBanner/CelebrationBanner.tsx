@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, MessageCircleHeart } from 'lucide-react'
+import { buildWhatsAppReplyLink } from '../../utils/notifyDaniel'
 
 interface CelebrationBannerProps {
   day: number
@@ -27,14 +28,26 @@ export function CelebrationBanner({ day, message, onReturn }: CelebrationBannerP
         <p className="font-letter mt-2 max-w-md text-lg text-tinta-suave italic">{message}</p>
       )}
 
-      <button
-        type="button"
-        onClick={onReturn}
-        className="btn-artisan-wine mt-4 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-dorado/60 px-6 py-2 text-xs font-medium tracking-wide text-blanco"
-      >
-        <ArrowLeft className="h-3.5 w-3.5 text-dorado-light" aria-hidden="true" />
-        <span>Volver al mosaico</span>
-      </button>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onClick={onReturn}
+          className="btn-artisan-wine inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-dorado/60 px-6 py-2 text-xs font-medium tracking-wide text-blanco"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 text-dorado-light" aria-hidden="true" />
+          <span>Volver al mosaico</span>
+        </button>
+
+        <a
+          href={buildWhatsAppReplyLink(day, `Día ${day}`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-dorado/65 bg-blanco px-4 py-2 text-xs font-medium text-vino transition-colors hover:bg-rosa-suave/60"
+        >
+          <MessageCircleHeart className="h-3.5 w-3.5 text-vino" aria-hidden="true" />
+          <span>Contarle a Daniel ♡</span>
+        </a>
+      </div>
     </motion.div>
   )
 }

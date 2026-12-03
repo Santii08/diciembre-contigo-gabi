@@ -10,6 +10,7 @@ import { PrizesVaultModal } from './components/PrizesVaultModal/PrizesVaultModal
 import type { CalendarDayMeta } from './data/calendarDays'
 import { useAdventProgress } from './hooks/useAdventProgress'
 import { countCompletedGifts, isDayUnlocked } from './utils/dateUtils'
+import { notifyDanielGiftOpened } from './utils/notifyDaniel'
 import { soundEngine } from './utils/sound'
 
 export function App() {
@@ -32,6 +33,7 @@ export function App() {
       return
     }
     soundEngine.playOpenGift()
+    notifyDanielGiftOpened(meta.day, meta.title, meta.category)
     setActiveDay(meta)
   }
 
@@ -46,8 +48,8 @@ export function App() {
               <HeroCover
                 key="cover"
                 completedCount={countCompletedGifts(progress.completedDays)}
+                onStartMusic={() => setMusicStartSignal((s) => s + 1)}
                 onDiscover={() => {
-                  setMusicStartSignal((s) => s + 1)
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                   setView('calendar')
                 }}
@@ -77,7 +79,7 @@ export function App() {
         </main>
 
         <BackgroundMusicPlayer
-          autoStartSignal={musicStartSignal}
+          playTriggerSignal={musicStartSignal}
           muted={progress.muted}
         />
 

@@ -1,24 +1,42 @@
 /**
  * ARCHIVO DE CONFIGURACIÓN PERSONALIZABLE POR DANIEL
  * --------------------------------------------------
- * Edita aquí los enlaces de tu canción (Día 8), las rutas de tus fotografías (Días 6 y 19)
- * y la ruta de tu nota de voz (Día 10).
+ * Edita aquí los enlaces de tu canción (Día 8), las rutas de tus fotografías (Días 6 y 19),
+ * la ruta de tu nota de voz (Día 10) y las notificaciones automáticas a tu WhatsApp.
  */
 
 const withBase = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 
 export const PERSONAL_CONFIG = {
+  // MÚSICA DE FONDO: Frank Sinatra - Jingle Bells
+  backgroundMusic: {
+    title: 'Jingle Bells',
+    artist: 'Frank Sinatra',
+    youtubeVideoId: '-aQw3DoGuqs',
+    // Si subes un MP3 en /public/music/frank-sinatra-jingle-bells.mp3, cambia esto a true:
+    useLocalMp3: false,
+    localMp3Path: withBase('music/frank-sinatra-jingle-bells.mp3'),
+  },
+
+  // NOTIFICACIONES A DANIEL (+57 3013453853) cuando Gabi abre un regalo
+  notifications: {
+    whatsappNumber: '573013453853',
+    // Para recibir WhatsApp automático GRATIS sin backend:
+    // 1. Guarda +34 644 52 74 88 (CallMeBot) y envíale: "I allow callmebot to send me messages"
+    // 2. Pega aquí el apikey que te responda el bot:
+    callMeBotApiKey: '',
+    // Opcional: si usas Make, Zapier, Pipedream o ntfy.sh, pega aquí tu webhook URL:
+    webhookUrl: '',
+  },
+
   // DÍA 8: Canción especial (pega tu enlace real de Spotify o YouTube aquí)
   song: {
     title: 'Nuestra canción especial',
     artist: 'Elegida especialmente para ti, Gabi',
-    // Ejemplo Spotify: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT'
-    // Ejemplo YouTube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
     externalUrl: '',
-    // Opcional: si agregas un archivo mp3 propio en /public/music/nuestra-cancion.mp3
     localAudioPath: withBase('music/nuestra-cancion.mp3'),
-    winningDiscIndex: 1, // 0, 1 o 2 (el segundo disco por defecto)
+    winningDiscIndex: 1,
   },
 
   // DÍA 6: Rompecabezas (coloca tu foto en /public/images/recuerdos/foto-1.jpg)

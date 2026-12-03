@@ -8,10 +8,11 @@ import { ChristmasScene } from './ChristmasScene'
 
 interface HeroCoverProps {
   completedCount: number
+  onStartMusic?: () => void
   onDiscover: () => void
 }
 
-export function HeroCover({ completedCount, onDiscover }: HeroCoverProps) {
+export function HeroCover({ completedCount, onStartMusic, onDiscover }: HeroCoverProps) {
   const [countdown, setCountdown] = useState(() => getCountdownToChristmas())
   const [isOpening, setIsOpening] = useState(false)
   const prefersReduced = useReducedMotion()
@@ -26,6 +27,7 @@ export function HeroCover({ completedCount, onDiscover }: HeroCoverProps) {
   const handleDiscoverClick = () => {
     if (isOpening) return
     setIsOpening(true)
+    onStartMusic?.()
     soundEngine.playOpenGift()
     const delay = prefersReduced ? 200 : 980
     window.setTimeout(() => {

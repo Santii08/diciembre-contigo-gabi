@@ -1,13 +1,11 @@
-import { Music, Pause, Play, Volume2, VolumeX } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Music, Pause, Play } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { PERSONAL_CONFIG } from '../../data/config'
 
 interface BackgroundMusicPlayerProps {
-  autoStartSignal: number
+  playTriggerSignal: number
   muted: boolean
 }
-
-const YOUTUBE_VIDEO_ID = '-aQw3DoGuqs' // Frank Sinatra - Jingle Bells (Official Topic)
-const LOCAL_AUDIO_URL = `${import.meta.env.BASE_URL}music/frank-sinatra-jingle-bells.mp3`
 
 interface YTPlayer {
   playVideo: () => void
@@ -15,6 +13,7 @@ interface YTPlayer {
   mute: () => void
   unMute: () => void
   setVolume: (vol: number) => void
+  getPlayerState?: () => number
   destroy: () => void
 }
 
@@ -24,11 +23,14 @@ declare global {
       Player: new (
         el: HTMLElement | string,
         opts: {
+          width?: number | string
+          height?: number | string
           videoId: string
           playerVars?: Record<string, string | number>
           events?: {
             onReady?: (e: { target: YTPlayer }) => void
             onStateChange?: (e: { data: number }) => void
+            onError?: () => void
           }
         },
       ) => YTPlayer
@@ -37,71 +39,92 @@ declare global {
   }
 }
 
-export function BackgroundMusicPlayer({ autoStartSignal, muted }: BackgroundMusicPlayerProps) {
+export function BackgroundMusicPlayer({
+  playTriggerSignal,
+  muted,
+}: BackgroundMusicPlayerProps) {
+  const { youtubeVideoId, useLocalMp3, localMp3Path, title, artist } =
+    PERSONAL_CONFIG.backgroundMusic
+
   const [playing, setPlaying] = useState(false)
-  const [userPaused, setUserPaused] = useState(false)
-  const [useLocalMp3, setUseLocalMp3] = useState<boolean | null>(null)
   const [ytReady, setYtReady] = useState(false)
+  const [ytBlocked, setYtBlocked] = useState(false)
 
   const audioRef = useRef<HTMLAudioElement>(null)
   const ytContainerRef = useRef<HTMLDivElement>(null)
   const ytPlayerRef = useRef<YTPlayer | null>(null)
-  const pendingPlayRef = useRef(false)
+  const userPausedRef = useRef(false)
+  const wantsPlayRef = useRef(false)
 
-  // Detect optional local MP3 in /public/music/frank-sinatra-jingle-bells.mp3
-  useEffect(() => {
-    let active = true
-    fetch(LOCAL_AUDIO_URL, { method: 'HEAD' })
-      .then((res) => {
-        if (!active) return
-        const ct = res.headers.get('content-type') ?? ''
-        setUseLocalMp3(res.ok && !ct.includes('text/html'))
-      })
-      .catch(() => {
-        if (active) setUseLocalMp3(false)
-      })
-    return () => {
-      active = false
+  const startPlayback = useCallback(() => {
+    if (userPausedRef.current || muted) return
+    wantsPlayRef.current = true
+
+    if (useLocalMp3 && audioRef.current) {
+      audioRef.current.volume = 0.36
+      void audioRef.current
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => {})
+      return
     }
-  }, [])
 
-  // Load YouTube IFrame API when using YouTube stream
+    if (ytPlayerRef.current && ytReady) {
+      try {
+        ytPlayerRef.current.unMute()
+        ytPlayerRef.current.setVolume(40)
+        ytPlayerRef.current.playVideo()
+      } catch {
+        // Browser may require another direct click on the button
+      }
+    }
+  }, [useLocalMp3, ytReady, muted])
+
+  // Load YouTube IFrame API immediately on mount
   useEffect(() => {
-    if (useLocalMp3 !== false) return
+    if (useLocalMp3) return
 
     const initPlayer = () => {
       if (!ytContainerRef.current || ytPlayerRef.current || !window.YT?.Player) return
       ytPlayerRef.current = new window.YT.Player(ytContainerRef.current, {
-        videoId: YOUTUBE_VIDEO_ID,
+        width: 200,
+        height: 200,
+        videoId: youtubeVideoId,
         playerVars: {
           autoplay: 0,
           controls: 0,
           disablekb: 1,
           fs: 0,
           loop: 1,
-          playlist: YOUTUBE_VIDEO_ID,
+          playlist: youtubeVideoId,
           modestbranding: 1,
           playsinline: 1,
           rel: 0,
+          origin: window.location.origin,
         },
         events: {
           onReady: (event) => {
-            event.target.setVolume(38)
+            event.target.setVolume(40)
             if (muted) event.target.mute()
             setYtReady(true)
-            if (pendingPlayRef.current) {
-              pendingPlayRef.current = false
+            if (wantsPlayRef.current && !userPausedRef.current && !muted) {
+              event.target.unMute()
               event.target.playVideo()
-              setPlaying(true)
             }
           },
           onStateChange: (event) => {
             // 1 = playing, 2 = paused, 0 = ended
-            if (event.data === 1) setPlaying(true)
-            else if (event.data === 2) setPlaying(false)
-            else if (event.data === 0) {
+            if (event.data === 1) {
+              setPlaying(true)
+            } else if (event.data === 2) {
+              setPlaying(false)
+            } else if (event.data === 0) {
               ytPlayerRef.current?.playVideo()
             }
+          },
+          onError: () => {
+            setYtBlocked(true)
+            setPlaying(false)
           },
         },
       })
@@ -112,7 +135,9 @@ export function BackgroundMusicPlayer({ autoStartSignal, muted }: BackgroundMusi
       return
     }
 
-    const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]')
+    const existingScript = document.querySelector(
+      'script[src="https://www.youtube.com/iframe_api"]',
+    )
     if (!existingScript) {
       const tag = document.createElement('script')
       tag.src = 'https://www.youtube.com/iframe_api'
@@ -125,7 +150,7 @@ export function BackgroundMusicPlayer({ autoStartSignal, muted }: BackgroundMusi
       prevReady?.()
       initPlayer()
     }
-  }, [useLocalMp3, muted])
+  }, [useLocalMp3, youtubeVideoId, muted])
 
   // Sync mute state
   useEffect(() => {
@@ -133,41 +158,55 @@ export function BackgroundMusicPlayer({ autoStartSignal, muted }: BackgroundMusi
       audioRef.current.muted = muted
     }
     if (ytPlayerRef.current && ytReady) {
-      if (muted) ytPlayerRef.current.mute()
-      else ytPlayerRef.current.unMute()
+      if (muted) {
+        ytPlayerRef.current.mute()
+        setPlaying(false)
+      } else {
+        ytPlayerRef.current.unMute()
+      }
     }
   }, [muted, ytReady])
 
-  // Auto-start cleanly on first explicit user gesture ("Descubrir mi calendario")
+  // Auto-start on first user interaction anywhere on the page (pointerdown / keydown)
   useEffect(() => {
-    if (autoStartSignal === 0 || userPaused || muted) return
+    const handleFirstGesture = () => {
+      if (!userPausedRef.current && !playing && !muted) {
+        startPlayback()
+      }
+    }
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true })
+    window.addEventListener('keydown', handleFirstGesture, { passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture)
+      window.removeEventListener('keydown', handleFirstGesture)
+    }
+  }, [startPlayback, playing, muted])
 
-    if (useLocalMp3 && audioRef.current) {
-      audioRef.current.volume = 0.35
-      void audioRef.current.play().then(() => setPlaying(true)).catch(() => {})
+  // Explicit signal from synchronous cover CTA click
+  useEffect(() => {
+    if (playTriggerSignal > 0) {
+      userPausedRef.current = false
+      startPlayback()
+    }
+  }, [playTriggerSignal, startPlayback])
+
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation()
+
+    if (ytBlocked && !useLocalMp3) {
+      window.open(`https://www.youtube.com/watch?v=${youtubeVideoId}`, '_blank', 'noopener,noreferrer')
       return
     }
 
-    if (ytPlayerRef.current && ytReady) {
-      ytPlayerRef.current.playVideo()
-      setPlaying(true)
-    } else {
-      pendingPlayRef.current = true
-    }
-  }, [autoStartSignal, useLocalMp3, ytReady, userPaused, muted])
-
-  const handleToggle = () => {
     if (useLocalMp3 && audioRef.current) {
       if (playing) {
         audioRef.current.pause()
         setPlaying(false)
-        setUserPaused(true)
+        userPausedRef.current = true
       } else {
-        audioRef.current.volume = 0.35
-        void audioRef.current.play().then(() => {
-          setPlaying(true)
-          setUserPaused(false)
-        })
+        userPausedRef.current = false
+        audioRef.current.volume = 0.36
+        void audioRef.current.play().then(() => setPlaying(true))
       }
       return
     }
@@ -176,73 +215,79 @@ export function BackgroundMusicPlayer({ autoStartSignal, muted }: BackgroundMusi
       if (playing) {
         ytPlayerRef.current.pauseVideo()
         setPlaying(false)
-        setUserPaused(true)
+        userPausedRef.current = true
       } else {
+        userPausedRef.current = false
+        wantsPlayRef.current = true
         ytPlayerRef.current.unMute()
-        ytPlayerRef.current.setVolume(38)
+        ytPlayerRef.current.setVolume(40)
         ytPlayerRef.current.playVideo()
-        setPlaying(true)
-        setUserPaused(false)
       }
     } else {
-      pendingPlayRef.current = !pendingPlayRef.current
-      setUserPaused(false)
+      userPausedRef.current = false
+      wantsPlayRef.current = true
     }
   }
 
   return (
     <>
-      {useLocalMp3 && <audio ref={audioRef} src={LOCAL_AUDIO_URL} loop preload="none" />}
+      {useLocalMp3 && <audio ref={audioRef} src={localMp3Path} loop preload="auto" />}
 
-      {/* Off-screen tiny YouTube player container (1x1 keeps audio active cleanly without visual clutter) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -bottom-10 -left-10 h-1 w-1 overflow-hidden opacity-0"
-      >
-        <div ref={ytContainerRef} />
-      </div>
+      {/* 200x200 in-viewport practically-invisible player so YouTube permits playback cleanly */}
+      {!useLocalMp3 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed right-0 bottom-0 z-0 h-[200px] w-[200px] overflow-hidden opacity-[0.001]"
+        >
+          <div ref={ytContainerRef} />
+        </div>
+      )}
 
-      {/* Tactile Editorial Music Medallion in Bottom-Left */}
+      {/* Editorial Music Medallion */}
       <div className="fixed right-3 bottom-3 z-30 sm:right-5 sm:bottom-5">
         <button
           type="button"
           onClick={handleToggle}
           aria-label={
             playing
-              ? 'Pausar música de fondo: Frank Sinatra - Jingle Bells'
-              : 'Reproducir música de fondo: Frank Sinatra - Jingle Bells'
+              ? `Pausar música de fondo: ${artist} - ${title}`
+              : `Escuchar música de fondo: ${artist} - ${title}`
           }
-          className="paper-artisan group inline-flex min-h-10 cursor-pointer items-center gap-2.5 rounded-full border border-dorado/70 px-3.5 py-1.5 text-left shadow-[0_10px_24px_-10px_rgba(121,45,71,0.38)] transition-all hover:-translate-y-0.5 hover:border-vino/60"
+          className="paper-artisan group inline-flex min-h-10 cursor-pointer items-center gap-2.5 rounded-full border border-dorado/75 px-3.5 py-1.5 text-left shadow-[0_10px_24px_-10px_rgba(121,45,71,0.38)] transition-all hover:-translate-y-0.5 hover:border-vino/60"
         >
           <span
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dorado/60 transition-colors ${
+            className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dorado/60 transition-colors ${
               playing ? 'bg-vino text-dorado-light' : 'bg-rosa-suave text-vino'
             }`}
           >
+            {!playing && !ytBlocked && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 animate-ping rounded-full bg-dorado/40"
+              />
+            )}
             {playing ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <Pause className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
             ) : (
-              <Play className="ml-0.5 h-3.5 w-3.5" aria-hidden="true" />
+              <Play className="relative z-10 ml-0.5 h-3.5 w-3.5" aria-hidden="true" />
             )}
           </span>
 
-          <div className="hidden pr-1 sm:block">
-            <p className="flex items-center gap-1 text-[10px] font-semibold tracking-wider text-vino uppercase">
+          <div className="pr-1">
+            <p className="flex items-center gap-1 text-[9.5px] font-semibold tracking-wider text-vino uppercase sm:text-[10px]">
               <Music className="h-2.5 w-2.5 text-dorado-dark" aria-hidden="true" />
-              <span>{playing ? 'Sonando ahora' : 'Música navideña'}</span>
+              <span>
+                {ytBlocked
+                  ? 'Abrir canción'
+                  : playing
+                    ? 'Sonando ahora'
+                    : 'Toca para escuchar'}
+              </span>
             </p>
             <p className="font-letter text-xs leading-tight font-semibold text-tinta italic">
-              Frank Sinatra · Jingle Bells
+              {artist} · {title}
             </p>
           </div>
-
-          <span className="text-[11px] font-medium text-vino sm:hidden">
-            {playing ? (
-              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-            )}
-          </span>
         </button>
       </div>
     </>
