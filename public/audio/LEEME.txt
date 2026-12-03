@@ -1,0 +1,4 @@
+Coloca aquí tu grabación de voz para el Día 10 con el nombre exacto:
+- mensaje-gabi.mp3
+
+O si prefieres otro nombre o formato (.m4a, .wav), actualiza `voiceMessagePath` en `src/data/config.ts`.

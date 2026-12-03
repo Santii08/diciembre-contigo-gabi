@@ -1,0 +1,299 @@
+import { Info } from 'lucide-react'
+import type { CalendarDayMeta } from '../../data/calendarDays'
+import { DAY_18_CONTENT, DAY_3_CONTENT } from '../../data/messages'
+import type { useAdventProgress } from '../../hooks/useAdventProgress'
+import { ChristmasFinaleGame } from '../ChristmasFinale/ChristmasFinaleGame'
+import { CrosswordGame } from '../Crossword/CrosswordGame'
+import { DragEnvelopeGame } from '../DragEnvelope/DragEnvelopeGame'
+import { FlowerGardenGame } from '../FlowerGarden/FlowerGardenGame'
+import { FortuneCookieGame } from '../FortuneCookie/FortuneCookieGame'
+import { HeartPopGame } from '../HeartGame/HeartPopGame'
+import { HeartKeysGame } from '../HeartKeys/HeartKeysGame'
+import { MemoryGame } from '../MemoryGame/MemoryGame'
+import { Modal } from '../Modal/Modal'
+import { MusicDiscsGame } from '../MusicDiscs/MusicDiscsGame'
+import { MysteryBoxesGame } from '../MysteryBoxes/MysteryBoxesGame'
+import { NatureGiftsGame } from '../NatureGifts/NatureGiftsGame'
+import { PhotoBoothGame } from '../PhotoBooth/PhotoBoothGame'
+import { PrizeWheelGame } from '../PrizeWheel/PrizeWheelGame'
+import { PuzzleGame } from '../Puzzle/PuzzleGame'
+import { QuestionWheelGame } from '../QuestionWheel/QuestionWheelGame'
+import { ScratchCardGame } from '../ScratchCard/ScratchCardGame'
+import { SealedLetterGame } from '../SealedLetter/SealedLetterGame'
+import { SnowGlobeGame } from '../SnowGlobe/SnowGlobeGame'
+import { StarConnectGame } from '../StarGame/StarConnectGame'
+import { TreasureHuntGame } from '../TreasureHunt/TreasureHuntGame'
+import { VoiceMessageGame } from '../VoiceMessage/VoiceMessageGame'
+
+interface DayExperienceModalProps {
+  dayMeta: CalendarDayMeta | null
+  progress: ReturnType<typeof useAdventProgress>
+  onClose: () => void
+}
+
+export function DayExperienceModal({
+  dayMeta,
+  progress,
+  onClose,
+}: DayExperienceModalProps) {
+  if (!dayMeta) {
+    return (
+      <Modal open={false} onClose={onClose} title="">
+        <div />
+      </Modal>
+    )
+  }
+
+  const alreadyCompleted = progress.completedDays.includes(dayMeta.day)
+  const completeDay = () => progress.markDayCompleted(dayMeta.day)
+
+  const renderContent = () => {
+    switch (dayMeta.day) {
+      case 3:
+        return (
+          <ScratchCardGame
+            day={3}
+            alreadyCompleted={alreadyCompleted}
+            onSaveCoupon={() =>
+              progress.savePrize({
+                id: 'day-3-cita',
+                day: 3,
+                title: 'Cita Sorpresa (Primer Regalito)',
+                description: DAY_3_CONTENT.prize,
+              })
+            }
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 4:
+        return (
+          <HeartPopGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 5:
+        return (
+          <SealedLetterGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 6:
+        return (
+          <PuzzleGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 7:
+        return (
+          <PrizeWheelGame
+            savedPrize={progress.day7Prize}
+            onWinPrize={(prizeText) => {
+              progress.setDay7Prize(prizeText)
+              progress.savePrize({
+                id: 'day-7-ruleta',
+                day: 7,
+                title: 'Premio de la Ruleta de los Mimos',
+                description: prizeText,
+              })
+              completeDay()
+            }}
+            onReturn={onClose}
+          />
+        )
+      case 8:
+        return (
+          <MusicDiscsGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 9:
+        return (
+          <MemoryGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 10:
+        return (
+          <VoiceMessageGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 11:
+        return (
+          <TreasureHuntGame
+            alreadyCompleted={alreadyCompleted}
+            onSaveTreasureCoupon={() =>
+              progress.savePrize({
+                id: 'day-11-tesoro',
+                day: 11,
+                title: 'Invitación a Cita Sorpresa (Tesoro Encontrado)',
+                description:
+                  'Cita sorpresa organizada por completo por Daniel. ¡Tu próximo recuerdo bonito está por escribirse!',
+              })
+            }
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 12:
+        return (
+          <MysteryBoxesGame
+            savedBoxId={progress.day12BoxId}
+            onSelectBox={(boxId, title, description) => {
+              progress.setDay12BoxId(boxId)
+              progress.savePrize({
+                id: 'day-12-caja',
+                day: 12,
+                title: `Regalo Misterioso (${title})`,
+                description,
+              })
+              completeDay()
+            }}
+            onReturn={onClose}
+          />
+        )
+      case 13:
+        return (
+          <CrosswordGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={() => {
+              progress.setDay13Solved()
+              completeDay()
+            }}
+            onReturn={onClose}
+          />
+        )
+      case 14:
+        return (
+          <DragEnvelopeGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 15:
+        return (
+          <FlowerGardenGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 16:
+        return (
+          <StarConnectGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 17:
+        return (
+          <FortuneCookieGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 18:
+        return (
+          <ScratchCardGame
+            day={18}
+            alreadyCompleted={alreadyCompleted}
+            onSaveCoupon={() =>
+              progress.savePrize({
+                id: 'day-18-princesa',
+                day: 18,
+                title: 'Una Tarde de Princesa',
+                description: DAY_18_CONTENT.prize,
+              })
+            }
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 19:
+        return (
+          <PhotoBoothGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 20:
+        return (
+          <QuestionWheelGame
+            savedAnswers={progress.day20Answers}
+            alreadyCompleted={alreadyCompleted}
+            onSaveAnswer={progress.saveDay20Answer}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 21:
+        return (
+          <HeartKeysGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 22:
+        return (
+          <SnowGlobeGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 23:
+        return (
+          <NatureGiftsGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      case 24:
+        return (
+          <ChristmasFinaleGame
+            alreadyCompleted={alreadyCompleted}
+            onComplete={completeDay}
+            onReturn={onClose}
+          />
+        )
+      default:
+        return null
+    }
+  }
+
+  return (
+    <Modal
+      open={Boolean(dayMeta)}
+      onClose={onClose}
+      title={`Día ${dayMeta.day} — ${dayMeta.title}`}
+      subtitle={`${dayMeta.day} de diciembre de 2026 · ${dayMeta.category}`}
+    >
+      {/* Clear Instructions Banner */}
+      <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-rosa/70 bg-rosa-suave/35 px-4 py-3 text-left text-xs leading-relaxed text-tinta-suave sm:text-sm">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-vino" aria-hidden="true" />
+        <p>{dayMeta.instructions}</p>
+      </div>
+
+      {renderContent()}
+    </Modal>
+  )
+}

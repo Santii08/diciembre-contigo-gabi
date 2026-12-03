@@ -1,0 +1,118 @@
+export const BOGOTA_TIMEZONE = 'America/Bogota'
+export const ADVENT_YEAR = 2026
+export const ADVENT_MONTH = 12
+export const ADVENT_FIRST_DAY = 3
+export const ADVENT_LAST_DAY = 24
+export const TOTAL_DAYS = 22
+
+export interface BogotaDateParts {
+  year: number
+  month: number
+  day: number
+  hour: number
+  minute: number
+  second: number
+}
+
+const bogotaFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: BOGOTA_TIMEZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+})
+
+/**
+ * Extracts exact calendar & wall-clock components in America/Bogota.
+ */
+export function getBogotaDateParts(now: Date = new Date()): BogotaDateParts {
+  const parts = bogotaFormatter.formatToParts(now)
+  const get = (type: Intl.DateTimeFormatPartTypes): number => {
+    const found = parts.find((p) => p.type === type)
+    return found ? Number.parseInt(found.value, 10) : 0
+  }
+
+  return {
+    year: get('year'),
+    month: get('month'),
+    day: get('day'),
+    hour: get('hour'),
+    minute: get('minute'),
+    second: get('second'),
+  }
+}
+
+/**
+ * Returns the exact UTC epoch ms corresponding to 00:00:00 in America/Bogota (UTC-5)
+ * for the given December 2026 day.
+ */
+export function getUnlockTimestampBogota(day: number): number {
+  const padded = String(day).padStart(2, '0')
+  return Date.parse(`${ADVENT_YEAR}-12-${padded}T00:00:00-05:00`)
+}
+
+/**
+ * Checks in real time (America/Bogota) whether the given Advent day (3..24) is unlocked.
+ * Never trusts client-side visual timers alone.
+ */
+export function isDayUnlocked(day: number, now: Date = new Date()): boolean {
+  if (day < ADVENT_FIRST_DAY || day > ADVENT_LAST_DAY) return false
+  return now.getTime() >= getUnlockTimestampBogota(day)
+}
+
+/**
+ * Returns true if the given day matches today's date in Bogota during Dec 2026.
+ */
+export function isTodayAdventDay(day: number, now: Date = new Date()): boolean {
+  const parts = getBogotaDateParts(now)
+  return parts.year === ADVENT_YEAR && parts.month === ADVENT_MONTH && parts.day === day
+}
+
+export interface CountdownBreakdown {
+  days: number
+  hours: number
+  minutes: number
+  seconds: number
+  totalMs: number
+  reached: boolean
+}
+
+export function getCountdownToTimestamp(targetMs: number, now: Date = new Date()): CountdownBreakdown {
+  const diff = targetMs - now.getTime()
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, totalMs: 0, reached: true }
+  }
+
+  const totalSeconds = Math.floor(diff / 1000)
+  const days = Math.floor(totalSeconds / 86400)
+  const hours = Math.floor((totalSeconds % 86400) / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+
+  return { days, hours, minutes, seconds, totalMs: diff, reached: false }
+}
+
+/**
+ * Countdown until Christmas (25 Dec 2026 00:00:00 America/Bogota).
+ */
+export function getCountdownToChristmas(now: Date = new Date()): CountdownBreakdown {
+  const christmasMs = Date.parse(`${ADVENT_YEAR}-12-25T00:00:00-05:00`)
+  return getCountdownToTimestamp(christmasMs, now)
+}
+
+export function getCountdownToDay(day: number, now: Date = new Date()): CountdownBreakdown {
+  return getCountdownToTimestamp(getUnlockTimestampBogota(day), now)
+}
+
+export function formatBogotaNow(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('es-CO', {
+    timeZone: BOGOTA_TIMEZONE,
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(now)
+}

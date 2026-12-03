@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vino: #762D45;
+  --color-vino-dark: #571E31;
+  --color-vino-light: #96415D;
+  --color-rosa: #E8B9C4;
+  --color-rosa-suave: #F5DCE2;
+  --color-crema: #FFF8F0;
+  --color-dorado: #D6B16D;
+  --color-dorado-light: #EBD19E;
+  --color-dorado-dark: #B18A44;
+  --color-blanco: #FFFCF8;
+  --color-tinta: #381823;
+  --color-tinta-suave: #6C4754;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-letter: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-crema: #FFF8F0;
+  --bg-blanco: #FFFCF8;
+  --vino: #762D45;
+  --rosa-empolvado: #E8B9C4;
+  --rosa-suave: #F5DCE2;
+  --dorado: #D6B16D;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-crema);
+  color: #381823;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(232, 185, 196, 0.28), transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(214, 177, 109, 0.18), transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(118, 45, 69, 0.08), transparent 50%),
+    #FFF8F0;
+  overflow-x: clip;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, textarea, select, [tabindex="0"]):focus-visible {
+  outline: 2.5px solid #762D45;
+  outline-offset: 3px;
+}
+
+/* Native <dialog> modal scroll containment per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-inline-size: min(94vw, 760px);
+  max-block-size: 92dvh;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgba(45, 14, 24, 0.56);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-scroll-body {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+/* Subtle paper texture overlay */
+.paper-card {
+  background-color: #FFFCF8;
+  background-image:
+    radial-gradient(rgba(214, 177, 109, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 252, 248, 0.96), rgba(255, 248, 240, 0.98));
+  background-size: 22px 22px, 100% 100%;
+}
+
+.gold-foil {
+  background: linear-gradient(
+    135deg,
+    #B88D44 0%,
+    #EBD19E 35%,
+    #D6B16D 60%,
+    #F3DFB6 82%,
+    #B18A44 100%
+  );
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #9F7734, #D6B16D 50%, #9F7734);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gentle compositor-only ambient animations gated by reduced motion */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(24px, 106dvh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-record {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-slow 4.8s ease-in-out infinite;
+  }
+}
+
+.animate-twinkle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+}
+
+.animate-snow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-name: snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+.animate-spin-record {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin-record 5s linear infinite;
+  }
+}
+
+.paused-animations .animate-snow,
+.paused-animations .animate-float-slow,
+.paused-animations .animate-twinkle {
+  animation-play-state: paused !important;
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(245, 220, 226, 0.35);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 45, 69, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(118, 45, 69, 0.55);
+}

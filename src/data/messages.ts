@@ -1,0 +1,385 @@
+export const HERO_CONTENT = {
+  title: 'Diciembre contigo, Gabi ♡',
+  subtitle:
+    'Preparé algo para ti. No son grandes regalos ni cosas extraordinarias. Son pequeños pedacitos de cariño, uno para cada día, hasta que llegue Navidad. Espero que disfrutes descubrirlos tanto como yo disfruté prepararlos.',
+  cta: 'Descubrir mi calendario',
+}
+
+export const DAY_3_CONTENT = {
+  title: '¡Has ganado!',
+  intro:
+    '¡Bienvenida a tu primer regalito! Raspa la tarjeta y descubre qué premio te preparé. Y no hagas trampa, ¿eh? JAJAJA',
+  prize:
+    '¡FELICIDADES! Has ganado una cita sorpresa.\n\nEsta vez yo me encargo de organizarlo todo. Tú solamente tienes que venir con ganas de pasar un momento bonito conmigo. Incluye un plan especial, algo rico para comer y, por supuesto, muchos abrazos.',
+  buttonLabel: 'Guardar mi cupón',
+}
+
+export const DAY_4_CONTENT = {
+  messages: [
+    'Me encanta esa sonrisa tuya, especialmente cuando aparece sin que te des cuenta',
+    'Admiro la manera en la que eres tú misma, con tus ocurrencias, tus gestos y esa personalidad tan tuya',
+    'Hay algo en tus ojos que hace que a veces me quede mirándote un poquito más de la cuenta',
+    'Me gusta consentirte, sorprenderte y encontrar cualquier excusa para sacarte una sonrisa',
+    'De todas las personas con las que podría compartir mis días, qué bonito que la vida me haya permitido coincidir contigo',
+  ],
+  letterTitle: 'Un corazón para ti ♡',
+  letterBody: `Gabi:
+
+Si pudiera guardar algunas cosas en un lugar especial, guardaría tu sonrisa, tus ocurrencias, esos momentos en los que me haces reír sin proponértelo y hasta esas pequeñas cosas que quizás tú ni siquiera notas, pero que para mí tienen algo especial.
+
+A veces uno no necesita grandes acontecimientos para sentirse feliz. Basta con recibir un mensajito inesperado, escuchar una voz que le gusta, compartir una conversación que se alarga o simplemente saber que hay alguien con quien disfruta hablar.
+
+Y tú te has convertido en una de esas personas que hacen que los días tengan algo diferente.
+
+No sé si te lo digo lo suficiente, pero me encanta conocerte, descubrir cada parte de ti y encontrar nuevas razones para admirarte.
+
+Así que hoy quería regalarte cinco pequeños recordatorios de algo que espero que nunca olvides: eres una persona muy especial y mereces que te quieran bonito, que te cuiden y que nunca te falten motivos para sonreír.
+
+Con mucho cariño,
+
+Daniel ❤️`,
+}
+
+export const DAY_5_CONTENT = {
+  title: 'Unas palabras para ti',
+  body: `Gabi:
+
+Hay personas que llegan a nuestra vida de una manera que uno no alcanza a imaginar. No siempre sabemos qué tan importantes pueden llegar a ser, ni en qué momento empiezan a ocupar un espacio tan bonito en nuestros días. Simplemente sucede.
+
+Y creo que eso es parte de lo lindo de conocerte.
+
+Me gusta descubrirte poco a poco, conocer tus gustos, escuchar tus historias, aprender de tus ocurrencias y encontrar esas pequeñas cosas que te hacen ser tú. Me gusta cuando me cuentas algo que te emociona, cuando te ríes, cuando te pones consentida y hasta cuando tienes esos momentos en los que no sabes qué decir.
+
+Quiero que sepas que no solamente me parece bonita la persona que veo, sino también la que voy conociendo. Tu forma de pensar, tu personalidad, tus detalles y todas esas pequeñas partes de ti que hacen que seas alguien tan especial.
+
+A veces quisiera poder detener algunos momentos, no porque tengan que ser extraordinarios, sino precisamente porque son sencillos. Una conversación, una salida, una mirada, una risa inesperada o simplemente estar juntos sin necesitar hacer demasiado.
+
+Creo que las cosas bonitas también se encuentran ahí, en lo cotidiano, en los detalles que no necesitan una fecha especial y en las personas con las que uno disfruta hasta los momentos más simples.
+
+No quiero que sientas que tienes que ser perfecta, ni que todos tus días tienen que ser buenos. También puedes tener días difíciles, estar cansada, estar triste o simplemente no tener ganas de nada. No tienes que esconder esas partes de ti para merecer cariño.
+
+Si algo quisiera ofrecerte es tranquilidad, confianza, compañía y muchas razones para sonreír. Que puedas sentirte libre de ser tú, sin tener que fingir absolutamente nada.
+
+Gracias por permitirme conocerte, por cada momento compartido y por todas esas pequeñas cosas que, aunque quizás parezcan insignificantes, yo guardo con muchísimo cariño.
+
+Y si hay algo que quiero seguir haciendo, es descubrir nuevas versiones de ti, compartir más momentos y construir recuerdos que algún día podamos recordar con una sonrisa.
+
+Espero que nunca dudes de lo especial que eres, Gabi.
+
+Con mucho cariño,
+
+Daniel. ❤️`,
+}
+
+export const DAY_6_CONTENT = {
+  completionMessage:
+    '¡Lo lograste! Hay fotografías que simplemente guardamos y otras que nos hacen volver a sentir lo bonito de un momento. Esta es de esas que me gusta conservar porque tiene un pedacito de nuestra historia',
+}
+
+export const DAY_7_CONTENT = {
+  completionMessage:
+    '¡NOOO, qué suerte tienes! JAJAJA. Bueno, realmente todos los premios estaban preparados para ti. Guarda tu resultado porque tienes que reclamarlo conmigo. Y sí, pienso cumplirlo',
+}
+
+export const DAY_8_CONTENT = {
+  intro:
+    'Dicen que hay canciones que se vuelven especiales porque nos recuerdan a alguien. Hoy quiero regalarte una de esas',
+  discovery:
+    'Si alguna vez escuchas esta canción y te acuerdas de mí, ya habrá cumplido su propósito. Porque hay sentimientos que a veces se explican mejor con una canción que con mil palabras',
+}
+
+export const DAY_9_CONTENT = {
+  pairs: [
+    { id: 'tulipanes', label: 'Tulipanes', fragment: 'Entre tantas', order: 0 },
+    { id: 'estrellas', label: 'Estrellas', fragment: 'casualidades de la vida,', order: 1 },
+    { id: 'luna', label: 'Luna', fragment: 'conocerte', order: 2 },
+    { id: 'carta', label: 'Carta', fragment: 'se convirtió en', order: 3 },
+    { id: 'corazon', label: 'Corazón', fragment: 'una de mis', order: 4 },
+    { id: 'regalo', label: 'Regalo', fragment: 'coincidencias', order: 5 },
+    { id: 'sol', label: 'Sol', fragment: 'más bonitas', order: 6 },
+    { id: 'mariposa', label: 'Mariposa', fragment: 'de este camino', order: 7 },
+  ],
+  finalPhrase:
+    'Entre tantas casualidades de la vida, conocerte se convirtió en una de mis coincidencias más bonitas de este camino',
+}
+
+export const DAY_10_CONTENT = {
+  transcript:
+    'Holaaa, Gabi. Bueno, hoy quería hacer algo un poquito diferente. Solo pasaba por aquí para recordarte que espero que estés teniendo un día muy bonito, que sonrías mucho y que nunca te falten motivos para estar feliz. Y bueno, que sepas que hay alguien por aquí que piensa en ti y que disfruta muchísimo poder compartir contigo. Te mando un besito enorme',
+}
+
+export const DAY_11_CONTENT = {
+  intro:
+    'Hay un pequeño tesoro escondido para ti. Pero antes tendrás que demostrar que tienes lo necesario para encontrarlo. Lee cada pista con atención y sigue el camino. ¡Buena suerte, exploradora!',
+  clues: [
+    {
+      number: 1,
+      question:
+        'Aparezco cuando el sol se despide, ilumino las noches y a veces me ves completa, otras veces parezco desaparecer. ¿Quién soy?',
+      answer: 'LUNA',
+      hint: 'Tiene 4 letras e ilumina la noche.',
+    },
+    {
+      number: 2,
+      question:
+        'No tengo voz, pero puedo hacerte escuchar lo que alguien siente. Puedo guardarme en un sobre y llegar a tus manos para hacerte sonreír. ¿Qué soy?',
+      answer: 'CARTA',
+      hint: 'Se guarda en un sobre y lleva palabras escritas.',
+    },
+    {
+      number: 3,
+      question:
+        'Puedo tener muchos colores, regalar alegría y llenar de vida cualquier lugar. Algunas personas me regalan para expresar lo que las palabras no siempre alcanzan. ¿Qué soy?',
+      answer: 'FLOR',
+      hint: 'Como los tulipanes o los lirios (4 letras).',
+    },
+    {
+      number: 4,
+      question:
+        'No soy una puerta, pero puedo abrir algo que está cerrado. No soy un regalo, pero puedo llevarte hasta uno. ¿Qué soy?',
+      answer: 'LLAVE',
+      hint: 'La giras en una cerradura para abrir un cofre.',
+    },
+  ],
+  chestContent: `¡TESORO ENCONTRADO!
+
+¡Lo lograste, exploradora! Llegaste hasta el final y encontraste algo que estaba guardando especialmente para ti.
+
+Tu premio es una invitación a una cita sorpresa. Esta vez no tendrás que organizar absolutamente nada: yo me encargo de preparar un plan bonito para compartir juntos.
+
+Pero hay algo más dentro de este cofre: un recordatorio de que las mejores aventuras no siempre consisten en llegar a algún lugar, sino en encontrar personas con las que vale la pena recorrer el camino.
+
+Tu próximo recuerdo bonito está por escribirse. ♡`,
+}
+
+export const DAY_12_CONTENT = {
+  finalMessage:
+    'No importa cuál escogiste, las tres tienen algo en común: todas fueron preparadas pensando en ti. Y sí, puedes reclamar tu premio',
+}
+
+export const DAY_13_CONTENT = {
+  finalMessage:
+    '¡Muy bien! Parece que tienes bastante talento para esto. Aunque tengo que admitir que mi parte favorita de este juego no era comprobar qué tan buena eres resolviendo crucigramas, sino encontrar otra excusa para prepararte algo bonito',
+}
+
+export const DAY_14_CONTENT = {
+  title: 'Abre cuando me extrañes ♡',
+  body: `Gabi:
+
+Si estás leyendo esto, quiero que por un momento te imagines que estoy a tu lado. Que estoy acercándome para darte uno de esos abrazos que duran un poquito más de lo normal, de esos en los que no hace falta decir demasiado porque simplemente se siente bonito estar ahí.
+
+Quizás hoy me extrañes, quizás hayas tenido un día complicado o quizás simplemente te dieron ganas de leer algo mío. Sea cual sea la razón, quiero que sepas que me alegra que hayas llegado hasta aquí.
+
+A veces me gustaría tener la posibilidad de aparecer en esos momentos en los que necesitas un abrazo, cuando algo te preocupa, cuando tienes una noticia que contar o cuando simplemente quieres compartir una tontería que te hizo reír.
+
+Me gustaría poder acompañarte en los días extraordinarios, pero también en esos días comunes que parecen no tener nada especial. Porque creo que querer compartir la vida con alguien también significa disfrutar de lo sencillo: preguntarte cómo estuvo tu día, escucharte hablar de cualquier cosa, acompañarte mientras haces tus cosas o simplemente estar juntos sin necesidad de llenar cada silencio.
+
+Quiero que nunca sientas que tienes que estar bien todo el tiempo. Está bien tener días en los que no tengas ganas de sonreír, días en los que estés sensible o momentos en los que necesites un poquito más de paciencia. No tienes que demostrar nada para merecer cariño.
+
+Y aunque no siempre pueda estar físicamente contigo, espero que nunca te falte la certeza de que hay alguien que desea verte bien, que celebra tus alegrías y que también quiere acompañarte cuando las cosas no salen como esperabas.
+
+Si pudiera pedirte algo, sería que nunca dejes de ser tú. Que sigas persiguiendo tus sueños, que te permitas equivocarte, aprender, reírte fuerte, emocionarte por las cosas pequeñas y disfrutar de todo lo bonito que la vida tiene preparado para ti.
+
+No olvides lo valiosa que eres, ni permitas que un día difícil te haga dudar de todas las cosas bonitas que hay en ti.
+
+Y cuando termines de leer esto, imagina que te estoy dando un besito en la frente y diciéndote: tranquila, preciosa, mañana será otro día.
+
+Te mando un abrazo de esos que no tienen afán de terminar.
+
+Con mucho cariño,
+
+Daniel. ❤️`,
+}
+
+export const DAY_15_CONTENT = {
+  tulips: [
+    {
+      label: 'ADMIRO',
+      message:
+        'Admiro muchas cosas de ti, pero especialmente esa forma tan tuya de hacer que hasta los momentos más sencillos tengan algo especial',
+    },
+    {
+      label: 'AGRADEZCO',
+      message:
+        'Agradezco cada momento que compartimos, cada conversación y cada oportunidad de seguir descubriendo quién eres',
+    },
+    {
+      label: 'CARIÑO',
+      message:
+        'Quisiera que nunca te falten flores, motivos para sonreír y personas que sepan apreciar lo bonita que es tu forma de ser',
+    },
+  ],
+  finalMessage:
+    'Dicen que las flores necesitan tiempo, luz y cuidado para crecer. Y aunque no quiero compararte con una flor porque eres muchísimo más que eso, sí quiero recordarte que mereces todo lo bonito que pueda florecer en tu vida.\n\nY si pudiera elegir una flor para ti, volvería a elegir tulipanes. Porque desde que supe que te gustaban, cada vez que los veo me acuerdo de ti',
+}
+
+export const DAY_16_CONTENT = {
+  completionMessage:
+    'Mira qué bonito quedó. A veces pienso que es curioso cómo en un universo tan grande, con tantas personas y tantos caminos posibles, terminamos coincidiendo con personas que hacen que todo se sienta un poquito más bonito.\n\nY tú eres una de esas coincidencias que me alegra haber encontrado',
+}
+
+export const DAY_17_CONTENT = {
+  fortune: `Tu fortuna de hoy:
+
+Las estrellas dicen que alguien está planeando muchas más sonrisas contigo.
+
+Las probabilidades de recibir abrazos, postrecitos y consentimientos son del 100%.
+
+Pista: ese alguien no es precisamente Santa Claus... JAJAJA.
+
+Firmado: tu admirador secreto favorito. ♡`,
+}
+
+export const DAY_18_CONTENT = {
+  prize: `¡GANASTE!
+
+Una tarde de princesa.
+
+Tú eliges qué queremos hacer, dónde queremos ir y qué queremos comer. Yo me encargo de organizar el plan, acompañarte y consentirte.
+
+Condición: tienes prohibido preocuparte por organizar absolutamente nada`,
+}
+
+export const DAY_19_CONTENT = {
+  captions: [
+    'Un pequeño recuerdo que me gusta guardar',
+    'Una de esas imágenes que me sacan una sonrisa',
+    'Y una de las razones por las que quiero seguir llenando mi galería de momentos contigo',
+  ],
+  finalMessage:
+    'Por ahora son solamente tres fotografías, pero espero que con el tiempo tengamos muchísimas más. De esas que uno encuentra en la galería por casualidad, se queda mirándolas y termina sonriendo mientras recuerda lo bonito que fue ese día.\n\nQuiero más fotografías contigo, más planes espontáneos y más momentos de esos que no necesitan filtros para ser especiales',
+}
+
+export const DAY_20_CONTENT = {
+  questions: [
+    '¿Cuál ha sido tu momento favorito de los que hemos compartido?',
+    '¿Qué plan te gustaría que hiciéramos juntos?',
+    '¿Qué detalle mío te hace sonreír?',
+    '¿Qué canción te recuerda a nosotros?',
+    '¿Qué lugar te gustaría conocer conmigo?',
+    'Si pudiéramos repetir un día juntos, ¿cuál escogerías?',
+  ],
+  finalMessage:
+    'Me gustaría conocer todas tus respuestas, así que guárdalas. Porque ahora me toca a mí responderte las mismas preguntas cuando nos veamos. Quiero conocer también esos pequeños detalles que hacen especial nuestra historia desde tu perspectiva',
+}
+
+export const DAY_21_CONTENT = {
+  poemTitle: 'Para la niña que hace más bonitos mis días',
+  poem: `No sé qué tienen los días
+cuando apareces tú,
+quizás sea un poco de magia,
+o quizás sea tu luz.
+
+Hay sonrisas que son refugio,
+miradas que saben hablar,
+y personas que sin darse cuenta
+hacen todo más especial.
+
+Si la vida fuera un camino,
+qué bonito sería recorrerlo,
+descubriendo nuevos destinos,
+y encontrando motivos para sonreír de nuevo.
+
+No te prometo un cielo sin nubes,
+ni un mundo sin días grises,
+pero sí muchas ganas de hacerte sonreír,
+y de celebrar cada vez que lo consigas.
+
+Y si algún día me preguntaran
+qué regalo quisiera conservar,
+no pediría estrellas ni tesoros,
+pediría más momentos para recordar.
+
+Porque entre tantas cosas bonitas,
+y tantos regalos que ofrece la vida,
+qué suerte la mía de haber encontrado
+una persona tan especial como tú.
+
+Con cariño, Daniel. ♡`,
+}
+
+export const DAY_22_CONTENT = {
+  message:
+    'Si pudiera guardar un momento bonito de este diciembre en una bolita de nieve, seguramente escogería uno en el que estuvieras tú sonriendo.\n\nY cada vez que necesitara recordar lo bonito que puede ser un día, solamente tendría que agitarla para volver a ese momento.\n\nOjalá la vida te regale muchísimas razones para sonreír, hoy, mañana y siempre',
+}
+
+export const DAY_23_CONTENT = {
+  title: 'Si la naturaleza pudiera hablarte...',
+  sections: [
+    {
+      giftName: 'Estrella',
+      text: `Gabi:
+
+Si tuviera que compararte con algo de este mundo, creo que no encontraría una sola cosa que pudiera describirte por completo.
+
+Quizás te compararía con un amanecer, porque tienes esa manera tan bonita de hacer que un día comience con una sonrisa. Con esos primeros rayitos de sol que aparecen después de una noche larga y que, sin hacer demasiado ruido, consiguen iluminarlo todo.
+
+O quizás con un jardín en primavera, porque tienes esa capacidad de hacer que las cosas sencillas se sientan especiales. Como las flores que no necesitan competir entre ellas para ser hermosas, tú tienes tu propia manera de destacar, sin tener que parecerte a nadie.`,
+    },
+    {
+      giftName: 'Flor',
+      text: `También podría compararte con el mar, por todas esas pequeñas partes de ti que todavía quiero descubrir. Porque cuanto más lo contemplas, más te das cuenta de que siempre hay algo nuevo por conocer. Y creo que contigo sucede algo parecido: siempre hay una conversación más, una historia que no conozco, una ocurrencia inesperada o una sonrisa que todavía no había descubierto.
+
+Si fueras una estrella, serías de esas que uno busca entre tantas otras, no porque las demás dejen de brillar, sino porque hay algo en la tuya que consigue llamar mi atención.
+
+Y si fueras una estación del año, quizás serías la primavera. Esa época en la que todo vuelve a florecer, los colores parecen más vivos y hasta los días más comunes tienen algo especial.`,
+    },
+    {
+      giftName: 'Corazón',
+      text: `Pero sabes qué, Gabi, creo que ninguna comparación alcanza para describirte. Porque la naturaleza tiene paisajes preciosos, cielos inmensos, flores maravillosas y atardeceres que parecen pinturas, pero tú tienes algo que ninguna de esas cosas puede tener: tu propia esencia.
+
+Esa forma de reírte, de hablar, de mirar, de emocionarte y de ser tú misma.
+
+Y eso es precisamente lo que más me gusta. No una versión perfecta de ti, sino tú, con todas esas pequeñas cosas que te hacen única.
+
+Quisiera que nunca olvides que mereces una vida llena de amaneceres bonitos, jardines que florezcan, cielos despejados después de las tormentas y personas que sepan apreciar cada parte de ti.
+
+Si pudiera pedirle algo a la vida por ti, sería que nunca te falten motivos para florecer, que tus sueños encuentren siempre un camino y que, incluso en los días nublados, recuerdes la luz tan bonita que llevas contigo.
+
+Y si me permites acompañarte en algunos de esos días, créeme que sería una de las cosas que más agradecería.
+
+Porque entre tantos paisajes que existen en este mundo, hay una persona que se ha convertido en uno de mis favoritos.
+
+Tú.
+
+Con todo mi cariño,
+
+Daniel.`,
+    },
+  ],
+}
+
+export const DAY_24_CONTENT = {
+  buttonLabel: 'Abrir mi último regalo',
+  letterTitle: 'Feliz Navidad, Gabi ♡',
+  letterBody: `Gabi:
+
+Y llegamos al último día de nuestro pequeño calendario.
+
+No sabes lo bonito que fue preparar cada uno de estos detallitos pensando en ti. Desde los juegos más sencillos hasta las cartas que quizás me tomaron un poquito más de tiempo, cada cosa tenía una intención: encontrar una manera diferente de hacerte sonreír.
+
+Quería regalarte algo que no tuvieras que guardar en una caja, algo que pudieras descubrir poco a poco y que te acompañara durante estos días de diciembre.
+
+Espero que en cada sorpresa hayas encontrado un poquito del cariño con el que la preparé.
+
+Quiero desearte una Navidad preciosa, llena de amor, tranquilidad, felicidad y momentos que te hagan sentir muy afortunada. Que nunca te falten motivos para sonreír, sueños por cumplir y personas que te recuerden lo maravillosa que eres.
+
+Y quiero agradecerte por todos esos momentos que hemos compartido, por las risas, las conversaciones, las salidas y por permitirme seguir conociendo a esa persona tan especial que eres.
+
+Ojalá sigamos creando recuerdos, tomando fotografías, descubriendo lugares y encontrando motivos para celebrar las cosas bonitas de la vida.
+
+Si algo me dejó este calendario es que no hacen falta grandes ocasiones para demostrarle a alguien que es importante. A veces basta con dedicarle un poquito de tiempo, pensar en esa persona y preparar algo con cariño.
+
+Así que hoy, en Navidad, solamente quiero recordarte algo:
+
+Qué bonito que seas tú. Qué bonito haberte conocido y qué bonito poder compartir contigo una parte de mi vida.
+
+Espero que tengas una Navidad tan bonita como esa sonrisa que tanto me gusta.
+
+Feliz Navidad, Gabi.
+
+Te mando un abrazo enorme y un besito.
+
+Daniel. ❤️`,
+  closingMessage: 'Gracias por descubrir mis 22 regalitos. ♡',
+}

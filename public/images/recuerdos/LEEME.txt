@@ -1,0 +1,6 @@
+Coloca aquí tus fotografías reales en formato JPG o PNG con estos nombres exactos:
+- foto-1.jpg  (también usada por defecto para el rompecabezas del Día 6)
+- foto-2.jpg
+- foto-3.jpg
+
+Si aún no agregas tus fotos, la página mostrará marcos elegantes con mensajes románticos sin inventar fotografías falsas.
