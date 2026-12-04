@@ -112,10 +112,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 6,
-    title: 'Rompecabezas de nuestro recuerdo',
-    category: 'Puzzle de 9 piezas',
+    title: 'Seis canciones, seis razones para pensar en ti',
+    category: 'Noche junto al fuego',
     instructions:
-      'Toca dos piezas para intercambiarlas (o arrastra una sobre otra) hasta armar la imagen completa.',
+      'Ponte cómoda frente a la chimenea y escucha seis canciones elegidas especialmente para ti.',
     mosaic: {
       colStart: 7,
       colSpan: 3,

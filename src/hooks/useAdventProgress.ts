@@ -8,6 +8,7 @@ export interface AdventProgressState {
   completedDays: number[]
   prizes: SavedPrize[]
   day4SixHearts: number[]
+  day6HeardIds: number[]
   day7Prize: string | null
   day12BoxId: string | null
   day20Answers: Record<number, string>
@@ -20,6 +21,7 @@ const DEFAULT_STATE: AdventProgressState = {
   completedDays: [],
   prizes: [],
   day4SixHearts: [],
+  day6HeardIds: [],
   day7Prize: null,
   day12BoxId: null,
   day20Answers: {},
@@ -38,6 +40,7 @@ function loadInitialState(): AdventProgressState {
       completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
       prizes: Array.isArray(parsed.prizes) ? parsed.prizes : [],
       day4SixHearts: Array.isArray(parsed.day4SixHearts) ? parsed.day4SixHearts : [],
+      day6HeardIds: Array.isArray(parsed.day6HeardIds) ? parsed.day6HeardIds : [],
       day7Prize: typeof parsed.day7Prize === 'string' ? parsed.day7Prize : null,
       day12BoxId: typeof parsed.day12BoxId === 'string' ? parsed.day12BoxId : null,
       day20Answers:
@@ -107,6 +110,16 @@ export function useAdventProgress() {
     })
   }, [])
 
+  const markDay6SongHeard = useCallback((songId: number) => {
+    setState((prev) => {
+      if (prev.day6HeardIds.includes(songId)) return prev
+      return {
+        ...prev,
+        day6HeardIds: [...prev.day6HeardIds, songId].sort((a, b) => a - b),
+      }
+    })
+  }, [])
+
   const setDay7Prize = useCallback((prizeText: string) => {
     setState((prev) => {
       if (prev.day7Prize) return prev // Keep original prize when replaying
@@ -149,6 +162,7 @@ export function useAdventProgress() {
     savePrize,
     togglePrizeClaimed,
     discoverDay4Heart,
+    markDay6SongHeard,
     setDay7Prize,
     setDay12BoxId,
     saveDay20Answer,

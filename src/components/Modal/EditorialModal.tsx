@@ -21,6 +21,7 @@ interface EditorialModalProps {
   subtitle?: string
   dayNumber?: number
   template?: EditorialTemplate
+  wide?: boolean
   children: ReactNode
 }
 
@@ -180,6 +181,7 @@ export function EditorialModal({
   subtitle,
   dayNumber,
   template = 'keepsake',
+  wide = false,
   children,
 }: EditorialModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -247,7 +249,9 @@ export function EditorialModal({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="w-[min(95vw,760px)] rounded-2xl shadow-[0_28px_80px_-20px_rgba(45,14,24,0.52)]"
+      className={`${
+        wide ? 'dialog-wide w-[min(96vw,1100px)]' : 'w-[min(95vw,760px)]'
+      } rounded-2xl shadow-[0_28px_80px_-20px_rgba(45,14,24,0.52)]`}
     >
       {open && (
         <article

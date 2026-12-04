@@ -1,48 +1,18 @@
 import { Music, Pause, Play } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PERSONAL_CONFIG } from '../../data/config'
+import { onYouTubeApiReady, type YTPlayerInstance } from '../../utils/youtubeApi'
 
 interface BackgroundMusicPlayerProps {
   playTriggerSignal: number
   muted: boolean
-}
-
-interface YTPlayer {
-  playVideo: () => void
-  pauseVideo: () => void
-  mute: () => void
-  unMute: () => void
-  isMuted?: () => boolean
-  setVolume: (vol: number) => void
-  getPlayerState?: () => number
-  destroy: () => void
-}
-
-declare global {
-  interface Window {
-    YT?: {
-      Player: new (
-        el: HTMLElement | string,
-        opts: {
-          width?: number | string
-          height?: number | string
-          videoId: string
-          playerVars?: Record<string, string | number>
-          events?: {
-            onReady?: (e: { target: YTPlayer }) => void
-            onStateChange?: (e: { data: number }) => void
-            onError?: () => void
-          }
-        },
-      ) => YTPlayer
-    }
-    onYouTubeIframeAPIReady?: () => void
-  }
+  externalPaused?: boolean
 }
 
 export function BackgroundMusicPlayer({
   playTriggerSignal,
   muted,
+  externalPaused = false,
 }: BackgroundMusicPlayerProps) {
   const { youtubeVideoId, useLocalMp3, localMp3Path, title, artist } =
     PERSONAL_CONFIG.backgroundMusic
@@ -53,13 +23,13 @@ export function BackgroundMusicPlayer({
 
   const audioRef = useRef<HTMLAudioElement>(null)
   const ytContainerRef = useRef<HTMLDivElement>(null)
-  const ytPlayerRef = useRef<YTPlayer | null>(null)
+  const ytPlayerRef = useRef<YTPlayerInstance | null>(null)
   const userPausedRef = useRef(false)
   const wantsPlayRef = useRef(true)
   const audibleRef = useRef(false)
 
   const startPlayback = useCallback(() => {
-    if (userPausedRef.current || muted) return
+    if (userPausedRef.current || muted || externalPaused) return
     wantsPlayRef.current = true
 
     if (useLocalMp3 && audioRef.current) {
@@ -169,36 +139,26 @@ export function BackgroundMusicPlayer({
       })
     }
 
-    if (window.YT?.Player) {
-      initPlayer()
-      return
-    }
-
-    const existingScript = document.querySelector(
-      'script[src="https://www.youtube.com/iframe_api"]',
-    )
-    if (!existingScript) {
-      const tag = document.createElement('script')
-      tag.src = 'https://www.youtube.com/iframe_api'
-      tag.async = true
-      document.head.appendChild(tag)
-    }
-
-    const prevReady = window.onYouTubeIframeAPIReady
-    window.onYouTubeIframeAPIReady = () => {
-      prevReady?.()
-      initPlayer()
-    }
+    onYouTubeApiReady(initPlayer)
   }, [useLocalMp3, youtubeVideoId, muted])
 
-  // Sync mute state
+  // Sync mute & external pause (e.g., when Day 6 living room vinyl player is open)
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.muted = muted
+      if (externalPaused) {
+        audioRef.current.pause()
+        audibleRef.current = false
+        setPlaying(false)
+      }
     }
     if (ytPlayerRef.current && ytReady) {
-      if (muted) {
-        ytPlayerRef.current.mute()
+      if (muted || externalPaused) {
+        if (externalPaused) {
+          ytPlayerRef.current.pauseVideo()
+        } else {
+          ytPlayerRef.current.mute()
+        }
         audibleRef.current = false
         setPlaying(false)
       } else if (!userPausedRef.current && wantsPlayRef.current) {
@@ -206,14 +166,14 @@ export function BackgroundMusicPlayer({
         ytPlayerRef.current.playVideo()
       }
     }
-  }, [muted, ytReady])
+  }, [muted, externalPaused, ytReady])
 
   // Unlock/unmute immediately on the very first interaction anywhere on Home
   useEffect(() => {
     const handleFirstGesture = (e: Event) => {
       const target = e.target as HTMLElement | null
       if (target?.closest?.('[data-music-toggle="true"]')) return
-      if (!userPausedRef.current && !audibleRef.current && !muted) {
+      if (!userPausedRef.current && !audibleRef.current && !muted && !externalPaused) {
         startPlayback()
       }
     }
@@ -227,7 +187,7 @@ export function BackgroundMusicPlayer({
       window.removeEventListener('click', handleFirstGesture, { capture: true })
       window.removeEventListener('keydown', handleFirstGesture, { capture: true })
     }
-  }, [startPlayback, muted])
+  }, [startPlayback, muted, externalPaused])
 
   // Explicit signal from synchronous cover CTA click
   useEffect(() => {
@@ -298,7 +258,9 @@ export function BackgroundMusicPlayer({
       {!useLocalMp3 && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed right-0 bottom-0 -z-10 h-[200px] w-[200px] origin-bottom-right scale-[0.01] overflow-hidden opacity-0"
+          className={`pointer-events-none fixed right-0 bottom-0 -z-10 h-[200px] w-[200px] origin-bottom-right scale-[0.01] overflow-hidden opacity-0 ${
+            externalPaused ? 'invisible' : ''
+          }`}
         >
           <div ref={ytContainerRef} />
         </div>
