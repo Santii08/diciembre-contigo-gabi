@@ -7,6 +7,7 @@ const STORAGE_KEY = 'diciembre_gabi_progress_v1'
 export interface AdventProgressState {
   completedDays: number[]
   prizes: SavedPrize[]
+  day4SixHearts: number[]
   day7Prize: string | null
   day12BoxId: string | null
   day20Answers: Record<number, string>
@@ -18,6 +19,7 @@ export interface AdventProgressState {
 const DEFAULT_STATE: AdventProgressState = {
   completedDays: [],
   prizes: [],
+  day4SixHearts: [],
   day7Prize: null,
   day12BoxId: null,
   day20Answers: {},
@@ -35,6 +37,7 @@ function loadInitialState(): AdventProgressState {
     return {
       completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
       prizes: Array.isArray(parsed.prizes) ? parsed.prizes : [],
+      day4SixHearts: Array.isArray(parsed.day4SixHearts) ? parsed.day4SixHearts : [],
       day7Prize: typeof parsed.day7Prize === 'string' ? parsed.day7Prize : null,
       day12BoxId: typeof parsed.day12BoxId === 'string' ? parsed.day12BoxId : null,
       day20Answers:
@@ -94,6 +97,16 @@ export function useAdventProgress() {
     }))
   }, [])
 
+  const discoverDay4Heart = useCallback((heartId: number) => {
+    setState((prev) => {
+      if (prev.day4SixHearts.includes(heartId)) return prev
+      return {
+        ...prev,
+        day4SixHearts: [...prev.day4SixHearts, heartId].sort((a, b) => a - b),
+      }
+    })
+  }, [])
+
   const setDay7Prize = useCallback((prizeText: string) => {
     setState((prev) => {
       if (prev.day7Prize) return prev // Keep original prize when replaying
@@ -135,6 +148,7 @@ export function useAdventProgress() {
     markDayCompleted,
     savePrize,
     togglePrizeClaimed,
+    discoverDay4Heart,
     setDay7Prize,
     setDay12BoxId,
     saveDay20Answer,

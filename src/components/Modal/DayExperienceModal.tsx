@@ -109,7 +109,9 @@ export function DayExperienceModal({
       case 4:
         return (
           <HeartPopGame
-            alreadyCompleted={alreadyCompleted}
+            discoveredHearts={progress.day4SixHearts}
+            alreadyCompleted={alreadyCompleted && progress.day4SixHearts.length >= 6}
+            onDiscoverHeart={progress.discoverDay4Heart}
             onComplete={completeDay}
             onReturn={onClose}
           />
@@ -335,9 +337,11 @@ export function DayExperienceModal({
         skipInitially={alreadyCompleted}
       >
         {/* Editorial Epigraph Instructions (replaces generic UI alert box) */}
-        <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
-          {dayMeta.instructions}
-        </p>
+        {dayMeta.day !== 4 && (
+          <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
+            {dayMeta.instructions}
+          </p>
+        )}
 
         {renderContent()}
       </NarrativeReveal>

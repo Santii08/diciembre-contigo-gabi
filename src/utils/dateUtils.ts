@@ -64,6 +64,10 @@ export function getUnlockTimestampBogota(day: number): number {
  */
 export function isDayUnlocked(day: number, now: Date = new Date()): boolean {
   if (day < ADVENT_FIRST_DAY || day > ADVENT_LAST_DAY) return false
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
+    const previewDay = Number(new URLSearchParams(window.location.search).get('previewDay'))
+    if (Number.isInteger(previewDay) && day <= previewDay) return true
+  }
   return now.getTime() >= getUnlockTimestampBogota(day)
 }
 

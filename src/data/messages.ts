@@ -52,29 +52,73 @@ export const DAY_3_CONTENT = {
 }
 
 export const DAY_4_CONTENT = {
-  messages: [
-    'Me encanta esa sonrisa tuya, especialmente cuando aparece sin que te des cuenta',
-    'Admiro la manera en la que eres tú misma, con tus ocurrencias, tus gestos y esa personalidad tan tuya',
-    'Hay algo en tus ojos que hace que a veces me quede mirándote un poquito más de la cuenta',
-    'Me gusta consentirte, sorprenderte y encontrar cualquier excusa para sacarte una sonrisa',
-    'De todas las personas con las que podría compartir mis días, qué bonito que la vida me haya permitido coincidir contigo',
+  conceptTitle: 'Seis pedacitos de lo que siento por ti',
+  welcomeText:
+    'Hay muchas cosas que me encantan de ti y otras tantas que quizás todavía no te he dicho. Así que hoy quiero regalarte seis pequeños pedacitos de lo que pasa por mi corazón cuando se trata de ti.\n\nCada corazón guarda algo que quiero que sepas. ¿Me ayudas a encontrarlos?',
+  welcomeButton: 'Descubrir mis seis corazones ❤️',
+  specialHearts: [
+    {
+      id: 0,
+      title: 'Desde el primer momento',
+      body: 'Desde la primera vez que te vi sentí que tú eras diferente. Tenía demasiadas ganas de conocerte bien y hacerte feliz, y sin darme cuenta empezaste a importarme como nadie más. Siempre he querido que conozcas ese lado mío que no es para cualquiera: el que quiere cuidarte, consentirte y hacerte sentir muy querida.',
+    },
+    {
+      id: 1,
+      title: 'Tus ojos',
+      body: 'Me encantan tus ojos, en serio. A veces te miro y me pierdo en ese brillo tan bonito que tienes y en esa forma tuya de mirarme cuando me hablas. Podría quedarme viéndote un buen rato y nunca me cansaría.',
+    },
+    {
+      id: 2,
+      title: 'Tu sonrisa',
+      body: 'Me encanta verte sonreír, y más cuando sé que fui yo quien te sacó esa sonrisa. Ojalá nunca te falten motivos para estar feliz; y en tus días pesados, quiero ser siempre ese lugar tranquilo donde te sientas mejor.',
+    },
+    {
+      id: 3,
+      title: 'Tus labios',
+      body: 'Y tus labios... ni te imaginas cuánto me encanta mirarlos y acordarme de la primera vez que te besé. Cada vez que te tengo cerquita me dan unas ganas enormes de volver a besarte y que ese momento dure un poquito más.',
+    },
+    {
+      id: 4,
+      title: 'Cada detalle de ti',
+      body: 'Me gusta todo de ti: tu cabello, tu carita, tus gestos, tu forma de hablar y hasta esas cositas que haces sin darte cuenta. Me encanta fijarme en ti y descubrir detalles nuevos que me terminan gustando todavía más.',
+    },
+    {
+      id: 5,
+      title: 'Cuando te veo',
+      body: 'En Cantares 4:7 dice «Toda tú eres hermosa», y cada vez que te veo entiendo más por qué. Dios se lució demasiado contigo. No importa cuántas veces te mire, siempre encuentro algo nuevo que me gusta de ti.',
+    },
   ],
-  letterTitle: 'Un corazón para ti ♡',
-  letterBody: `Gabi:
+  allFoundText:
+    'Ya encontraste todo lo que quería contarte... pero todavía queda algo más.',
+  keyQuote:
+    'Seis pedacitos de mi corazón, seis razones por las que me encantas... y una llave para descubrir algo que todavía quiero decirte.',
+  letterTitle: 'Si supieras todo lo que me haces sentir...',
+  letterBody: `A veces me pongo a pensar en la primera vez que te vi y me da mucha curiosidad saber si tú te imaginabas que algún día iba a estar escribiéndote algo así. Porque yo, en ese momento, no tenía ni idea de todo lo que me ibas a gustar. Simplemente te vi y hubo algo en ti que hizo que quisiera seguir mirándote.
 
-Si pudiera guardar algunas cosas en un lugar especial, guardaría tu sonrisa, tus ocurrencias, esos momentos en los que me haces reír sin proponértelo y hasta esas pequeñas cosas que quizás tú ni siquiera notas, pero que para mí tienen algo especial.
+Y es que, Gabi, me encantan tus ojos. No sé si alguna vez te has dado cuenta de cuánto me gusta mirarte, pero podría quedarme ahí un buen rato. Me encanta tu mirada, cómo me miras cuando me hablas y hasta cuando te quedas mirándome sin decir nada. Tu cabello también me encanta, cómo se te ve, cómo cae y esas ganas que me dan de acariciarlo cuando te tengo cerquita.
 
-A veces uno no necesita grandes acontecimientos para sentirse feliz. Basta con recibir un mensajito inesperado, escuchar una voz que le gusta, compartir una conversación que se alarga o simplemente saber que hay alguien con quien disfruta hablar.
+Y tu carita... ay, tu carita. Me parece demasiado linda. Me encanta cuando sonríes, cuando te ríes por cualquier bobada, cuando haces tus gestos y cuando te veo haciendo cualquier cosa. Creo que no tienes idea de cuántas veces me quedo mirándote y pensando lo bonita que eres.
 
-Y tú te has convertido en una de esas personas que hacen que los días tengan algo diferente.
+Y bueno, tus labios merecen un capítulo aparte jajajaja. No voy a hacer como si no me encantaran, porque después de haber tenido la oportunidad de besarte, ahora tengo todavía más ganas de volver a hacerlo. Y créeme que si me demoré tanto en hacerlo fue porque sentía tantos nervios, porque por ti desde el primer segundo siempre sentí algo único y diferente. Me gusta recordar ese momento, pero me gusta aún más pensar en todos los besitos que todavía nos faltan.
 
-No sé si te lo digo lo suficiente, pero me encanta conocerte, descubrir cada parte de ti y encontrar nuevas razones para admirarte.
+Pero hay otras cositas tuyas que quizás no tienen tanto que ver con cómo te ves, sino con cómo eres conmigo. Me encanta cuando cambias tu tono de voz y me hablas tierno, cuando te pones consentida o cuando de repente me buscas con esa forma tan tuya de acercarte a mí. No sabes lo bonito que se siente cuando te abres conmigo, cuando me cuentas tus cositas y me dejas conocer esa parte de ti que quizás no le muestras a todo el mundo.
 
-Así que hoy quería regalarte cinco pequeños recordatorios de algo que espero que nunca olvides: eres una persona muy especial y mereces que te quieran bonito, que te cuiden y que nunca te falten motivos para sonreír.
+Me encanta poder consentirte, que puedas venir a mí cuando quieras un abrazo, un besito, un poquito de cariño o simplemente cuando necesites que alguien te escuche. Me encanta cuando te pones tierna y me dejas ser quien te dé todo ese cariño. Y quiero que sepas que nunca voy a ver esa confianza como algo pequeño. Para mí es muchísimo que puedas sentirte así conmigo.
 
-Con mucho cariño,
+Porque quiero que a mi lado nunca tengas que preocuparte por fingir que estás bien, por guardarte lo que sientes o por pensar que tienes que poder con todo tú solita. Quiero que sepas que puedes contarme tus días buenos, los no tan buenos, tus preocupaciones, tus miedos y hasta esas bobaditas que se te pasan por la cabeza. Quiero que puedas ser tú, con todas tus versiones, y que nunca sientas que tienes que esconder alguna de ellas.
 
-Daniel ❤️`,
+Y hay algo que quiero que tengas muy presente es que sé que poder cuidar de tu corazón no es simplemente un privilegio que me das, también es una responsabilidad que quiero asumir. Aunque, siendo sincero, cada vez se siente menos como una responsabilidad y más como algo que me nace hacer. Porque quiero cuidarte, quiero verte tranquila, quiero hacerte sentir querida y quiero que nunca te falten motivos para sentirte segura conmigo. No porque tengas que pedírmelo, sino porque de verdad me nace.
+
+Y si me preguntas qué siento cuando te veo ahora, creo que es esa misma emoción de la primera vez, solo que ahora viene acompañada de muchísimas ganas de acercarme a ti, abrazarte, darte un beso y recordarte lo mucho que me encantas.
+
+No sé si te lo digo suficientes veces, pero de verdad me pareces una niña demasiado linda. Y no hablo solamente de lo que veo cuando te miro, sino de todas esas cositas tuyas que he ido conociendo y que hacen que cada día me guste más compartir contigo.
+
+Así que guarda esta cartita, porque si algún día se te olvida lo linda que eres desde mis ojos, quiero que tengas por aquí una carta que intenta describir lo hermosa que eres para mí. Y créeme que todavía me quedan muchísimas formas de demostrártelo.
+
+Te quiero muchoo mi niñaa hermosaaaa`,
+  closingText:
+    'Y si pudiera volver a aquel primer momento en que te vi, volvería a elegir acercarme a ti, conocerte y descubrir todo lo bonito que hay en ti. Gracias por dejarme compartir tantos momentos contigo. ❤️',
+  closingButton: 'Volver a leer mi carta',
 }
 
 export const DAY_5_CONTENT = {

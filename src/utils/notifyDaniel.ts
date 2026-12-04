@@ -24,7 +24,7 @@ function markEventNotified(key: string) {
 }
 
 function dispatchNotification(eventKey: string, titleText: string, message: string, payload: Record<string, unknown>) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || import.meta.env.DEV) return
   const already = getNotifiedKeys()
   if (already.includes(eventKey)) return
 

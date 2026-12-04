@@ -294,11 +294,11 @@ export function BackgroundMusicPlayer({
     <>
       {useLocalMp3 && <audio ref={audioRef} src={localMp3Path} autoPlay loop preload="auto" />}
 
-      {/* 200x200 in-viewport player with >0 opacity so browsers keep media primed cleanly */}
+      {/* 200x200 layout box shrunk via scale/clip so YouTube permits playback without painting over UI */}
       {!useLocalMp3 && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed right-0 bottom-0 z-0 h-[200px] w-[200px] overflow-hidden opacity-[0.01]"
+          className="pointer-events-none fixed right-0 bottom-0 -z-10 h-[200px] w-[200px] origin-bottom-right scale-[0.01] overflow-hidden opacity-0"
         >
           <div ref={ytContainerRef} />
         </div>

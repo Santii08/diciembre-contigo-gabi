@@ -82,10 +82,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 4,
-    title: 'Explota los corazones',
-    category: 'Minijuego y carta',
+    title: 'Seis corazones, una llave y una carta',
+    category: 'Con cariño para ti',
     instructions:
-      'Toca cada uno de los cinco corazones flotantes para revelar un mensaje y abrir tu carta.',
+      'Encuentra los seis globos especiales de corazón para descubrir lo que siento por ti.',
     mosaic: {
       colStart: 6,
       colSpan: 2,
