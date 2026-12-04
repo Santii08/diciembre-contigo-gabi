@@ -79,6 +79,18 @@ export function isTodayAdventDay(day: number, now: Date = new Date()): boolean {
   return parts.year === ADVENT_YEAR && parts.month === ADVENT_MONTH && parts.day === day
 }
 
+/**
+ * Special Christmas popup shown during the night of Dec 3 and throughout Dec 4 (Bogota).
+ */
+export function isSpecialLoveQuestionNight(now: Date = new Date()): boolean {
+  const parts = getBogotaDateParts(now)
+  return (
+    parts.year === ADVENT_YEAR &&
+    parts.month === ADVENT_MONTH &&
+    (parts.day === 3 || parts.day === 4)
+  )
+}
+
 export interface CountdownBreakdown {
   days: number
   hours: number

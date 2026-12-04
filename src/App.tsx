@@ -6,10 +6,11 @@ import { HeroCover } from './components/HeroCover/HeroCover'
 import { DayExperienceModal } from './components/Modal/DayExperienceModal'
 import { LockedDayModal } from './components/Modal/LockedDayModal'
 import { BackgroundMusicPlayer } from './components/MusicPlayer/BackgroundMusicPlayer'
+import { ChristmasPopupModal } from './components/Modal/ChristmasPopupModal'
 import { PrizesVaultModal } from './components/PrizesVaultModal/PrizesVaultModal'
 import type { CalendarDayMeta } from './data/calendarDays'
 import { useAdventProgress } from './hooks/useAdventProgress'
-import { countCompletedGifts, isDayUnlocked } from './utils/dateUtils'
+import { countCompletedGifts, isDayUnlocked, isSpecialLoveQuestionNight } from './utils/dateUtils'
 import { notifyDanielGiftOpened } from './utils/notifyDaniel'
 import { soundEngine } from './utils/sound'
 
@@ -19,7 +20,16 @@ export function App() {
   const [activeDay, setActiveDay] = useState<CalendarDayMeta | null>(null)
   const [lockedDay, setLockedDay] = useState<number | null>(null)
   const [vaultOpen, setVaultOpen] = useState(false)
+  const [lovePopupDismissed, setLovePopupDismissed] = useState(false)
   const [musicStartSignal, setMusicStartSignal] = useState(0)
+
+  const showSpecialLovePopup =
+    view === 'calendar' &&
+    !lovePopupDismissed &&
+    !activeDay &&
+    lockedDay === null &&
+    !vaultOpen &&
+    isSpecialLoveQuestionNight()
 
   useEffect(() => {
     soundEngine.setMuted(progress.muted)
@@ -97,6 +107,14 @@ export function App() {
           prizes={progress.prizes}
           day20Answers={progress.day20Answers}
           onToggleClaimed={progress.togglePrizeClaimed}
+        />
+
+        <ChristmasPopupModal
+          open={showSpecialLovePopup}
+          onClose={() => {
+            soundEngine.playSoftTap()
+            setLovePopupDismissed(true)
+          }}
         />
       </div>
     </MotionConfig>
