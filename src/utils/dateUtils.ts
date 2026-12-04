@@ -68,7 +68,14 @@ export function isDayUnlocked(day: number, now: Date = new Date()): boolean {
     const previewDay = Number(new URLSearchParams(window.location.search).get('previewDay'))
     if (Number.isInteger(previewDay) && day <= previewDay) return true
   }
+  // Special one-time early-open exception for Day 5
+  if (day === 5 && now.getTime() >= getUnlockTimestampBogota(4)) return true
   return now.getTime() >= getUnlockTimestampBogota(day)
+}
+
+export function isDay5EarlyException(now: Date = new Date()): boolean {
+  const t = now.getTime()
+  return t >= getUnlockTimestampBogota(4) && t < getUnlockTimestampBogota(5)
 }
 
 /**

@@ -97,10 +97,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 5,
-    title: 'Carta secreta',
-    category: 'Sobre sellado',
+    title: 'Arma el arbolito y abre tu cartita',
+    category: 'Detalle navideño',
     instructions:
-      'Toca el sello de cera dorado para abrir este sobre y leer lo que guardé para ti.',
+      'Armemos juntos nuestro arbolito de Navidad para que lleguen más regaloos ♡',
     mosaic: {
       colStart: 11,
       colSpan: 2,

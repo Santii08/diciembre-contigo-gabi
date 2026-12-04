@@ -122,34 +122,60 @@ Te quiero muchoo mi niñaa hermosaaaa`,
 }
 
 export const DAY_5_CONTENT = {
-  title: 'Unas palabras para ti',
-  body: `Gabi:
+  introBuild:
+    'Aún no tenemos nuestro arbolito en nuestra casa, pero Gabii armemos uno juntooos, y así llegarán los regalitos que tengo para ti mientras recordamos tantas cosas que son nuestras 🌲',
+  introDecorate:
+    'Pon cada adorno en su lugar, mientras se me pasan algunos pensamientos lindos a la mente ♡',
+  ornaments: [
+    {
+      id: 0,
+      label: 'Esfera vinotinto',
+      note: 'Ese ratito del día en que me llega un mensaje tuyo y me cambia la cara por completo.',
+    },
+    {
+      id: 1,
+      label: 'Campanita dorada',
+      note: 'Cuando voy conduciendo en mi carro, suena una canción cualquiera y apareces tú en mi mente... porque eres tú con quien todo empieza a tener sentido.',
+    },
+    {
+      id: 2,
+      label: 'Bastoncito',
+      note: 'Esos postres que son nuestro plan perfecto para conocer nuevos sitios y estar juntos; todavía faltan mil pueblitos por conocer, pero juntos vamos a probar cada postre ♡',
+    },
+    {
+      id: 3,
+      label: 'Corazoncito',
+      note: 'Lo bonito que se siente mirarte cuando estamos cerca y darme cuenta de la suerte tan enorme que tengo contigo.',
+    },
+    {
+      id: 4,
+      label: 'Estrella de Navidad',
+      note: 'Esa paz tan linda que me das y lo feliz que me hace saber que estás en mi vida.',
+    },
+  ],
+  treeReadyText:
+    'Ahora sí tenemos arbolito, Gabi, nuestro arbolito de Navidad... ya hay regalos debajo 🎄',
+  title: '¿Quieres saber cuánto te quiero?',
+  body: `Gabi
 
-Hay personas que llegan a nuestra vida de una manera que uno no alcanza a imaginar. No siempre sabemos qué tan importantes pueden llegar a ser, ni en qué momento empiezan a ocupar un espacio tan bonito en nuestros días. Simplemente sucede.
+¿Sabes qué me puse a pensar hoy? En esa pregunta que parece tan sencilla, pero tiene tanto por dentro, ¿cuánto te quiero?
 
-Y creo que eso es parte de lo lindo de conocerte.
+¿Quieres saber cuánto te quiero de verdad? Tendrías que acercarte y escuchar cada latido de mi corazón. Porque mi corazón late miles de veces por minuto... y mucho más rápido cuando llegas tú y me lo aceleras sin siquiera intentarlo.
 
-Me gusta descubrirte poco a poco, conocer tus gustos, escuchar tus historias, aprender de tus ocurrencias y encontrar esas pequeñas cosas que te hacen ser tú. Me gusta cuando me cuentas algo que te emociona, cuando te ríes, cuando te pones consentida y hasta cuando tienes esos momentos en los que no sabes qué decir.
+Me pasa cuando te veo aparecer, cuando me sonríes, cuando me hablas cerquita o hasta cuando me acuerdo de ti en medio del día. Ahí es cuando más se nota todo lo que siento, aunque a veces me falten palabras para decirlo.
 
-Quiero que sepas que no solamente me parece bonita la persona que veo, sino también la que voy conociendo. Tu forma de pensar, tu personalidad, tus detalles y todas esas pequeñas partes de ti que hacen que seas alguien tan especial.
+No es un cariño cualquiera ni algo pasajero. Es de esos que se sienten en el pecho, que me ponen nervioso y feliz al mismo tiempo, y que cada día se hacen un poquito más grandes contigo.
 
-A veces quisiera poder detener algunos momentos, no porque tengan que ser extraordinarios, sino precisamente porque son sencillos. Una conversación, una salida, una mirada, una risa inesperada o simplemente estar juntos sin necesitar hacer demasiado.
+Y hasta el día de hoy, la acción más simple como recogerte, darte un abrazo o cada beso acelera mucho más mi corazón queriéndote mucho más, y eso sin contar las noches que te sueño jajaja, ya sea algo tierno o algo más... ajaa tú sabes jajajaj.
 
-Creo que las cosas bonitas también se encuentran ahí, en lo cotidiano, en los detalles que no necesitan una fecha especial y en las personas con las que uno disfruta hasta los momentos más simples.
+Y es que contigo todo se vuelve más bonito sin esfuerzo. Cuando te abrazo y apoyas tu carita cerca de mí, siento que el mundo entero se queda quieto un segundo y que no quisiera estar en ningún otro lugar que no sea a tu lado, cuidándote y consintiéndote como te mereces.
 
-No quiero que sientas que tienes que ser perfecta, ni que todos tus días tienen que ser buenos. También puedes tener días difíciles, estar cansada, estar triste o simplemente no tener ganas de nada. No tienes que esconder esas partes de ti para merecer cariño.
+Te quiero en mis días buenos, en los días cansados, en los silencios bonitos y en cada risa que nos queda por vivir juntos. Ojalá nunca te quepa la menor duda de lo importante que eres para mí ni de las ganas tan bonitas que tengo de seguir eligiéndote cada día.
 
-Si algo quisiera ofrecerte es tranquilidad, confianza, compañía y muchas razones para sonreír. Que puedas sentirte libre de ser tú, sin tener que fingir absolutamente nada.
+Si algún día te vuelves a hacer esa pregunta, acuérdate de esto, te quiero más de lo que mi corazón alcanza a latir cuando te tengo cerca ♡
 
-Gracias por permitirme conocerte, por cada momento compartido y por todas esas pequeñas cosas que, aunque quizás parezcan insignificantes, yo guardo con muchísimo cariño.
-
-Y si hay algo que quiero seguir haciendo, es descubrir nuevas versiones de ti, compartir más momentos y construir recuerdos que algún día podamos recordar con una sonrisa.
-
-Espero que nunca dudes de lo especial que eres, Gabi.
-
-Con mucho cariño,
-
-Daniel. ❤️`,
+Con todo mi cariño,
+Daniel`,
 }
 
 export const DAY_6_CONTENT = {

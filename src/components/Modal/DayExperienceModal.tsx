@@ -1,6 +1,7 @@
 import type { CalendarDayMeta } from '../../data/calendarDays'
 import { DAY_18_CONTENT, DAY_3_CONTENT } from '../../data/messages'
 import type { useAdventProgress } from '../../hooks/useAdventProgress'
+import { isDay5EarlyException } from '../../utils/dateUtils'
 import { ChristmasFinaleGame } from '../ChristmasFinale/ChristmasFinaleGame'
 import { CrosswordGame } from '../Crossword/CrosswordGame'
 import { DragEnvelopeGame } from '../DragEnvelope/DragEnvelopeGame'
@@ -336,6 +337,15 @@ export function DayExperienceModal({
         template={template}
         skipInitially={alreadyCompleted}
       >
+        {/* Special early-open exception banner for Day 5 on Dec 4 */}
+        {dayMeta.day === 5 && isDay5EarlyException() && (
+          <div className="mb-4 rounded-xl border border-dorado/75 bg-gradient-to-r from-rosa-suave/70 via-crema to-rosa-suave/70 px-4 py-3 text-center shadow-xs">
+            <p className="font-letter text-lg leading-snug font-semibold text-vino italic sm:text-xl">
+              Esta es una excepción Gabiiiii, solo porq me encanta verte feliz abriendo cada díaa ♡
+            </p>
+          </div>
+        )}
+
         {/* Editorial Epigraph Instructions (replaces generic UI alert box) */}
         {dayMeta.day !== 4 && (
           <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
