@@ -91,7 +91,7 @@ export function App() {
         <BackgroundMusicPlayer
           playTriggerSignal={musicStartSignal}
           muted={progress.muted}
-          externalPaused={activeDay?.day === 6}
+          externalPaused={activeDay?.day === 6 || activeDay?.day === 7 || activeDay?.day === 8}
         />
 
         <DayExperienceModal

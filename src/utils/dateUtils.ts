@@ -50,11 +50,19 @@ export function getBogotaDateParts(now: Date = new Date()): BogotaDateParts {
 }
 
 /**
+ * Effective unlock calendar day in December (Day 9 is held locked until December 10).
+ */
+export function getUnlockDayNumber(day: number): number {
+  return day === 9 ? 10 : day
+}
+
+/**
  * Returns the exact UTC epoch ms corresponding to 00:00:00 in America/Bogota (UTC-5)
  * for the given December 2026 day.
  */
 export function getUnlockTimestampBogota(day: number): number {
-  const padded = String(day).padStart(2, '0')
+  const effectiveDay = getUnlockDayNumber(day)
+  const padded = String(effectiveDay).padStart(2, '0')
   return Date.parse(`${ADVENT_YEAR}-12-${padded}T00:00:00-05:00`)
 }
 
@@ -87,6 +95,7 @@ export function isDay6EarlyException(now: Date = new Date()): boolean {
  * Returns true if the given day matches today's date in Bogota during Dec 2026.
  */
 export function isTodayAdventDay(day: number, now: Date = new Date()): boolean {
+  if (day === 9 && now.getTime() < getUnlockTimestampBogota(9)) return false
   const parts = getBogotaDateParts(now)
   return parts.year === ADVENT_YEAR && parts.month === ADVENT_MONTH && parts.day === day
 }

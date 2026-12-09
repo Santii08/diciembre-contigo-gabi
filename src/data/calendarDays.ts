@@ -127,10 +127,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 7,
-    title: 'Ruleta de los mimos',
-    category: 'Premio especial',
+    title: 'Siete velitas, mil deseos y tú',
+    category: 'Noche de las Velitas',
     instructions:
-      'Pulsa «Girar ruleta» y deja que el destino elija cómo te voy a consentir.',
+      'Una noche especial junto al lago: suelta tu farol al cielo y descubre doce deseos dedicados para ti.',
     mosaic: {
       colStart: 1,
       colSpan: 3,
@@ -142,10 +142,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 8,
-    title: 'Una canción para ti',
-    category: 'Vinilos musicales',
+    title: 'Mi deseo de cumpleaños',
+    category: '8 de diciembre',
     instructions:
-      'Explora los tres discos de vinilo y encuentra cuál guarda la canción que elegí para ti.',
+      'Hoy me toca celebrar mi cumpleaños... pasa y mira cuál fue el deseo que pedí este año.',
     mosaic: {
       colStart: 3,
       colSpan: 2,

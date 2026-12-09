@@ -37,6 +37,8 @@ function getTemplateForDay(day: number): EditorialTemplate {
   switch (day) {
     case 2:
     case 5:
+    case 7:
+    case 8:
     case 14:
     case 23:
       return 'letter'
@@ -54,7 +56,6 @@ function getTemplateForDay(day: number): EditorialTemplate {
       return 'treasure'
     case 19:
       return 'photos'
-    case 7:
     case 12:
     case 20:
       return 'prize'
@@ -138,24 +139,18 @@ export function DayExperienceModal({
       case 7:
         return (
           <PrizeWheelGame
-            savedPrize={progress.day7Prize}
-            onWinPrize={(prizeText) => {
-              progress.setDay7Prize(prizeText)
-              progress.savePrize({
-                id: 'day-7-ruleta',
-                day: 7,
-                title: 'Premio de la Ruleta de los Mimos',
-                description: prizeText,
-              })
-              completeDay()
-            }}
+            velitasProgress={progress.day7Velitas}
+            onUpdateVelitas={progress.updateDay7Velitas}
+            onDiscoverLantern={progress.discoverDay7Lantern}
+            onComplete={completeDay}
             onReturn={onClose}
           />
         )
       case 8:
         return (
           <MusicDiscsGame
-            alreadyCompleted={alreadyCompleted}
+            birthdayProgress={progress.day8Birthday}
+            onUpdateBirthday={progress.updateDay8Birthday}
             onComplete={completeDay}
             onReturn={onClose}
           />
@@ -333,12 +328,12 @@ export function DayExperienceModal({
       title={dayMeta.title}
       subtitle={`${dayMeta.day} de diciembre de 2026 · ${dayMeta.category}`}
       template={template}
-      wide={dayMeta.day === 6}
+      wide={dayMeta.day === 6 || dayMeta.day === 7 || dayMeta.day === 8}
     >
       <NarrativeReveal
         day={dayMeta.day}
         template={template}
-        skipInitially={alreadyCompleted}
+        skipInitially={alreadyCompleted || dayMeta.day === 7 || dayMeta.day === 8}
       >
         {/* Special early-open exception banner for Days 5 & 6 opened early */}
         {((dayMeta.day === 5 && isDay5EarlyException()) ||
@@ -351,7 +346,7 @@ export function DayExperienceModal({
         )}
 
         {/* Editorial Epigraph Instructions (replaces generic UI alert box) */}
-        {dayMeta.day !== 4 && dayMeta.day !== 6 && (
+        {dayMeta.day !== 4 && dayMeta.day !== 6 && dayMeta.day !== 7 && dayMeta.day !== 8 && (
           <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
             {dayMeta.instructions}
           </p>
