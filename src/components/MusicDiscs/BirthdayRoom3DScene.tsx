@@ -838,29 +838,6 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
     votiveFlame.position.set(0.94, tableY + 0.12, -0.44)
     tableGroup.add(coaster, crystalGlass, amberSpirit, votiveTray, votiveGlass, votiveFlame)
 
-    // Sleek Modern Charcoal Leather & Black Steel Chair (left-side 3/4)
-    const chairGroup = new THREE.Group()
-    chairGroup.position.set(-1.12, 0, -0.44)
-    chairGroup.rotation.y = 0.82
-    scene.add(chairGroup)
-
-    const leatherChairMat = trackMat(new THREE.MeshStandardMaterial({ color: '#1b1d22', roughness: 0.62, metalness: 0.12 }))
-    const seat = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.56, 0.075, 0.54)), leatherChairMat)
-    seat.position.y = 0.48
-    const chairBack = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.54, 0.62, 0.065)), leatherChairMat)
-    chairBack.position.set(0, 0.81, -0.24)
-    ;[
-      [-0.23, 0.24, -0.22],
-      [0.23, 0.24, -0.22],
-      [-0.23, 0.24, 0.22],
-      [0.23, 0.24, 0.22],
-    ].forEach(([lx, ly, lz]) => {
-      const leg = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.02, 0.016, 0.48, 8)), darkMetalMat)
-      leg.position.set(lx, ly, lz)
-      chairGroup.add(leg)
-    })
-    chairGroup.add(seat, chairBack)
-
     // === 5. MASCULINE 21st BIRTHDAY CAKE (DARK GANACHE + CHOCOLATE DRIP + GOLD "21" TOPPER) ===
     const cakePosZ = 0.06
     const standPlinth = new THREE.Mesh(
@@ -1094,128 +1071,7 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
     waxSeal.position.set(0, 0.016, 0.02)
     tableLetterGroup.add(envPaper, envBorder, waxSeal)
 
-    // === 7. 21-YEAR-OLD MALE CHARACTER (TAILORED BLACK SHIRT, DARK TROUSERS, GOLD WATCH) ===
-    const danielGroup = new THREE.Group()
-    danielGroup.position.set(-0.92, 0.82, -0.34)
-    danielGroup.rotation.y = 0.78
-    danielGroup.scale.setScalar(1.08)
-    scene.add(danielGroup)
-
-    const skinMat = trackMat(new THREE.MeshStandardMaterial({ color: '#cca082', roughness: 0.56 }))
-    const blackShirtMat = trackMat(new THREE.MeshStandardMaterial({ color: '#141519', roughness: 0.72, metalness: 0.08 }))
-    const innerTeeMat = trackMat(new THREE.MeshStandardMaterial({ color: '#24262d', roughness: 0.82 }))
-    const hairMat = trackMat(new THREE.MeshStandardMaterial({ color: '#161312', roughness: 0.68 }))
-    const trouserMat = trackMat(new THREE.MeshStandardMaterial({ color: '#1b1d23', roughness: 0.84 }))
-
-    // Seated thighs
-    const lap = new THREE.Mesh(trackGeo(new THREE.CapsuleGeometry(0.16, 0.24, 10, 16)), trouserMat)
-    lap.rotation.z = Math.PI / 2
-    lap.scale.set(0.65, 1.0, 1.35)
-    lap.position.set(0, 0.06, 0.16)
-    danielGroup.add(lap)
-
-    // Articulated upper spine / torso pivot
-    const torsoPivot = new THREE.Group()
-    torsoPivot.position.set(0, 0.12, 0)
-    danielGroup.add(torsoPivot)
-
-    // Broad, athletic tailored black knit/overshirt torso with curved shoulders & charcoal V-tee accent
-    const shirtTorso = new THREE.Mesh(trackGeo(new THREE.CapsuleGeometry(0.2, 0.32, 12, 20)), blackShirtMat)
-    shirtTorso.scale.set(1.18, 1.04, 0.74)
-    shirtTorso.position.set(0, 0.31, 0)
-    shirtTorso.castShadow = true
-
-    const shoulderBar = new THREE.Mesh(trackGeo(new THREE.CapsuleGeometry(0.105, 0.36, 10, 16)), blackShirtMat)
-    shoulderBar.rotation.z = Math.PI / 2
-    shoulderBar.scale.set(0.9, 1.0, 0.95)
-    shoulderBar.position.set(0, 0.455, -0.01)
-    shoulderBar.castShadow = true
-
-    const innerVNeck = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.088, 0.06, 0.18, 14)), innerTeeMat)
-    innerVNeck.scale.set(1.0, 1, 0.55)
-    innerVNeck.position.set(0, 0.48, 0.09)
-    torsoPivot.add(shirtTorso, shoulderBar, innerVNeck)
-
-    // Articulated Neck & Sculpted Mature Head + Natural Smooth Jaw + Layered Hair + Eyelids
-    const headPivot = new THREE.Group()
-    headPivot.position.set(0, 0.56, 0.02)
-    torsoPivot.add(headPivot)
-
-    const neck = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.072, 0.088, 0.15, 16)), skinMat)
-    neck.position.set(0, 0.06, 0)
-    const cranium = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.162, 26, 26)), skinMat)
-    cranium.scale.set(0.88, 1.12, 0.95)
-    cranium.position.set(0, 0.23, 0.01)
-    cranium.castShadow = true
-
-    // Smooth sculpted chin/jaw contour (no boxy corners)
-    const chinContour = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.095, 18, 18)), skinMat)
-    chinContour.scale.set(0.82, 0.78, 0.92)
-    chinContour.position.set(0, 0.135, 0.055)
-    headPivot.add(neck, cranium, chinContour)
-
-    // Styled modern short-sides / organic textured swept dark hair
-    const hairBack = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.17, 22, 22)), hairMat)
-    hairBack.scale.set(0.9, 1.04, 0.98)
-    hairBack.position.set(0, 0.258, -0.022)
-    const hairCrown = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.156, 20, 20)), hairMat)
-    hairCrown.scale.set(0.9, 0.62, 1.02)
-    hairCrown.position.set(0, 0.348, 0.005)
-    const hairFrontWave = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.118, 18, 18)), hairMat)
-    hairFrontWave.scale.set(1.06, 0.48, 0.96)
-    hairFrontWave.position.set(0.015, 0.365, 0.068)
-    hairFrontWave.rotation.x = -0.18
-    headPivot.add(hairBack, hairCrown, hairFrontWave)
-
-    // Subtle brows, eyes & animated eyelids visible on 3/4 view when bowing head
-    const eyeMat = trackMat(new THREE.MeshBasicMaterial({ color: '#1b1412' }))
-    const eyelidMat = trackMat(new THREE.MeshStandardMaterial({ color: '#bf9274', roughness: 0.65 }))
-    const eyeL = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.015, 10, 10)), eyeMat)
-    eyeL.position.set(-0.052, 0.235, 0.156)
-    const eyeR = eyeL.clone()
-    eyeR.position.x = 0.052
-    const lidL = new THREE.Mesh(
-      trackGeo(new THREE.SphereGeometry(0.019, 10, 10, 0, Math.PI * 2, 0, Math.PI / 2)),
-      eyelidMat,
-    )
-    lidL.position.copy(eyeL.position)
-    const lidR = lidL.clone()
-    lidR.position.copy(eyeR.position)
-    const browL = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.044, 0.01, 0.014)), hairMat)
-    browL.position.set(-0.052, 0.264, 0.156)
-    const browR = browL.clone()
-    browR.position.x = 0.052
-    headPivot.add(eyeL, eyeR, lidL, lidR, browL, browR)
-
-    // Articulated Arms (black tailored sleeves, exposed forearms/wrists + champagne-gold wristwatch)
-    const leftArmPivot = new THREE.Group()
-    leftArmPivot.position.set(-0.27, 0.45, 0)
-    torsoPivot.add(leftArmPivot)
-    const leftSleeve = new THREE.Mesh(trackGeo(new THREE.CapsuleGeometry(0.068, 0.22, 8, 12)), blackShirtMat)
-    leftSleeve.position.set(0, -0.12, 0.04)
-    const leftForearm = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.048, 0.042, 0.16, 12)), skinMat)
-    leftForearm.position.set(0.02, -0.24, 0.11)
-    leftForearm.rotation.x = -0.6
-    const goldWatch = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16)), champagneBrassMat)
-    goldWatch.position.set(0.03, -0.28, 0.145)
-    goldWatch.rotation.x = -0.6
-    const leftHand = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.054, 14, 14)), skinMat)
-    leftHand.position.set(0.04, -0.32, 0.18)
-    leftArmPivot.add(leftSleeve, leftForearm, goldWatch, leftHand)
-
-    const rightArmPivot = new THREE.Group()
-    rightArmPivot.position.set(0.27, 0.45, 0)
-    torsoPivot.add(rightArmPivot)
-    const rightSleeve = new THREE.Mesh(trackGeo(new THREE.CapsuleGeometry(0.068, 0.22, 8, 12)), blackShirtMat)
-    rightSleeve.position.set(0, -0.12, 0.04)
-    const rightForearm = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.048, 0.042, 0.16, 12)), skinMat)
-    rightForearm.position.set(-0.02, -0.24, 0.11)
-    rightForearm.rotation.x = -0.6
-    const rightHand = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.054, 14, 14)), skinMat)
-    rightHand.position.set(-0.04, -0.32, 0.18)
-    rightArmPivot.add(rightSleeve, rightForearm, rightHand)
-
-    // === 8. BREEZE STREAM, SMOKE WISPS & SUBTLE CHAMPAGNE DUST MOTES ===
+    // === 7. BREEZE STREAM, SMOKE WISPS & SUBTLE CHAMPAGNE DUST MOTES ===
     const breezeCount = 52
     const breezeGeo = trackGeo(new THREE.BufferGeometry())
     const breezePositions = new Float32Array(breezeCount * 3)
@@ -1345,54 +1201,7 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
         b.group.rotation.z = Math.sin(elapsed * 0.8 + b.phase) * 0.022
       })
 
-      // Character Posture & Eye Choreography per Scene
-      let targetTorsoX = 0.04
-      let targetHeadX = 0.1
-      let targetEyeClose = 0.0
-      let targetArmRaise = 0.0
-      let targetArmInward = 0.0
-      let targetDanielX = -0.92
-      let targetDanielZ = -0.34
-      let targetDanielY = 0.82
-      let targetDanielRotY = 0.78
-
-      if (st === 'scene2') {
-        targetTorsoX = 0.14
-        targetHeadX = 0.34
-        targetEyeClose = 1.0
-        targetArmRaise = -0.85
-        targetArmInward = 0.44
-      } else if (st === 'scene3') {
-        targetTorsoX = 0.42
-        targetHeadX = 0.24
-        targetEyeClose = 0.0
-        targetArmRaise = -0.24
-        targetArmInward = 0.14
-      } else if (st === 'closing') {
-        targetTorsoX = 0.0
-        targetHeadX = 0.06
-        targetDanielX = -1.62
-        targetDanielY = 0.94
-        targetDanielZ = -1.25
-        targetDanielRotY = 0.62
-      }
-
-      torsoPivot.rotation.x += (targetTorsoX - torsoPivot.rotation.x) * 0.06
-      headPivot.rotation.x += (targetHeadX - headPivot.rotation.x) * 0.07
-      leftArmPivot.rotation.x += (targetArmRaise - leftArmPivot.rotation.x) * 0.065
-      rightArmPivot.rotation.x += (targetArmRaise - rightArmPivot.rotation.x) * 0.065
-      leftArmPivot.rotation.z += (targetArmInward - leftArmPivot.rotation.z) * 0.065
-      rightArmPivot.rotation.z += (-targetArmInward - rightArmPivot.rotation.z) * 0.065
-      danielGroup.position.x += (targetDanielX - danielGroup.position.x) * 0.035
-      danielGroup.position.z += (targetDanielZ - danielGroup.position.z) * 0.035
-      danielGroup.position.y += (targetDanielY - danielGroup.position.y) * 0.04
-      danielGroup.rotation.y += (targetDanielRotY - danielGroup.rotation.y) * 0.04
-
-      const lidScaleY = 0.15 + targetEyeClose * 0.95
-      lidL.scale.y += (lidScaleY - lidL.scale.y) * 0.12
-      lidR.scale.y += (lidScaleY - lidR.scale.y) * 0.12
-
-      // Candle & Blowing Physics
+      // Candle & Gentle Invisible Blow Physics
       const isLit = st === 'scene1' || st === 'scene2'
       if (isLit) {
         blowElapsed = 0
@@ -1417,7 +1226,7 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
       } else if (st === 'scene3') {
         blowElapsed += dt
         if (blowElapsed < 1.5) {
-          const blowStart = Math.max(0, blowElapsed - 0.5)
+          const blowStart = Math.max(0, blowElapsed - 0.42)
           const bPct = THREE.MathUtils.clamp(blowStart / 0.95, 0, 1)
           breezeMat.opacity = bPct > 0 ? Math.sin(bPct * Math.PI) * 0.92 : 0
 
@@ -1428,17 +1237,17 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
               const prog = Math.max(0, blowStart - s.delay) * s.speed
               bAttr.setXYZ(
                 i,
-                -0.58 + prog * 0.78 + s.offX,
-                cakeTopY + 0.25 + prog * 0.12 + s.offY,
-                -0.14 + prog * 0.28,
+                candleX - 0.55 + prog * 0.92 + s.offX,
+                cakeTopY + 0.32 + prog * 0.08 + s.offY,
+                candleZ + 0.18 - prog * 0.34,
               )
             }
             bAttr.needsUpdate = true
           }
 
           flameGroup.visible = bPct < 0.78
-          flameGroup.rotation.z = -bPct * 0.95
-          flameGroup.rotation.x = bPct * 0.35
+          flameGroup.rotation.z = -bPct * 1.05
+          flameGroup.rotation.x = bPct * 0.3
           flameScale = Math.max(0.01, 1.0 - bPct * 1.28)
           flameGroup.scale.setScalar(flameScale)
           candleLight.intensity = Math.max(0.18, 3.6 * (1 - bPct))
@@ -1507,31 +1316,31 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
         tableLetterGroup.position.y += (tableY + 0.02 - tableLetterGroup.position.y) * 0.1
       }
 
-      // Dynamic Film Camera Choreography across Scenes 1-6
-      const driftX = Math.sin(elapsed * 0.22) * 0.14
+      // Dynamic Film Camera Choreography centered cleanly on the cake & candle
+      const driftX = Math.sin(elapsed * 0.22) * 0.12
       const driftY = Math.cos(elapsed * 0.18) * 0.04
 
       if (st === 'scene1') {
-        desiredCamPos.set(1.45 + driftX, 2.38 + driftY, 5.05 + portraitZ)
-        desiredLook.set(-0.14, 1.48, -0.25)
+        desiredCamPos.set(0.38 + driftX, 2.28 + driftY, 4.95 + portraitZ)
+        desiredLook.set(0.0, 1.38, -0.25)
       } else if (st === 'scene2') {
-        desiredCamPos.set(1.42 + driftX * 0.4, 2.08 + driftY * 0.4, 2.95 + portraitZ * 0.9)
-        desiredLook.set(-0.34, 1.56, -0.1)
+        desiredCamPos.set(0.32 + driftX * 0.4, 2.02 + driftY * 0.4, 2.65 + portraitZ * 0.85)
+        desiredLook.set(candleX * 0.4, 1.66, 0.04)
       } else if (st === 'scene3') {
-        desiredCamPos.set(1.58 + driftX * 0.3, 1.98, 2.75 + portraitZ * 0.9)
-        desiredLook.set(-0.26, 1.62, -0.05)
+        desiredCamPos.set(0.24 + driftX * 0.3, 1.96, 2.4 + portraitZ * 0.85)
+        desiredLook.set(candleX, 1.72, candleZ)
       } else if (st === 'scene4a' || st === 'scene4b') {
-        desiredCamPos.set(0.65 + driftX * 0.4, 1.92, 3.05 + portraitZ * 0.75)
-        desiredLook.set(-0.08, 1.52, 0.04)
+        desiredCamPos.set(0.28 + driftX * 0.4, 1.92, 2.85 + portraitZ * 0.75)
+        desiredLook.set(0.0, 1.56, 0.04)
       } else if (st === 'scene4c' || st === 'scene5Ready') {
-        desiredCamPos.set(0.78 + driftX * 0.6, 2.15 + driftY, 4.18 + portraitZ * 0.9)
-        desiredLook.set(-0.1, 1.42, 0.02)
+        desiredCamPos.set(0.45 + driftX * 0.6, 2.15 + driftY, 4.12 + portraitZ * 0.9)
+        desiredLook.set(0.0, 1.38, 0.0)
       } else if (st === 'letter') {
         desiredCamPos.set(driftX * 0.5, 2.45, 5.2 + portraitZ)
         desiredLook.set(0, 1.5, -1.0)
       } else {
-        desiredCamPos.set(1.22 + driftX * 0.6, 2.28 + driftY, 5.0 + portraitZ)
-        desiredLook.set(-0.18, 1.46, -0.28)
+        desiredCamPos.set(0.4 + driftX * 0.5, 2.24 + driftY, 4.95 + portraitZ)
+        desiredLook.set(0.0, 1.4, -0.25)
       }
 
       camera.position.lerp(desiredCamPos, 0.038)
@@ -1566,7 +1375,7 @@ export function BirthdayRoom3DScene({ sceneStage }: BirthdayRoom3DSceneProps) {
     <div
       ref={containerRef}
       className="h-full w-full touch-pan-y"
-      aria-label="Escena 3D de cumpleaños número 21 con pastel oscuro, vela dorada y personaje animado"
+      aria-label="Escena 3D de cumpleaños número 21 con pastel oscuro y vela dorada"
     />
   )
 }
