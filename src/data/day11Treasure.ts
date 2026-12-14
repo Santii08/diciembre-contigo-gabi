@@ -96,106 +96,104 @@ export const DECORATIVE_SKY_STARS: Array<[number, number, number]> = [
 
 export const DAY_11_TEXT = {
   title: 'El tesoro que escondí para ti 🗝️',
-  subtitle: 'Cinco escenarios mágicos, cuatro pistas guardadas y un cofre esperando por ti.',
+  subtitle: 'Un caminito de pistas hecho para ti, mi amor, hasta llegar a lo que más cuido.',
   intro: {
-    text: `Hoy tengo una pequeña aventura preparada para ti, Gabi.
+    text: `Mi amor hermoso, hoy te preparé una pequeña aventura solo para ti.
 
-Hay algo que escondí al final de este camino y quiero que seas tú quien lo encuentre.
+Escondí algo muy especial al final de este caminito y quiero que seas tú quien lo vaya descubriendo paso a paso.
 
-Pero para llegar hasta él tendrás que seguir algunas pistas...`,
+¿Me acompañas a seguir las pistas, mi amor?`,
     button: 'COMENZAR AVENTURA',
   },
   escena1: {
     title: 'Escena 1 — El aroma que se queda conmigo',
-    initialText: `Hay cosas que se quedan contigo incluso cuando una persona ya se ha ido.
+    initialText: `¿Sabes qué me pasa contigo, mi amor? Que incluso cuando ya te vas y me toca despedirme de ti, hay algo tuyo que se queda aquí conmigo.
 
-Y algunas veces, sin darte cuenta, un pequeño detalle puede hacerte sentir que está cerquita.`,
-    touchPrompt: 'Toca la prenda colgada en el perchero (o usa el botón discreto) para acercarte.',
-    revealText: `Hay algo tuyo que a veces se queda conmigo incluso cuando ya te has ido.
+Y cada vez que lo siento sin esperarlo, es como si volvieras a estar cerquita de mí.`,
+    touchPrompt: 'Toca la chaqueta colgada en el perchero (o el botón de aquí abajo), mi amor, para acercarte.',
+    revealText: `No importa cuántas horas pasen desde que te abrazo, mi amor… siempre terminas dejando ese olor tan tuyo en mi ropa.
 
-No es una fotografía ni un regalo. Es ese olor tan tuyo que permanece impregnado en mi ropa y que, cuando lo encuentro, inevitablemente me hace pensar en ti.`,
-    question: '¿Qué es eso tuyo que puede quedarse conmigo incluso cuando ya no estás cerca?',
-    hint: 'No es algo que pueda guardar en una caja, pero a veces permanece en mi ropa.',
-    successText: 'Primera pista encontrada. Hay detalles tuyos que siempre se quedan conmigo. ❤️',
+Y no te imaginas la sonrisa boba que se me sale cuando voy a buscar algo y me encuentro de repente con tu perfume ahí, como si me abrazaras otra vez.`,
+    question: '¿Qué es eso tan tuyo que siempre se queda en mi ropa cuando te vas, mi amor?',
+    hint: 'Son dos palabritas, mi amor: piensa en ese olor tuyo que se queda en mi buzo después de abrazarnos.',
+    successText: '¡Eso, mi amor! Ya tienes la primera pista y la llave dorada. Tu olor siempre me deja pensando en ti. ♡',
     nextButton: 'CONTINUAR AL JARDÍN',
   },
   escena2: {
     title: 'Escena 2 — El jardín secreto',
-    introText: `En este jardín hay tres pequeñas cosas que quiero que encuentres.
+    introText: `En este rinconcito escondí tres flores distintas para ti, mi amor.
 
-No están escondidas para hacerte perder el tiempo, sino porque cada una guarda una palabra que tiene un significado especial.`,
+Cada una guarda una palabra que pienso cada vez que te miro o que recuerdo por qué me tienes tan enamorado.`,
     flowers: [
       {
         id: 'ternura',
         word: 'TERNURA',
         locationLabel: 'Junto al sendero y el farol',
         species: 'Campanilla azul de luna',
-        dedication: 'Por esas pequeñas maneras tuyas de hacer que alguien se sienta querido.',
+        dedication: 'Por esa forma tan dulce que tienes de consentirme, hablarme bonito y hacerme sentir tan cuidado, mi amor.',
       },
       {
         id: 'alegria',
         word: 'ALEGRÍA',
         locationLabel: 'Junto a la fuente iluminada',
         species: 'Tulipán dorado de rocío',
-        dedication: 'Por esa forma tan tuya de llenar de momentos bonitos hasta los días más normales.',
+        dedication: 'Por cómo me cambias el día entero en segundos, mi amor; contigo hasta cualquier plan sencillo se vuelve mi favorito.',
       },
       {
         id: 'amor',
         word: 'AMOR',
         locationLabel: 'Cerca del arco luminoso al fondo',
         species: 'Lirio estelar nacarado',
-        dedication: 'Porque es lo que quiero seguir construyendo y cuidando contigo.',
+        dedication: 'Porque contigo aprendí lo bonito que es querer de verdad y cuidar a alguien con todo el corazón, mi amor.',
       },
     ],
     finalText:
-      'Hay muchas cosas bonitas que podría decir de ti, pero estas tres palabras guardan un poquito de lo que veo cuando pienso en ti.',
+      'Podría decirte mil cosas lindas hoy, mi amor, pero estas tres palabras resumen muchísimo de lo que siento por ti.',
     nextButton: 'CONTINUAR A LA CAJA DE RECUERDOS',
   },
   escena3: {
     title: 'Escena 3 — La caja de recuerdos',
-    introText: `Hay recuerdos que uno puede guardar en fotografías, otros en pequeños objetos y otros simplemente en el corazón.
+    introText: `Hay momentos nuestros que guardo en fotos, mi amor, y otros que me llevo pegados en el corazón adonde vaya.
 
-Pero hay algo que siempre quiero llevar conmigo, incluso cuando no puedo tenerlo entre mis manos.`,
-    touchPrompt: 'Toca la caja antigua sobre la mesa central para examinar su cerradura.',
-    riddle: 'Hay algo que siempre quiero llevar conmigo, aunque no pueda tenerlo entre mis manos.',
-    hint: 'No es un objeto que puedas tocar, pero puedes volver a él cada vez que lo recuerdas.',
-    successText: 'Hay recuerdos que no caben en ninguna caja, porque su lugar está en nosotros.',
+Pero hay algo tuyo que siempre quiero tener conmigo, incluso los días en los que no te tengo al lado para darte un abrazo.`,
+    touchPrompt: 'Toca la cajita tallada sobre la mesa (o el botón de abajo), mi amor, para abrir su secreto.',
+    riddle: '¿Qué es eso tan nuestro que siempre quiero llevar conmigo, mi amor, aunque no pueda agarrarlo con las manos?',
+    hint: 'Empieza con "TUS..." o "LOS...", mi amor: son todos esos momentos bonitos que hemos vivido y que nunca se me olvidan.',
+    successText: 'Exacto, mi amor… nuestros recuerdos nunca cabrían en una caja, porque viven todo el tiempo aquí conmigo.',
     nextButton: 'CONTINUAR A NUESTRO CIELO',
   },
   escena4: {
     title: 'Escena 4 — Nuestro cielo',
-    introText: `Dicen que hay muchísimas estrellas en el cielo.
-
-Hoy quiero que encuentres una constelación muy especial.`,
+    introText: `Aunque haya miles de estrellas allá arriba, mi amor, esta noche quiero que formes conmigo nuestra propia constelación.`,
     instruction:
-      'Toca las 8 estrellas iluminadas del corazón en orden para unir nuestra constelación (también puedes deshacer el último trazo).',
-    revealLine: 'Hay muchas estrellas en el cielo, pero mi lugar favorito siempre será a tu lado.',
+      'Une en orden del 1 al 8 las estrellas doradas del corazón, mi amor (si te equivocas puedes deshacer el último trazo).',
+    revealLine: 'Entre tantas estrellas en el cielo, mi amor, mi lugar favorito en el mundo siempre va a ser a tu lado.',
     signatureTitle: 'G + D',
-    signatureSubtitle: 'Una historia entre estrellas.',
+    signatureSubtitle: 'Tú y yo bajo el mismo cielo, mi amor.',
     nextButton: 'IR A BUSCAR EL TESORO',
   },
   escena5: {
     title: 'Escena 5 — El cofre final',
-    entryText: `Has llegado hasta el final del camino, Gabi.
+    entryText: `Llegaste hasta el final, mi amor hermoso.
 
-Todas las pistas que encontraste tienen un lugar aquí. Pero antes de abrir el cofre, quiero que veas algo.`,
-    touchPrompt: 'Toca el cofre en el claro (o pulsa el botón) para usar la llave dorada.',
+Todas las pistas que fuiste encontrando te trajeron hasta aquí… pero antes de abrir el cofre, quiero decirte la verdad sobre lo que escondí.`,
+    touchPrompt: 'Toca el cofre en el claro (o pulsa el botón), mi amor, para abrirlo con tu llave.',
     openButton: 'Abrir el cofre con tu llave 🗝️',
-    revelationText: `¿Sabes qué es lo curioso de todo esto, Gabi?
+    revelationText: `¿Sabes qué es lo más bonito de todo esto, mi amor?
 
-Que te hice recorrer un mapa entero para encontrar un tesoro que nunca estuvo escondido.
+Que te puse a buscar pistas por todo este caminito… cuando el tesoro nunca estuvo escondido.
 
-Porque si hay algo que considero realmente valioso en mi vida, es haberte encontrado a ti.`,
+Porque si tengo algo en mi vida que de verdad cuido con el alma, mi amor, eres tú.`,
     toLetterButton: 'Leer la carta del tesoro ♡',
   },
   cartaFinal: {
-    heading: 'El verdadero tesoro',
+    heading: 'Mi tesoro eres tú, mi amor',
     paragraphs: [
-      '¿Sabes qué es lo curioso de todo esto, Gabi? Que te hice recorrer un mapa entero para encontrar un tesoro que nunca estuvo escondido.',
-      'Porque si hay algo que considero realmente valioso en mi vida, es haberte encontrado a ti.',
-      'A veces los tesoros no son cosas que uno guarda en una caja. Son personas, momentos y sentimientos que llegan a la vida y hacen que todo tenga un significado diferente.',
-      'Y tú eres una de esas cosas bonitas que quiero cuidar muchísimo.',
-      'Gracias por ser mi aventura favorita. ❤️',
+      '¿Sabes qué es lo más bonito de todo esto, mi amor? Que te hice recorrer un mapa entero buscando un tesoro, cuando en realidad lo tengo frente a mí cada vez que te veo.',
+      'Porque desde que llegaste a mi vida entendí que las cosas que más valen la pena no se guardan en ningún cofre. Están en tu sonrisa, en tu voz, en tus abrazos largos y en esa paz tan linda que siento cuando estoy contigo.',
+      'Me encantas completa, mi amor: tu forma de mirarme, tus ocurrencias, tus besitos, cómo me haces reír y hasta esos ratitos en los que solo estamos juntos sin hacer nada.',
+      'Si pudiera elegir mil veces a quién cuidar, consentir y querer con todo lo que soy, mil veces volvería a escogerte a ti, Gabi.',
+      'Gracias por existir y por ser mi tesoro más bonito, mi amor. Te quiero muchísimo. ❤️',
     ],
     continueButton: 'Continuar ♡',
     completedBadge: 'AVENTURA COMPLETADA',

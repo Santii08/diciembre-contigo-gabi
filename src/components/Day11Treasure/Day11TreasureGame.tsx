@@ -180,7 +180,7 @@ export function Day11TreasureGame({
         solvedStep: Math.max(treasureProgress.solvedStep, 1),
       })
     } else {
-      setFeedback('Casi, mi amor… recuerda que son dos palabras exactas: piensa en lo que se queda en mi ropa. ♡')
+      setFeedback('Casi, mi amor… son dos palabritas exactas: piensa en lo que dejas en mi ropa cuando me abrazas. ♡')
     }
   }
 
@@ -224,7 +224,7 @@ export function Day11TreasureGame({
         solvedStep: Math.max(treasureProgress.solvedStep, 3),
       })
     } else {
-      setFeedback('Casi… lee la pista despacito: es eso tan bonito que guardamos sin tenerlo en las manos. ♡')
+      setFeedback('Casi, mi amor… piensa en esos momentos bonitos nuestros que siempre guardo conmigo aunque no los pueda tocar. ♡')
     }
   }
 
@@ -247,17 +247,17 @@ export function Day11TreasureGame({
         solvedStep: done ? Math.max(treasureProgress.solvedStep, 4) : treasureProgress.solvedStep,
       })
     } else if (starIndices.includes(clickedIdx)) {
-      setStarError('Esa estrella ya hace parte del trazo, busca la siguiente luz dorada. ♡')
+      setStarError('Esa estrella ya la uniste, mi amor; busca la siguiente luz dorada. ♡')
     } else {
       setStarError(
-        `Aún falta unir primero la estrella ${expectedNext + 1} (${HEART_TARGET_STARS[expectedNext].label}).`,
+        `Aún falta unir primero la estrella ${expectedNext + 1} (${HEART_TARGET_STARS[expectedNext].label}), mi amor.`,
       )
     }
   }
 
   const handleClickWrongStar = () => {
     if (fsmState !== 'ESCENA_4' || constellationSolved) return
-    setStarError('Esa estrellita decora el cielo, pero sigue las estrellas doradas del corazón. ♡')
+    setStarError('Esa estrellita solo adorna nuestro cielo, mi amor; sigue las doradas del corazón. ♡')
   }
 
   const handleUndoStar = () => {
@@ -535,7 +535,7 @@ export function Day11TreasureGame({
             <div className="max-w-sm rounded-2xl border border-dorado/65 bg-[#FAF4E8] p-6 text-center text-tinta shadow-2xl">
               <h3 className="font-display text-xl font-semibold text-vino">Aventura en pausa</h3>
               <p className="mt-2 text-sm text-tinta-suave">
-                Tu progreso y tus pistas están guardados con cariño.
+                Tranquila, mi amor, tu progreso y tus pistas quedan guardaditos aquí.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2.5">
                 <button
@@ -595,13 +595,13 @@ export function Day11TreasureGame({
               <Sparkles className="mx-auto h-6 w-6 text-[#FFE29C]" aria-hidden="true" />
               <p className="font-letter mt-2 text-lg leading-relaxed italic">
                 {fsmState === 'TRANSICION_1' &&
-                  'La llave gira y su reflejo dorado abre las puertas de un jardín nocturno...'}
+                  'La llave gira despacio, mi amor, y abre la entrada a un jardín iluminado solo para ti...'}
                 {fsmState === 'TRANSICION_2' &&
-                  'Ternura, Alegría y Amor se unen en una luz que guía hacia tus recuerdos...'}
+                  'Ternura, Alegría y Amor se encienden juntas y te guían hacia nuestros recuerdos, mi amor...'}
                 {fsmState === 'TRANSICION_3' &&
-                  'El fragmento de mapa brilla y convierte la habitación en un cielo de estrellas...'}
+                  'El fragmento del mapa brilla y abre sobre nosotros un cielo lleno de estrellas, mi amor...'}
                 {fsmState === 'TRANSICION_4' &&
-                  'El corazón encendido desciende suavemente hacia el claro donde espera el cofre...'}
+                  'Nuestro corazón de estrellas baja despacito hasta el claro donde te espera el cofre, mi amor...'}
               </p>
             </div>
           </div>
@@ -1002,7 +1002,7 @@ export function Day11TreasureGame({
           >
             <div className="border-b border-[#E3CFAF] pb-4 text-center">
               <p className="text-[10px] font-bold tracking-[0.22em] text-dorado-dark uppercase">
-                El cofre de tu aventura
+                Para ti, mi amor
               </p>
               <h3 className="font-display mt-1.5 text-2xl font-semibold text-vino">
                 {DAY_11_TEXT.cartaFinal.heading}

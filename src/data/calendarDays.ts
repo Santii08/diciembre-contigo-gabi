@@ -189,7 +189,7 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
     day: 11,
     title: 'El tesoro que escondí para ti',
     category: '11 de diciembre',
-    instructions: 'Cinco pistas en un bosque encantado para encontrar el verdadero tesoro.',
+    instructions: 'Un caminito de pistas hecho para ti, mi amor, hasta encontrar lo que más cuido.',
     mosaic: {
       colStart: 10,
       colSpan: 3,
