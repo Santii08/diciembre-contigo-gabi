@@ -193,7 +193,7 @@ Porque si tengo algo en mi vida que de verdad cuido con el alma, mi amor, eres t
       'Porque desde que llegaste a mi vida entendí que las cosas que más valen la pena no se guardan en ningún cofre. Están en tu sonrisa, en tu voz, en tus abrazos largos y en esa paz tan linda que siento cuando estoy contigo.',
       'Me encantas completa, mi amor: tu forma de mirarme, tus ocurrencias, tus besitos, cómo me haces reír y hasta esos ratitos en los que solo estamos juntos sin hacer nada.',
       'Si pudiera elegir mil veces a quién cuidar, consentir y querer con todo lo que soy, mil veces volvería a escogerte a ti, Gabi.',
-      'Gracias por existir y por ser mi tesoro más bonito, mi amor. Te quiero muchísimo. ❤️',
+      'Gracias por existir y por ser mi tesoro más bonito, mi amor. Te amo muchísimo. ❤️',
     ],
     continueButton: 'Continuar ♡',
     completedBadge: 'AVENTURA COMPLETADA',

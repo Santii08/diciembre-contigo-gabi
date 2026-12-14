@@ -29,7 +29,7 @@ Quiero que sigamos llenando nuestra vida de fotos improvisadas, de risas que no 
 
 Gracias por llegar a mi vida y por regalarme recuerdos tan bonitos, mi amor. Y gracias por darme tantas ganas de seguir construyendo todo esto contigo.
 
-Te quiero muchísimo, mi vida. ❤️`,
+Te amo muchísimo, mi vida. ❤️`,
 } as const
 
 export const MUSEUM_EXHIBITS: MuseumExhibit[] = [
