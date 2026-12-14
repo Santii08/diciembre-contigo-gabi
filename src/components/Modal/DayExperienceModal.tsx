@@ -3,15 +3,17 @@ import { DAY_18_CONTENT, DAY_3_CONTENT } from '../../data/messages'
 import type { useAdventProgress } from '../../hooks/useAdventProgress'
 import { isDay5EarlyException, isDay6EarlyException } from '../../utils/dateUtils'
 import { ChristmasFinaleGame } from '../ChristmasFinale/ChristmasFinaleGame'
-import { CrosswordGame } from '../Crossword/CrosswordGame'
+import { Day9MuseumGame } from '../Day9Museum/Day9MuseumGame'
+import { Day10DestinationsGame } from '../Day10Destinations/Day10DestinationsGame'
+import { Day11TreasureGame } from '../Day11Treasure/Day11TreasureGame'
+import { Day12UniverseGame } from '../Day12Universe/Day12UniverseGame'
+import { Day13CrosswordGame } from '../Day13Crossword/Day13CrosswordGame'
 import { DragEnvelopeGame } from '../DragEnvelope/DragEnvelopeGame'
 import { FlowerGardenGame } from '../FlowerGarden/FlowerGardenGame'
 import { FortuneCookieGame } from '../FortuneCookie/FortuneCookieGame'
 import { HeartPopGame } from '../HeartGame/HeartPopGame'
 import { HeartKeysGame } from '../HeartKeys/HeartKeysGame'
-import { MemoryGame } from '../MemoryGame/MemoryGame'
 import { MusicDiscsGame } from '../MusicDiscs/MusicDiscsGame'
-import { MysteryBoxesGame } from '../MysteryBoxes/MysteryBoxesGame'
 import { NatureGiftsGame } from '../NatureGifts/NatureGiftsGame'
 import { PhotoBoothGame } from '../PhotoBooth/PhotoBoothGame'
 import { PrizeWheelGame } from '../PrizeWheel/PrizeWheelGame'
@@ -21,8 +23,6 @@ import { ScratchCardGame } from '../ScratchCard/ScratchCardGame'
 import { SealedLetterGame } from '../SealedLetter/SealedLetterGame'
 import { SnowGlobeGame } from '../SnowGlobe/SnowGlobeGame'
 import { StarConnectGame } from '../StarGame/StarConnectGame'
-import { TreasureHuntGame } from '../TreasureHunt/TreasureHuntGame'
-import { VoiceMessageGame } from '../VoiceMessage/VoiceMessageGame'
 import { WelcomeLetterDay2 } from '../WelcomeLetter/WelcomeLetterDay2'
 import { EditorialModal, type EditorialTemplate } from './EditorialModal'
 import { NarrativeReveal } from './NarrativeReveal'
@@ -157,31 +157,34 @@ export function DayExperienceModal({
         )
       case 9:
         return (
-          <MemoryGame
-            alreadyCompleted={alreadyCompleted}
+          <Day9MuseumGame
+            museumProgress={progress.day9Museum}
+            onUpdateMuseum={progress.updateDay9Museum}
             onComplete={completeDay}
             onReturn={onClose}
           />
         )
       case 10:
         return (
-          <VoiceMessageGame
-            alreadyCompleted={alreadyCompleted}
+          <Day10DestinationsGame
+            destProgress={progress.day10Destinations}
+            onUpdateDest={progress.updateDay10Destinations}
             onComplete={completeDay}
             onReturn={onClose}
           />
         )
       case 11:
         return (
-          <TreasureHuntGame
-            alreadyCompleted={alreadyCompleted}
-            onSaveTreasureCoupon={() =>
+          <Day11TreasureGame
+            treasureProgress={progress.day11Treasure}
+            onUpdateTreasure={progress.updateDay11Treasure}
+            onSaveTreasurePrize={() =>
               progress.savePrize({
                 id: 'day-11-tesoro',
                 day: 11,
-                title: 'Invitación a Cita Sorpresa (Tesoro Encontrado)',
+                title: 'El tesoro que escondí para ti (Cofre Abierto)',
                 description:
-                  'Cita sorpresa organizada por completo por Daniel. ¡Tu próximo recuerdo bonito está por escribirse!',
+                  'Recuerdo del bosque encantado, la llave dorada y nuestra constelación.',
               })
             }
             onComplete={completeDay}
@@ -190,25 +193,18 @@ export function DayExperienceModal({
         )
       case 12:
         return (
-          <MysteryBoxesGame
-            savedBoxId={progress.day12BoxId}
-            onSelectBox={(boxId, title, description) => {
-              progress.setDay12BoxId(boxId)
-              progress.savePrize({
-                id: 'day-12-caja',
-                day: 12,
-                title: `Regalo Misterioso (${title})`,
-                description,
-              })
-              completeDay()
-            }}
+          <Day12UniverseGame
+            universeProgress={progress.day12Universe}
+            onUpdateUniverse={progress.updateDay12Universe}
+            onComplete={completeDay}
             onReturn={onClose}
           />
         )
       case 13:
         return (
-          <CrosswordGame
-            alreadyCompleted={alreadyCompleted}
+          <Day13CrosswordGame
+            crosswordProgress={progress.day13Crossword}
+            onUpdateCrossword={progress.updateDay13Crossword}
             onComplete={() => {
               progress.setDay13Solved()
               completeDay()
@@ -328,12 +324,12 @@ export function DayExperienceModal({
       title={dayMeta.title}
       subtitle={`${dayMeta.day} de diciembre de 2026 · ${dayMeta.category}`}
       template={template}
-      wide={dayMeta.day === 6 || dayMeta.day === 7 || dayMeta.day === 8}
+      wide={dayMeta.day >= 6 && dayMeta.day <= 13}
     >
       <NarrativeReveal
         day={dayMeta.day}
         template={template}
-        skipInitially={alreadyCompleted || dayMeta.day === 7 || dayMeta.day === 8}
+        skipInitially={alreadyCompleted || (dayMeta.day >= 7 && dayMeta.day <= 13)}
       >
         {/* Special early-open exception banner for Days 5 & 6 opened early */}
         {((dayMeta.day === 5 && isDay5EarlyException()) ||
@@ -346,7 +342,7 @@ export function DayExperienceModal({
         )}
 
         {/* Editorial Epigraph Instructions (replaces generic UI alert box) */}
-        {dayMeta.day !== 4 && dayMeta.day !== 6 && dayMeta.day !== 7 && dayMeta.day !== 8 && (
+        {dayMeta.day !== 4 && !(dayMeta.day >= 6 && dayMeta.day <= 13) && (
           <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
             {dayMeta.instructions}
           </p>

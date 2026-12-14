@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getLockedMessageForDay } from '../../data/calendarDays'
-import { getCountdownToDay, getUnlockDayNumber } from '../../utils/dateUtils'
+import { getCountdownToDay, getUnlockDayNumber, MAX_RELEASED_DAY } from '../../utils/dateUtils'
 import { EditorialModal } from './EditorialModal'
 
 interface LockedDayModalProps {
@@ -90,13 +90,15 @@ export function LockedDayModal({ day, onClose }: LockedDayModalProps) {
                 className="absolute -top-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-dorado-dark bg-crema"
               />
               <p className="mt-1 text-[10px] font-semibold tracking-[0.18em] text-tinta-suave uppercase">
-                Abrir el {getUnlockDayNumber(day)} de diciembre · 00:00 Colombia
+                {day > MAX_RELEASED_DAY && countdown.reached
+                  ? 'Preparando tu sorpresa con cariño'
+                  : `Abrir el ${getUnlockDayNumber(day)} de diciembre · 00:00 Colombia`}
               </p>
               <div className="my-2 h-px w-full bg-rosa/75" aria-hidden="true" />
               <p className="font-display text-lg font-semibold text-vino tabular-nums sm:text-xl">
-                Faltan {countdown.days}d · {String(countdown.hours).padStart(2, '0')}h ·{' '}
-                {String(countdown.minutes).padStart(2, '0')}m ·{' '}
-                {String(countdown.seconds).padStart(2, '0')}s
+                {day > MAX_RELEASED_DAY && countdown.reached
+                  ? 'Disponible muy pronto para ti ♡'
+                  : `Faltan ${countdown.days}d · ${String(countdown.hours).padStart(2, '0')}h · ${String(countdown.minutes).padStart(2, '0')}m · ${String(countdown.seconds).padStart(2, '0')}s`}
               </p>
             </div>
           </div>

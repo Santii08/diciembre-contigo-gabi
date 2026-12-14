@@ -19,6 +19,53 @@ export interface Day8BirthdayProgress {
   closingReached: boolean
 }
 
+export interface Day9MuseumProgress {
+  started: boolean
+  visitedStationIds: number[]
+  finaleOpened: boolean
+}
+
+export interface Day10DestinationsProgress {
+  started: boolean
+  exploredIds: number[]
+  medellinItems: string[]
+  glampingLightsOn: boolean
+  glampingConstellation: string | null
+  jacuzziMood: 'sunset' | 'night' | 'stars'
+  beachTime: 'morning' | 'sunset' | 'night'
+  churchWeddingStage: boolean
+  finaleOpened: boolean
+}
+
+export interface Day11TreasureProgress {
+  fsmState: string
+  started: boolean
+  solvedStep: number
+  jacketInteracted: boolean
+  keyObtained: boolean
+  discoveredFlowers: string[]
+  boxInspected: boolean
+  boxSolved: boolean
+  connectedStarIndices: number[]
+  connectedStarCount: number
+  chestOpened: boolean
+  finaleOpened: boolean
+}
+
+export interface Day12UniverseProgress {
+  started: boolean
+  exploredPlanetIds: number[]
+  constellationDone: boolean
+  wishMade: boolean
+  letterOpened: boolean
+}
+
+export interface Day13CrosswordProgress {
+  started: boolean
+  solvedClueIds: number[]
+  finaleOpened: boolean
+}
+
 export interface AdventProgressState {
   completedDays: number[]
   prizes: SavedPrize[]
@@ -27,6 +74,11 @@ export interface AdventProgressState {
   day7Prize: string | null
   day7Velitas: Day7VelitasProgress
   day8Birthday: Day8BirthdayProgress
+  day9Museum: Day9MuseumProgress
+  day10Destinations: Day10DestinationsProgress
+  day11Treasure: Day11TreasureProgress
+  day12Universe: Day12UniverseProgress
+  day13Crossword: Day13CrosswordProgress
   day12BoxId: string | null
   day20Answers: Record<number, string>
   day13Solved: boolean
@@ -49,6 +101,53 @@ const DEFAULT_DAY8_BIRTHDAY: Day8BirthdayProgress = {
   closingReached: false,
 }
 
+const DEFAULT_DAY9_MUSEUM: Day9MuseumProgress = {
+  started: false,
+  visitedStationIds: [],
+  finaleOpened: false,
+}
+
+const DEFAULT_DAY10_DESTINATIONS: Day10DestinationsProgress = {
+  started: false,
+  exploredIds: [],
+  medellinItems: [],
+  glampingLightsOn: false,
+  glampingConstellation: null,
+  jacuzziMood: 'sunset',
+  beachTime: 'sunset',
+  churchWeddingStage: false,
+  finaleOpened: false,
+}
+
+const DEFAULT_DAY11_TREASURE: Day11TreasureProgress = {
+  fsmState: 'INTRO',
+  started: false,
+  solvedStep: 0,
+  jacketInteracted: false,
+  keyObtained: false,
+  discoveredFlowers: [],
+  boxInspected: false,
+  boxSolved: false,
+  connectedStarIndices: [],
+  connectedStarCount: 0,
+  chestOpened: false,
+  finaleOpened: false,
+}
+
+const DEFAULT_DAY12_UNIVERSE: Day12UniverseProgress = {
+  started: false,
+  exploredPlanetIds: [],
+  constellationDone: false,
+  wishMade: false,
+  letterOpened: false,
+}
+
+const DEFAULT_DAY13_CROSSWORD: Day13CrosswordProgress = {
+  started: false,
+  solvedClueIds: [],
+  finaleOpened: false,
+}
+
 const DEFAULT_STATE: AdventProgressState = {
   completedDays: [],
   prizes: [],
@@ -57,6 +156,11 @@ const DEFAULT_STATE: AdventProgressState = {
   day7Prize: null,
   day7Velitas: DEFAULT_DAY7_VELITAS,
   day8Birthday: DEFAULT_DAY8_BIRTHDAY,
+  day9Museum: DEFAULT_DAY9_MUSEUM,
+  day10Destinations: DEFAULT_DAY10_DESTINATIONS,
+  day11Treasure: DEFAULT_DAY11_TREASURE,
+  day12Universe: DEFAULT_DAY12_UNIVERSE,
+  day13Crossword: DEFAULT_DAY13_CROSSWORD,
   day12BoxId: null,
   day20Answers: {},
   day13Solved: false,
@@ -72,6 +176,11 @@ function loadInitialState(): AdventProgressState {
     const parsed = JSON.parse(raw) as Partial<AdventProgressState>
     const parsedVelitas = parsed.day7Velitas as Partial<Day7VelitasProgress> | undefined
     const parsedBirthday = parsed.day8Birthday as Partial<Day8BirthdayProgress> | undefined
+    const parsedMuseum = parsed.day9Museum as Partial<Day9MuseumProgress> | undefined
+    const parsedDest = parsed.day10Destinations as Partial<Day10DestinationsProgress> | undefined
+    const parsedTreasure = parsed.day11Treasure as Partial<Day11TreasureProgress> | undefined
+    const parsedUniverse = parsed.day12Universe as Partial<Day12UniverseProgress> | undefined
+    const parsedCrossword = parsed.day13Crossword as Partial<Day13CrosswordProgress> | undefined
     return {
       completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
       prizes: Array.isArray(parsed.prizes) ? parsed.prizes : [],
@@ -92,6 +201,70 @@ function loadInitialState(): AdventProgressState {
         watched21: Boolean(parsedBirthday?.watched21),
         letterOpened: Boolean(parsedBirthday?.letterOpened),
         closingReached: Boolean(parsedBirthday?.closingReached),
+      },
+      day9Museum: {
+        started: Boolean(parsedMuseum?.started),
+        visitedStationIds: Array.isArray(parsedMuseum?.visitedStationIds)
+          ? parsedMuseum.visitedStationIds.filter((n) => typeof n === 'number')
+          : [],
+        finaleOpened: Boolean(parsedMuseum?.finaleOpened),
+      },
+      day10Destinations: {
+        started: Boolean(parsedDest?.started),
+        exploredIds: Array.isArray(parsedDest?.exploredIds)
+          ? parsedDest.exploredIds.filter((n) => typeof n === 'number')
+          : [],
+        medellinItems: Array.isArray(parsedDest?.medellinItems)
+          ? parsedDest.medellinItems.filter((s) => typeof s === 'string')
+          : [],
+        glampingLightsOn: Boolean(parsedDest?.glampingLightsOn),
+        glampingConstellation:
+          typeof parsedDest?.glampingConstellation === 'string' ? parsedDest.glampingConstellation : null,
+        jacuzziMood:
+          parsedDest?.jacuzziMood === 'night' || parsedDest?.jacuzziMood === 'stars'
+            ? parsedDest.jacuzziMood
+            : 'sunset',
+        beachTime:
+          parsedDest?.beachTime === 'morning' || parsedDest?.beachTime === 'night'
+            ? parsedDest.beachTime
+            : 'sunset',
+        churchWeddingStage: Boolean(parsedDest?.churchWeddingStage),
+        finaleOpened: Boolean(parsedDest?.finaleOpened),
+      },
+      day11Treasure: {
+        fsmState: typeof parsedTreasure?.fsmState === 'string' ? parsedTreasure.fsmState : 'INTRO',
+        started: Boolean(parsedTreasure?.started),
+        solvedStep: typeof parsedTreasure?.solvedStep === 'number' ? parsedTreasure.solvedStep : 0,
+        jacketInteracted: Boolean(parsedTreasure?.jacketInteracted),
+        keyObtained: Boolean(parsedTreasure?.keyObtained),
+        discoveredFlowers: Array.isArray(parsedTreasure?.discoveredFlowers)
+          ? parsedTreasure.discoveredFlowers.filter((s) => typeof s === 'string')
+          : [],
+        boxInspected: Boolean(parsedTreasure?.boxInspected),
+        boxSolved: Boolean(parsedTreasure?.boxSolved),
+        connectedStarIndices: Array.isArray(parsedTreasure?.connectedStarIndices)
+          ? parsedTreasure.connectedStarIndices.filter((n) => typeof n === 'number')
+          : [],
+        connectedStarCount:
+          typeof parsedTreasure?.connectedStarCount === 'number' ? parsedTreasure.connectedStarCount : 0,
+        chestOpened: Boolean(parsedTreasure?.chestOpened),
+        finaleOpened: Boolean(parsedTreasure?.finaleOpened),
+      },
+      day12Universe: {
+        started: Boolean(parsedUniverse?.started),
+        exploredPlanetIds: Array.isArray(parsedUniverse?.exploredPlanetIds)
+          ? parsedUniverse.exploredPlanetIds.filter((n) => typeof n === 'number')
+          : [],
+        constellationDone: Boolean(parsedUniverse?.constellationDone),
+        wishMade: Boolean(parsedUniverse?.wishMade),
+        letterOpened: Boolean(parsedUniverse?.letterOpened),
+      },
+      day13Crossword: {
+        started: Boolean(parsedCrossword?.started),
+        solvedClueIds: Array.isArray(parsedCrossword?.solvedClueIds)
+          ? parsedCrossword.solvedClueIds.filter((n) => typeof n === 'number')
+          : [],
+        finaleOpened: Boolean(parsedCrossword?.finaleOpened),
       },
       day12BoxId: typeof parsed.day12BoxId === 'string' ? parsed.day12BoxId : null,
       day20Answers:
@@ -211,6 +384,41 @@ export function useAdventProgress() {
     }))
   }, [])
 
+  const updateDay9Museum = useCallback((patch: Partial<Day9MuseumProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day9Museum: { ...prev.day9Museum, ...patch },
+    }))
+  }, [])
+
+  const updateDay10Destinations = useCallback((patch: Partial<Day10DestinationsProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day10Destinations: { ...prev.day10Destinations, ...patch },
+    }))
+  }, [])
+
+  const updateDay11Treasure = useCallback((patch: Partial<Day11TreasureProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day11Treasure: { ...prev.day11Treasure, ...patch },
+    }))
+  }, [])
+
+  const updateDay12Universe = useCallback((patch: Partial<Day12UniverseProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day12Universe: { ...prev.day12Universe, ...patch },
+    }))
+  }, [])
+
+  const updateDay13Crossword = useCallback((patch: Partial<Day13CrosswordProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day13Crossword: { ...prev.day13Crossword, ...patch },
+    }))
+  }, [])
+
   const setDay12BoxId = useCallback((boxId: string) => {
     setState((prev) => {
       if (prev.day12BoxId) return prev // Keep original choice when replaying
@@ -251,6 +459,11 @@ export function useAdventProgress() {
     updateDay7Velitas,
     discoverDay7Lantern,
     updateDay8Birthday,
+    updateDay9Museum,
+    updateDay10Destinations,
+    updateDay11Treasure,
+    updateDay12Universe,
+    updateDay13Crossword,
     setDay12BoxId,
     saveDay20Answer,
     setDay13Solved,

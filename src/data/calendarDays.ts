@@ -157,10 +157,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 9,
-    title: 'Memoria y frase secreta',
-    category: 'Juego de parejas',
+    title: 'Museo de nosotros',
+    category: '9 de diciembre',
     instructions:
-      'Encuentra las 8 parejas y luego ordena los fragmentos para revelar la frase completa.',
+      'Siete recuerdos nuestros, siete pedacitos de mi corazón y la mujer que hace que todo valga la pena, mi amor.',
     mosaic: {
       colStart: 5,
       colSpan: 3,
@@ -172,10 +172,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 10,
-    title: 'Un mensaje de voz',
-    category: 'Audio dedicado',
+    title: 'Los lugares donde quiero perderme contigo',
+    category: '10 de diciembre',
     instructions:
-      'Ponte cómoda, sube un poquito el volumen y pulsa play para escuchar este mensaje.',
+      'No son solamente lugares que quiero conocer. Son lugares en los que me imagino contigo.',
     mosaic: {
       colStart: 10,
       colSpan: 3,
@@ -187,9 +187,9 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 11,
-    title: 'Búsqueda del tesoro',
-    category: 'Escape room romántico',
-    instructions: 'Resuelve los 4 acertijos consecutivos para abrir el cofre del tesoro.',
+    title: 'El tesoro que escondí para ti',
+    category: '11 de diciembre',
+    instructions: 'Cinco pistas en un bosque encantado para encontrar el verdadero tesoro.',
     mosaic: {
       colStart: 10,
       colSpan: 3,
@@ -201,10 +201,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 12,
-    title: 'Tres regalos misteriosos',
-    category: 'Elige una caja',
+    title: 'Un universo con tu nombre',
+    category: '12 de diciembre',
     instructions:
-      'Escoge una de las tres cajas misteriosas y descubre el detalle que esconde para ti.',
+      'Un planetario 3D con cinco planetas y nuestra constelación entre estrellas.',
     mosaic: {
       colStart: 5,
       colSpan: 2,
@@ -216,10 +216,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 13,
-    title: 'Crucigrama especial',
-    category: 'Palabras bonitas',
+    title: 'Si supieras cuánto me fijo en ti…',
+    category: '13 de diciembre',
     instructions:
-      'Completa las casillas del crucigrama usando las pistas. Toca una pista o casilla para escribir.',
+      'Ocho pistas sobre esas pequeñas cositas tuyas que nunca dejo de notar.',
     mosaic: {
       colStart: 1,
       colSpan: 3,
