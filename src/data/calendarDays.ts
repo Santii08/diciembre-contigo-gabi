@@ -204,7 +204,7 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
     title: 'Un universo con tu nombre',
     category: '12 de diciembre',
     instructions:
-      'Un planetario 3D con cinco planetas y nuestra constelación entre estrellas.',
+      'Observatorio 3D con cinco planetas dedicados a ti y una constelación de corazón.',
     mosaic: {
       colStart: 5,
       colSpan: 2,
@@ -216,10 +216,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 13,
-    title: 'Si supieras cuánto me fijo en ti…',
+    title: 'Las palabras que te describen',
     category: '13 de diciembre',
     instructions:
-      'Ocho pistas sobre esas pequeñas cositas tuyas que nunca dejo de notar.',
+      'Un crucigrama romántico con ocho palabras que describen todo lo bonito que admiro de ti.',
     mosaic: {
       colStart: 1,
       colSpan: 3,
@@ -231,17 +231,17 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 14,
-    title: 'Abre cuando me extrañes',
-    category: 'Sobre interactivo',
+    title: 'Un regalito para mi niña',
+    category: '14 de diciembre',
     instructions:
-      'Arrastra el sobre hacia el centro iluminado (o mantenlo deslizado) para abrirlo.',
+      'Un regalo 3D travieso que salta por la pantalla hasta dejarse atrapar y revelar una sorpresa.',
     mosaic: {
       colStart: 8,
       colSpan: 3,
       rowStart: 7,
       rowSpan: 2,
       theme: 'crema',
-      illustration: 'penguin',
+      illustration: 'gift-bow',
     },
   },
   {

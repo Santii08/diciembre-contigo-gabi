@@ -5,114 +5,151 @@ export interface CrosswordClue {
   dir: 'H' | 'V'
   row: number
   col: number
+  biblicalRef?: {
+    citation: string
+    maskedVerse: string
+    fullVerse: string
+  }
 }
 
-export const CROSSWORD_ROWS = 14
-export const CROSSWORD_COLS = 12
+export const CROSSWORD_ROWS = 11
+export const CROSSWORD_COLS = 14
 
 export function normalizeCrosswordAnswer(input: string): string {
   return input
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9]/g, '')
+    .replace(/[^a-zA-Z]/g, '')
     .toUpperCase()
 }
 
 export const DAY_13_TEXT = {
-  title: 'Si supieras cuánto me fijo en ti… ❤️',
-  intro: `Dicen que para conocer a alguien hay que prestar atención a las pequeñas cosas.
+  title: 'Las palabras que te describen ❤️',
+  subtitle:
+    'Si intentara poner en palabras todo lo bonito que veo en ti, mi amor, me faltaría espacio. Pero hoy quise intentarlo.',
+  introBody:
+    'Hay tantas cositas que me encantan de ti que no caben en una sola hoja, mi amor. Por eso te armé este crucigrama: cada palabra es algo muy tuyo que admiro de corazón.',
+  enterButton: 'DESCUBRIR MIS PALABRAS',
+  completedHeading: '¡Descubriste todas las palabras, mi amor! ❤️',
+  finalLetter: `Mi amor hermoso, la verdad es que podría hacer mil crucigramas intentando poner en palabras todo lo que me gusta de ti, y ni así me alcanzaría.
 
-Así que hoy preparé un juego con algunas de ellas…
+A veces me pongo a pensar en cómo eres y me encanta todo: lo linda que eres, lo inteligente que eres, ese corazón tan generoso que tienes, lo dulce que eres conmigo y esa forma tan bonita en la que buscas a Dios y lo pones primero en tu vida.
 
-A ver cuántas logras descubrir, Gabi. ❤️`,
-  enterButton: 'Empezar el crucigrama ❤️',
-  completionDedication: `¿Ves, Gabi? No eran palabras escogidas al azar.
+No quiero que nunca te olvides de lo valiosa que eres, mi amor. Ni en los días buenos ni en esos días pesados en los que te cansas o te cuesta verte tan increíble como yo te veo. Para esos días también quiero estar ahí contigo, abrazarte fuerte y recordártelo.
 
-Cada una guarda algo que recuerdo de ti, algo que me encanta de ti o algo que sueño seguir viviendo contigo.
+Me encanta ir conociéndote cada vez más, reírme contigo, escucharte hablar de tus cosas y darme cuenta de que en serio eres una mujer demasiado especial, mi amor.
 
-Y si algún día me preguntaran cuánto te conozco, espero que la respuesta no esté solamente en lo que sé decirte, sino en todas esas pequeñas cosas que nunca dejo de notar.`,
-  finalLetter: `Mi Gabi, me gusta aprenderme tus pequeños detalles, descubrir qué te hace sonreír, qué cosas te emocionan y todas esas cositas que te hacen ser tú.
-
-Porque quererte también es eso: prestar atención, conocerte cada día un poquito más y seguir encontrando razones para elegirte.
-
-Y espero que nunca se me acaben las ganas de descubrirte.
-
-Te quiero muchísimo. ❤️`,
+Le doy muchas gracias a Dios por ponerte en mi camino y dejarme coincidir contigo. Te amo muchísimo, mi amor. ❤️`,
+  saveButton: 'GUARDAR ESTAS PALABRAS ❤️',
 } as const
 
+/**
+ * Validated 11x14 intersecting crossword containing the 8 definitive qualities
+ * numbered 1..8 matching the prompt order (each clue owns a unique start cell).
+ */
 export const CROSSWORD_CLUES: CrosswordClue[] = [
   {
     id: 1,
-    prompt: '¿Cuál es tu flor favorita, esa que me hizo querer regalarte un jardín entero?',
-    answer: 'TULIPANES',
-    dir: 'V',
-    row: 1,
-    col: 2,
+    answer: 'HERMOSA',
+    dir: 'H',
+    row: 10,
+    col: 5,
+    prompt:
+      'Así describe Cantares 4:7 a una mujer a quien contempla con admiración: “Toda tú eres ___, amiga mía”.',
+    biblicalRef: {
+      citation: 'Cantares 4:7',
+      maskedVerse: '«Toda tú eres _______, amiga mía, y en ti no hay mancha».',
+      fullVerse: '«Toda tú eres hermosa, amiga mía, y en ti no hay mancha».',
+    },
   },
   {
     id: 2,
-    prompt: '¿Qué artista nos regaló un recuerdo especial en aquel concierto?',
-    answer: 'OMARCOURTZ',
-    dir: 'V',
-    row: 0,
-    col: 0,
+    answer: 'GENEROSA',
+    dir: 'H',
+    row: 6,
+    col: 6,
+    prompt:
+      'Es la cualidad de quien sabe dar, compartir y ayudar sin esperar recibir algo a cambio.',
   },
   {
     id: 3,
-    prompt: '¿Qué detalle tuyo se queda conmigo incluso cuando ya no estás cerca?',
-    answer: 'TUAROMA',
+    answer: 'INTELIGENTE',
     dir: 'V',
-    row: 4,
-    col: 5,
+    row: 0,
+    col: 6,
+    prompt:
+      'Es lo que admiro de tu capacidad para aprender, razonar y comprender el mundo.',
   },
   {
     id: 4,
-    prompt: '¿Qué parte de tu rostro podría mirar durante horas?',
-    answer: 'TUSOJOS',
+    answer: 'DULCE',
     dir: 'V',
-    row: 7,
-    col: 7,
+    row: 0,
+    col: 9,
+    prompt:
+      'Es esa manera tan dulce y delicada que tienes de expresar cariño y hacer sentir especial a alguien.',
   },
   {
     id: 5,
-    prompt: '¿Qué es lo que más me gusta provocar en ti?',
-    answer: 'SONRISAS',
+    answer: 'ESPIRITUAL',
     dir: 'V',
-    row: 3,
-    col: 11,
+    row: 0,
+    col: 1,
+    prompt:
+      'Describe a alguien que cultiva su relación con Dios, confía en Él y procura mantenerlo presente en su vida.',
   },
   {
     id: 6,
-    prompt: '¿Qué palabra describe eso que quiero construir contigo?',
-    answer: 'FUTURO',
+    answer: 'RESPETUOSA',
     dir: 'V',
-    row: 6,
-    col: 9,
+    row: 0,
+    col: 4,
+    prompt:
+      'Es la cualidad de quien trata a los demás con consideración, reconoce sus opiniones y valora sus sentimientos.',
   },
   {
     id: 7,
-    prompt: '¿Qué es lo que siempre quiero encontrar cuando te miro?',
-    answer: 'TUSONRISA',
+    answer: 'SINCERA',
     dir: 'H',
-    row: 1,
-    col: 2,
+    row: 8,
+    col: 4,
+    prompt:
+      'Es la cualidad de quien habla desde la verdad, expresa lo que siente y no necesita aparentar algo que no es.',
   },
   {
     id: 8,
-    prompt: '¿Qué me gustaría que nunca nos faltara, sin importar dónde estemos?',
-    answer: 'TIEMPOJUNTOS',
+    answer: 'DETERMINADA',
     dir: 'H',
-    row: 8,
+    row: 0,
     col: 0,
+    prompt:
+      'Es lo que demuestras cuando tienes un sueño, sabes lo que quieres y sigues adelante para conseguirlo.',
   },
 ]
 
 export interface CrosswordCellMeta {
+  key: string
   row: number
   col: number
   letter: string
   clueIds: number[]
   startClueIds: number[]
+}
+
+export function cellKey(row: number, col: number): string {
+  return `${row},${col}`
+}
+
+export function getClueCells(
+  clue: CrosswordClue,
+): Array<{ row: number; col: number; key: string; letter: string }> {
+  const dr = clue.dir === 'V' ? 1 : 0
+  const dc = clue.dir === 'H' ? 1 : 0
+  return Array.from({ length: clue.answer.length }, (_, i) => {
+    const r = clue.row + dr * i
+    const c = clue.col + dc * i
+    return { row: r, col: c, key: cellKey(r, c), letter: clue.answer[i] }
+  })
 }
 
 export function buildCrosswordCells(): CrosswordCellMeta[] {
@@ -123,13 +160,22 @@ export function buildCrosswordCells(): CrosswordCellMeta[] {
     for (let i = 0; i < clue.answer.length; i++) {
       const r = clue.row + dr * i
       const c = clue.col + dc * i
-      const k = `${r},${c}`
+      if (r < 0 || r >= CROSSWORD_ROWS || c < 0 || c >= CROSSWORD_COLS) {
+        throw new Error(`Crossword clue ${clue.answer} exceeds grid bounds at (${r}, ${c})`)
+      }
+      const k = cellKey(r, c)
       const existing = map.get(k)
       if (existing) {
+        if (existing.letter !== clue.answer[i]) {
+          throw new Error(
+            `Crossword intersection mismatch at (${r}, ${c}): ${existing.letter} vs ${clue.answer[i]}`,
+          )
+        }
         if (!existing.clueIds.includes(clue.id)) existing.clueIds.push(clue.id)
         if (i === 0 && !existing.startClueIds.includes(clue.id)) existing.startClueIds.push(clue.id)
       } else {
         map.set(k, {
+          key: k,
           row: r,
           col: c,
           letter: clue.answer[i],

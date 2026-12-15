@@ -8,7 +8,7 @@ import { Day10DestinationsGame } from '../Day10Destinations/Day10DestinationsGam
 import { Day11TreasureGame } from '../Day11Treasure/Day11TreasureGame'
 import { Day12UniverseGame } from '../Day12Universe/Day12UniverseGame'
 import { Day13CrosswordGame } from '../Day13Crossword/Day13CrosswordGame'
-import { DragEnvelopeGame } from '../DragEnvelope/DragEnvelopeGame'
+import { Day14DreamDateGame } from '../Day14DreamDate/Day14DreamDateGame'
 import { FlowerGardenGame } from '../FlowerGarden/FlowerGardenGame'
 import { FortuneCookieGame } from '../FortuneCookie/FortuneCookieGame'
 import { HeartPopGame } from '../HeartGame/HeartPopGame'
@@ -39,7 +39,6 @@ function getTemplateForDay(day: number): EditorialTemplate {
     case 5:
     case 7:
     case 8:
-    case 14:
     case 23:
       return 'letter'
     case 21:
@@ -57,6 +56,7 @@ function getTemplateForDay(day: number): EditorialTemplate {
     case 19:
       return 'photos'
     case 12:
+    case 14:
     case 20:
       return 'prize'
     default:
@@ -214,8 +214,18 @@ export function DayExperienceModal({
         )
       case 14:
         return (
-          <DragEnvelopeGame
-            alreadyCompleted={alreadyCompleted}
+          <Day14DreamDateGame
+            dreamProgress={progress.day14DreamDate}
+            onUpdateDream={progress.updateDay14DreamDate}
+            onSaveDreamPrize={() =>
+              progress.savePrize({
+                id: 'day-14-dream-date',
+                day: 14,
+                title: 'Un Dream Date de Compras Juntos 🛍️',
+                description:
+                  'Vale por un día entero de compras, consentirte, decirte lo hermosa que te ves y disfrutar contigo.',
+              })
+            }
             onComplete={completeDay}
             onReturn={onClose}
           />
@@ -324,12 +334,12 @@ export function DayExperienceModal({
       title={dayMeta.title}
       subtitle={`${dayMeta.day} de diciembre de 2026 · ${dayMeta.category}`}
       template={template}
-      wide={dayMeta.day >= 6 && dayMeta.day <= 13}
+      wide={dayMeta.day >= 6 && dayMeta.day <= 14}
     >
       <NarrativeReveal
         day={dayMeta.day}
         template={template}
-        skipInitially={alreadyCompleted || (dayMeta.day >= 7 && dayMeta.day <= 13)}
+        skipInitially={alreadyCompleted || (dayMeta.day >= 7 && dayMeta.day <= 14)}
       >
         {/* Special early-open exception banner for Days 5 & 6 opened early */}
         {((dayMeta.day === 5 && isDay5EarlyException()) ||

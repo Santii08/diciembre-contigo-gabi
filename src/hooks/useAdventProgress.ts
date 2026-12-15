@@ -55,15 +55,34 @@ export interface Day11TreasureProgress {
 export interface Day12UniverseProgress {
   started: boolean
   exploredPlanetIds: number[]
+  connectedStarIndices: number[]
   constellationDone: boolean
   wishMade: boolean
   letterOpened: boolean
 }
 
+export const DAY13_CROSSWORD_REVISION = 3
+
 export interface Day13CrosswordProgress {
+  revision?: number
   started: boolean
+  gridLetters: Record<string, string>
   solvedClueIds: number[]
   finaleOpened: boolean
+}
+
+export interface Day14ShoppingItem {
+  id: string
+  text: string
+}
+
+export interface Day14DreamDateProgress {
+  chaseStarted: boolean
+  attempts: number
+  caught: boolean
+  opened: boolean
+  shoppingList: Day14ShoppingItem[]
+  finaleSaved: boolean
 }
 
 export interface AdventProgressState {
@@ -79,6 +98,7 @@ export interface AdventProgressState {
   day11Treasure: Day11TreasureProgress
   day12Universe: Day12UniverseProgress
   day13Crossword: Day13CrosswordProgress
+  day14DreamDate: Day14DreamDateProgress
   day12BoxId: string | null
   day20Answers: Record<number, string>
   day13Solved: boolean
@@ -137,15 +157,27 @@ const DEFAULT_DAY11_TREASURE: Day11TreasureProgress = {
 const DEFAULT_DAY12_UNIVERSE: Day12UniverseProgress = {
   started: false,
   exploredPlanetIds: [],
+  connectedStarIndices: [],
   constellationDone: false,
   wishMade: false,
   letterOpened: false,
 }
 
 const DEFAULT_DAY13_CROSSWORD: Day13CrosswordProgress = {
+  revision: DAY13_CROSSWORD_REVISION,
   started: false,
+  gridLetters: {},
   solvedClueIds: [],
   finaleOpened: false,
+}
+
+const DEFAULT_DAY14_DREAM_DATE: Day14DreamDateProgress = {
+  chaseStarted: false,
+  attempts: 0,
+  caught: false,
+  opened: false,
+  shoppingList: [],
+  finaleSaved: false,
 }
 
 const DEFAULT_STATE: AdventProgressState = {
@@ -161,6 +193,7 @@ const DEFAULT_STATE: AdventProgressState = {
   day11Treasure: DEFAULT_DAY11_TREASURE,
   day12Universe: DEFAULT_DAY12_UNIVERSE,
   day13Crossword: DEFAULT_DAY13_CROSSWORD,
+  day14DreamDate: DEFAULT_DAY14_DREAM_DATE,
   day12BoxId: null,
   day20Answers: {},
   day13Solved: false,
@@ -181,8 +214,11 @@ function loadInitialState(): AdventProgressState {
     const parsedTreasure = parsed.day11Treasure as Partial<Day11TreasureProgress> | undefined
     const parsedUniverse = parsed.day12Universe as Partial<Day12UniverseProgress> | undefined
     const parsedCrossword = parsed.day13Crossword as Partial<Day13CrosswordProgress> | undefined
+    const validDay13Revision = parsedCrossword?.revision === DAY13_CROSSWORD_REVISION
+    const parsedDay14 = parsed.day14DreamDate as Partial<Day14DreamDateProgress> | undefined
+    const rawCompletedDays = Array.isArray(parsed.completedDays) ? parsed.completedDays : []
     return {
-      completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+      completedDays: validDay13Revision ? rawCompletedDays : rawCompletedDays.filter((d) => d !== 13),
       prizes: Array.isArray(parsed.prizes) ? parsed.prizes : [],
       day4SixHearts: Array.isArray(parsed.day4SixHearts) ? parsed.day4SixHearts : [],
       day6HeardIds: Array.isArray(parsed.day6HeardIds) ? parsed.day6HeardIds : [],
@@ -255,16 +291,43 @@ function loadInitialState(): AdventProgressState {
         exploredPlanetIds: Array.isArray(parsedUniverse?.exploredPlanetIds)
           ? parsedUniverse.exploredPlanetIds.filter((n) => typeof n === 'number')
           : [],
+        connectedStarIndices: Array.isArray(parsedUniverse?.connectedStarIndices)
+          ? parsedUniverse.connectedStarIndices.filter((n) => typeof n === 'number')
+          : [],
         constellationDone: Boolean(parsedUniverse?.constellationDone),
         wishMade: Boolean(parsedUniverse?.wishMade),
         letterOpened: Boolean(parsedUniverse?.letterOpened),
       },
-      day13Crossword: {
-        started: Boolean(parsedCrossword?.started),
-        solvedClueIds: Array.isArray(parsedCrossword?.solvedClueIds)
-          ? parsedCrossword.solvedClueIds.filter((n) => typeof n === 'number')
+      day13Crossword: validDay13Revision
+        ? {
+            revision: DAY13_CROSSWORD_REVISION,
+            started: Boolean(parsedCrossword?.started),
+            gridLetters:
+              parsedCrossword?.gridLetters && typeof parsedCrossword.gridLetters === 'object'
+                ? Object.fromEntries(
+                    Object.entries(parsedCrossword.gridLetters).filter(
+                      ([k, v]) => typeof k === 'string' && typeof v === 'string',
+                    ),
+                  )
+                : {},
+            solvedClueIds: Array.isArray(parsedCrossword?.solvedClueIds)
+              ? parsedCrossword.solvedClueIds.filter((n) => typeof n === 'number')
+              : [],
+            finaleOpened: Boolean(parsedCrossword?.finaleOpened),
+          }
+        : DEFAULT_DAY13_CROSSWORD,
+      day14DreamDate: {
+        chaseStarted: Boolean(parsedDay14?.chaseStarted),
+        attempts: typeof parsedDay14?.attempts === 'number' ? parsedDay14.attempts : 0,
+        caught: Boolean(parsedDay14?.caught),
+        opened: Boolean(parsedDay14?.opened),
+        shoppingList: Array.isArray(parsedDay14?.shoppingList)
+          ? parsedDay14.shoppingList.filter(
+              (item): item is Day14ShoppingItem =>
+                Boolean(item) && typeof item.id === 'string' && typeof item.text === 'string',
+            )
           : [],
-        finaleOpened: Boolean(parsedCrossword?.finaleOpened),
+        finaleSaved: Boolean(parsedDay14?.finaleSaved),
       },
       day12BoxId: typeof parsed.day12BoxId === 'string' ? parsed.day12BoxId : null,
       day20Answers:
@@ -419,6 +482,13 @@ export function useAdventProgress() {
     }))
   }, [])
 
+  const updateDay14DreamDate = useCallback((patch: Partial<Day14DreamDateProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day14DreamDate: { ...prev.day14DreamDate, ...patch },
+    }))
+  }, [])
+
   const setDay12BoxId = useCallback((boxId: string) => {
     setState((prev) => {
       if (prev.day12BoxId) return prev // Keep original choice when replaying
@@ -464,6 +534,7 @@ export function useAdventProgress() {
     updateDay11Treasure,
     updateDay12Universe,
     updateDay13Crossword,
+    updateDay14DreamDate,
     setDay12BoxId,
     saveDay20Answer,
     setDay13Solved,
