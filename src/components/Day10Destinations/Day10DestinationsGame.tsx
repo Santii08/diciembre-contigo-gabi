@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { CheckCircle2, Compass, Heart, Luggage, Sparkles, Sun } from 'lucide-react'
-import { Suspense, lazy, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import {
   DAY_10_TEXT,
   DESTINATIONS_DATA,
@@ -30,6 +30,8 @@ export function Day10DestinationsGame({
   onReturn,
 }: Day10DestinationsGameProps) {
   const prefersReduced = useReducedMotion()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const didMountRef = useRef(false)
   const [stage, setStage] = useState<'intro' | 'overview' | 'detail' | 'finale'>(() => {
     if (!destProgress.started) return 'intro'
     if (destProgress.finaleOpened) return 'finale'
@@ -37,6 +39,17 @@ export function Day10DestinationsGame({
   })
   const [activeId, setActiveId] = useState<number>(1)
   const [chestHint, setChestHint] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true
+      return
+    }
+    const scrollContainer = rootRef.current?.closest('.dialog-scroll-body')
+    if (scrollContainer) {
+      scrollContainer.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
+    }
+  }, [stage, activeId, prefersReduced])
 
   const exploredSet = new Set(destProgress.exploredIds)
   const allExplored = exploredSet.size >= DESTINATIONS_DATA.length
@@ -84,19 +97,28 @@ export function Day10DestinationsGame({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-dorado/60 bg-[#17182B] text-[#FFF8F0] shadow-xl">
+    <div
+      ref={rootRef}
+      className="relative overflow-hidden rounded-2xl border border-dorado/60 bg-[#17182B] text-[#FFF8F0] shadow-xl"
+    >
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dorado/25 bg-[#121324] px-4 py-2.5 sm:px-5">
-        <div className="flex items-center gap-2">
-          <Compass className="h-4 w-4 text-dorado" aria-hidden="true" />
-          <span className="text-xs font-semibold tracking-wider text-[#F7DC91]">
-            {DAY_10_TEXT.title}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dorado/25 bg-[#121324] px-3 py-2 sm:px-5 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <Compass className="h-4 w-4 shrink-0 text-dorado" aria-hidden="true" />
+          <span className="truncate text-xs font-semibold tracking-wider text-[#F7DC91]">
+            <span className="sm:hidden">Universo de destinos</span>
+            <span className="hidden sm:inline">{DAY_10_TEXT.title}</span>
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-dorado/45 bg-[#22243D] px-3 py-1 text-[11px] font-medium text-[#FFE6B8]">
-            {exploredSet.size} de {DESTINATIONS_DATA.length} destinos explorados
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span className="rounded-full border border-dorado/45 bg-[#22243D] px-2.5 py-1 text-[11px] font-medium text-[#FFE6B8] sm:px-3">
+            <span className="sm:hidden">
+              {exploredSet.size}/{DESTINATIONS_DATA.length} explorados
+            </span>
+            <span className="hidden sm:inline">
+              {exploredSet.size} de {DESTINATIONS_DATA.length} destinos explorados
+            </span>
           </span>
           {(stage === 'detail' || stage === 'finale') && (
             <button
@@ -105,7 +127,7 @@ export function Day10DestinationsGame({
                 soundEngine.playSoftTap()
                 setStage('overview')
               }}
-              className="cursor-pointer rounded-full border border-dorado/55 bg-[#2A2D49] px-3 py-1 text-[11px] font-medium text-[#FFF8F0] hover:bg-[#373B60]"
+              className="min-h-8 cursor-pointer rounded-full border border-dorado/55 bg-[#2A2D49] px-3 py-1 text-[11px] font-medium text-[#FFF8F0] hover:bg-[#373B60]"
             >
               Ver mapa central
             </button>
@@ -114,7 +136,11 @@ export function Day10DestinationsGame({
       </div>
 
       {/* 3D World Viewport */}
-      <div className="relative h-[340px] w-full overflow-hidden sm:h-[420px]">
+      <div
+        className={`relative w-full overflow-hidden ${
+          stage === 'intro' ? 'h-[355px] sm:h-[420px]' : 'h-[325px] sm:h-[420px]'
+        }`}
+      >
         <Suspense
           fallback={
             <div className="flex h-full w-full items-center justify-center bg-[#090C1E] text-[#FFF8F0]">
@@ -144,22 +170,22 @@ export function Day10DestinationsGame({
 
         {/* Intro Screen */}
         {stage === 'intro' && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#090C1E]/72 p-4 backdrop-blur-[2px]">
+          <div className="absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-[#090C1E]/72 p-2.5 backdrop-blur-[2px] sm:p-4">
             <motion.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="max-w-lg rounded-2xl border border-dorado/65 bg-[#FAF4E8]/96 px-6 py-6 text-center text-tinta shadow-2xl"
+              className="my-auto max-w-lg rounded-2xl border border-dorado/65 bg-[#FAF4E8]/96 px-4 py-3.5 text-center text-tinta shadow-2xl sm:px-6 sm:py-6"
             >
-              <p className="text-[11px] font-bold tracking-[0.22em] text-dorado-dark uppercase">
+              <p className="text-[10px] font-bold tracking-[0.2em] text-dorado-dark uppercase sm:text-[11px]">
                 10 de diciembre · Universo de sueños
               </p>
-              <h2 className="font-display mt-1.5 text-2xl font-semibold text-vino sm:text-3xl">
+              <h2 className="font-display mt-1 text-lg leading-snug font-semibold text-vino sm:mt-1.5 sm:text-3xl">
                 {DAY_10_TEXT.title}
               </h2>
-              <p className="font-letter mt-2 text-lg leading-relaxed text-vino-dark italic">
+              <p className="font-letter mt-1 text-[0.94rem] leading-snug text-vino-dark italic sm:mt-2 sm:text-lg sm:leading-relaxed">
                 “{DAY_10_TEXT.subtitle}”
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-tinta-suave">
+              <p className="mt-1.5 text-[12px] leading-snug text-tinta-suave sm:mt-3 sm:text-sm sm:leading-relaxed">
                 {DAY_10_TEXT.introNarrative}
               </p>
               <button
@@ -169,7 +195,7 @@ export function Day10DestinationsGame({
                   onUpdateDest({ started: true })
                   setStage('overview')
                 }}
-                className="btn-artisan-wine mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-dorado/75 px-7 py-2.5 text-sm font-semibold text-blanco shadow-lg transition-transform hover:-translate-y-0.5"
+                className="btn-artisan-wine mt-3 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-dorado/75 px-5 py-2 text-xs font-semibold text-blanco shadow-lg transition-transform hover:-translate-y-0.5 sm:mt-5 sm:min-h-11 sm:px-7 sm:py-2.5 sm:text-sm"
               >
                 <Luggage className="h-4 w-4 text-[#FFE2A6]" aria-hidden="true" />
                 <span>{DAY_10_TEXT.enterButton}</span>
@@ -453,20 +479,40 @@ export function Day10DestinationsGame({
               )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E3CFAF] pt-4">
-              <button
-                type="button"
-                onClick={() => setStage('overview')}
-                className="cursor-pointer rounded-full border border-dorado/65 bg-blanco px-4 py-2 text-xs font-medium text-vino"
-              >
-                Volver al mapa central
-              </button>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E3CFAF] pt-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {activeId > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectDest(activeId - 1)}
+                    className="min-h-10 cursor-pointer rounded-full border border-dorado/55 bg-blanco px-3.5 py-2 text-xs font-medium text-vino"
+                  >
+                    ← Anterior
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setStage('overview')}
+                  className="min-h-10 cursor-pointer rounded-full border border-dorado/65 bg-blanco px-4 py-2 text-xs font-medium text-vino"
+                >
+                  Volver al mapa central
+                </button>
+                {activeId < DESTINATIONS_DATA.length && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectDest(activeId + 1)}
+                    className="min-h-10 cursor-pointer rounded-full border border-dorado/55 bg-blanco px-3.5 py-2 text-xs font-medium text-vino"
+                  >
+                    Siguiente →
+                  </button>
+                )}
+              </div>
 
               {allExplored && (
                 <button
                   type="button"
                   onClick={handleOpenFinale}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F0D49A] bg-[linear-gradient(180deg,#F5DC9F_0%,#D3A456_100%)] px-5 py-2 text-xs font-semibold text-[#2A0E17] shadow-md"
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#F0D49A] bg-[linear-gradient(180deg,#F5DC9F_0%,#D3A456_100%)] px-5 py-2 text-xs font-semibold text-[#2A0E17] shadow-md"
                 >
                   <Heart className="h-3.5 w-3.5 text-vino" aria-hidden="true" />
                   <span>Leer la carta final ♡</span>

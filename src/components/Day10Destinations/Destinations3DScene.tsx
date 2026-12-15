@@ -134,18 +134,27 @@ function createTicketTexture(): THREE.CanvasTexture {
 
 function createDestinationTagTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas')
-  c.width = 512
-  c.height = 160
+  c.width = 640
+  c.height = 200
   const ctx = c.getContext('2d')!
-  ctx.fillStyle = '#fff8ec'
-  ctx.fillRect(0, 0, 512, 160)
-  ctx.strokeStyle = '#c59d54'
-  ctx.lineWidth = 4
-  ctx.strokeRect(10, 10, 492, 140)
-  ctx.fillStyle = '#792d47'
-  ctx.font = 'italic 26px Georgia, serif'
+  const bg = ctx.createLinearGradient(0, 0, 0, 200)
+  bg.addColorStop(0, '#5a1830')
+  bg.addColorStop(1, '#360c1b')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, 640, 200)
+  ctx.strokeStyle = '#e5bd6f'
+  ctx.lineWidth = 7
+  ctx.strokeRect(10, 10, 620, 180)
+  ctx.strokeStyle = 'rgba(255, 232, 182, 0.4)'
+  ctx.lineWidth = 2
+  ctx.strokeRect(20, 20, 600, 160)
+  ctx.fillStyle = '#fff5e0'
+  ctx.font = 'bold italic 34px Georgia, serif'
   ctx.textAlign = 'center'
-  ctx.fillText('Siguiente destino: contigo, donde sea.', 256, 92)
+  ctx.fillText('Siguiente destino:', 320, 86)
+  ctx.fillStyle = '#ffd98e'
+  ctx.font = 'bold italic 36px Georgia, serif'
+  ctx.fillText('contigo, donde sea. ♡', 320, 138)
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
   return tex
@@ -505,10 +514,10 @@ export function Destinations3DScene({
     })
 
     const finaleTagMesh = new THREE.Mesh(
-      track.geo(new THREE.PlaneGeometry(2.15, 0.68)),
+      track.geo(new THREE.PlaneGeometry(2.75, 0.92)),
       track.mat(new THREE.MeshBasicMaterial({ map: tagTex })),
     )
-    finaleTagMesh.position.set(0, 1.62, 0.2)
+    finaleTagMesh.position.set(0, 1.78, 0.35)
     finaleTagMesh.visible = false
 
     hubChest.add(
@@ -613,9 +622,9 @@ export function Destinations3DScene({
         miniGroup.add(ma, mr)
       }
 
-      // Hit sphere for smooth tapping
+      // Generous hit sphere for reliable touch tapping on mobile screens
       const hitDome = new THREE.Mesh(
-        track.geo(new THREE.SphereGeometry(0.58, 12, 12)),
+        track.geo(new THREE.SphereGeometry(0.82, 12, 12)),
         track.mat(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })),
       )
       hitDome.position.y = 0.28
@@ -1586,6 +1595,7 @@ export function Destinations3DScene({
       }
     }
 
+    renderer.domElement.style.touchAction = 'pan-y'
     renderer.domElement.addEventListener('pointermove', handlePointerMove)
     renderer.domElement.addEventListener('pointerdown', handlePointerDown)
 
@@ -1599,7 +1609,7 @@ export function Destinations3DScene({
         const h = container.clientHeight || 420
         const aspect = w / h
         camera.aspect = aspect
-        camera.fov = aspect < 0.85 ? 56 : 46
+        camera.fov = aspect < 1.05 ? 60 : 46
         camera.updateProjectionMatrix()
         renderer.setSize(w, h)
       })
@@ -1620,7 +1630,7 @@ export function Destinations3DScene({
       const dt = Math.min(clock.getDelta(), 0.05)
       const elapsed = clock.getElapsedTime()
       const { mode: curMode, progress: p } = stateRef.current
-      const portraitZ = camera.aspect < 0.85 ? 1.35 : 0
+      const isPortrait = camera.aspect < 1.05
 
       const showHub = curMode === 'intro' || curMode === 'overview' || curMode === 'finale'
       hubGroup.visible = showHub
@@ -1659,8 +1669,12 @@ export function Destinations3DScene({
           b.ringMat.emissiveIntensity = explored || curMode === 'finale' ? 1.3 : 0.45
           b.haloLight.intensity = explored ? 1.35 : 0.55
         })
-        desiredCamPos.set(Math.sin(elapsed * 0.18) * 0.45, 3.78, 7.45 + portraitZ)
-        desiredLook.set(0, 0.7, 0)
+        desiredCamPos.set(
+          Math.sin(elapsed * 0.18) * (isPortrait ? 0.25 : 0.45),
+          isPortrait ? 5.15 : 3.78,
+          isPortrait ? 11.4 : 7.45,
+        )
+        desiredLook.set(0, isPortrait ? 0.55 : 0.7, 0)
       } else if (curMode === 'dest1') {
         targetBg.set('#1a1526')
         fog.density = 0.018
@@ -1686,8 +1700,12 @@ export function Destinations3DScene({
           item.mesh.visible = !isClosed || !isPacked
         })
 
-        desiredCamPos.set(Math.sin(elapsed * 0.2) * 0.3, 2.25, 3.8 + portraitZ)
-        desiredLook.set(0, 0.52, -0.2)
+        desiredCamPos.set(
+          Math.sin(elapsed * 0.2) * (isPortrait ? 0.18 : 0.3),
+          isPortrait ? 2.65 : 2.25,
+          isPortrait ? 5.45 : 3.8,
+        )
+        desiredLook.set(0, isPortrait ? 0.48 : 0.52, -0.2)
       } else if (curMode === 'dest2') {
         targetBg.set('#080d1d')
         fog.density = 0.014
@@ -1700,7 +1718,11 @@ export function Destinations3DScene({
         const lineMat = constLine.material as THREE.LineBasicMaterial
         lineMat.opacity += ((p.glampingConstellation ? 0.94 : 0.0) - lineMat.opacity) * 0.08
 
-        desiredCamPos.set(Math.sin(elapsed * 0.16) * 0.45, 1.95, 5.15 + portraitZ)
+        desiredCamPos.set(
+          Math.sin(elapsed * 0.16) * (isPortrait ? 0.22 : 0.45),
+          isPortrait ? 2.45 : 1.95,
+          isPortrait ? 7.45 : 5.15,
+        )
         desiredLook.set(0, 1.05, -0.45)
       } else if (curMode === 'dest3') {
         fog.density = 0.015
@@ -1753,8 +1775,12 @@ export function Destinations3DScene({
           )
         }
         sAttr.needsUpdate = true
-        desiredCamPos.set(Math.sin(elapsed * 0.16) * 0.35 - 0.15, 2.25, 4.7 + portraitZ)
-        desiredLook.set(0.25, 0.72, -0.3)
+        desiredCamPos.set(
+          Math.sin(elapsed * 0.16) * (isPortrait ? 0.2 : 0.35) - (isPortrait ? 0.1 : 0.15),
+          isPortrait ? 2.75 : 2.25,
+          isPortrait ? 7.5 : 4.7,
+        )
+        desiredLook.set(isPortrait ? 0.1 : 0.25, 0.72, -0.3)
       } else if (curMode === 'dest4') {
         fog.density = 0.008
         const skyMat = beachSkyBackdrop.material as THREE.MeshBasicMaterial
@@ -1812,8 +1838,12 @@ export function Destinations3DScene({
           if (crown) crown.rotation.z = Math.sin(elapsed * 1.1 + idx) * 0.045
         })
 
-        desiredCamPos.set(Math.sin(elapsed * 0.14) * 0.35, 2.35, 6.25 + portraitZ)
-        desiredLook.set(0, 1.45, -3.5)
+        desiredCamPos.set(
+          Math.sin(elapsed * 0.14) * (isPortrait ? 0.2 : 0.35),
+          isPortrait ? 2.75 : 2.35,
+          isPortrait ? 9.4 : 6.25,
+        )
+        desiredLook.set(0, isPortrait ? 1.55 : 1.45, -3.5)
       } else {
         fog.density = 0.01
         if (!p.churchWeddingStage) {
@@ -1822,7 +1852,11 @@ export function Destinations3DScene({
           ambientLight.intensity = 1.15
           sunLight.color.set('#ffe4b4')
           sunLight.intensity = 1.65
-          desiredCamPos.set(Math.sin(elapsed * 0.15) * 0.25, 2.15, 5.85 + portraitZ)
+          desiredCamPos.set(
+            Math.sin(elapsed * 0.15) * (isPortrait ? 0.16 : 0.25),
+            isPortrait ? 2.5 : 2.15,
+            isPortrait ? 8.35 : 5.85,
+          )
           desiredLook.set(0, 1.75, -1.2)
         } else {
           targetBg.set('#6e4858')
@@ -1831,7 +1865,11 @@ export function Destinations3DScene({
           sunLight.color.set('#ffcf96')
           sunLight.intensity = 1.78
           coupleGroup.position.y = 0.14 + Math.sin(elapsed * 1.8) * 0.008
-          desiredCamPos.set(Math.sin(elapsed * 0.12) * 0.25, 1.95, 5.95 + portraitZ)
+          desiredCamPos.set(
+            Math.sin(elapsed * 0.12) * (isPortrait ? 0.16 : 0.25),
+            isPortrait ? 2.35 : 1.95,
+            isPortrait ? 8.55 : 5.95,
+          )
           desiredLook.set(0, 1.55, -2.2)
         }
       }
