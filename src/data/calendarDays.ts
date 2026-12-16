@@ -246,10 +246,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 15,
-    title: 'Jardín de tulipanes',
-    category: 'Flores interactivas',
+    title: 'Por si algún día necesitas un abrazo mío',
+    category: 'Buzón secreto',
     instructions:
-      'Cuida el jardín paso a paso: riega, da luz y haz florecer los tres tulipanes.',
+      'Un refugio secreto con un buzón antiguo y seis cartitas escritas para acompañarte en cualquier momento.',
     mosaic: {
       colStart: 8,
       colSpan: 2,
@@ -261,10 +261,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 16,
-    title: 'Conecta nuestras estrellas',
-    category: 'Constelación',
+    title: 'Nuestra pequeña pastelería',
+    category: 'Pastelería 3D',
     instructions:
-      'Une las 5 estrellas del cielo nocturno siguiendo el orden numérico del 1 al 5.',
+      'Prepara, hornea y decora un postrecito único en nuestra pastelería 3D para descubrir nuestra próxima cita.',
     mosaic: {
       colStart: 10,
       colSpan: 3,

@@ -1,4 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
+import type {
+  CakeFrostingId,
+  CakeShapeId,
+  Day16FSMState,
+  PlacedCakeTopping,
+} from '../data/day16Bakery'
+import type { Day15FSMState } from '../data/day15Letters'
 import type { SavedPrize } from '../data/gifts'
 import { notifyDanielGiftCompleted } from '../utils/notifyDaniel'
 
@@ -85,6 +92,26 @@ export interface Day14DreamDateProgress {
   finaleSaved: boolean
 }
 
+export interface Day15LettersProgress {
+  fsmState: Day15FSMState
+  started: boolean
+  mailboxOpened: boolean
+  discoveredLetterIds: number[]
+  allSixSaved: boolean
+}
+
+export interface Day16BakeryProgress {
+  fsmState: Day16FSMState
+  started: boolean
+  selectedIngredientIds: string[]
+  mixProgress: number
+  selectedShape: CakeShapeId | null
+  baked: boolean
+  frosting: CakeFrostingId
+  placedToppings: PlacedCakeTopping[]
+  recipeSaved: boolean
+}
+
 export interface AdventProgressState {
   completedDays: number[]
   prizes: SavedPrize[]
@@ -99,6 +126,8 @@ export interface AdventProgressState {
   day12Universe: Day12UniverseProgress
   day13Crossword: Day13CrosswordProgress
   day14DreamDate: Day14DreamDateProgress
+  day15Letters: Day15LettersProgress
+  day16Bakery: Day16BakeryProgress
   day12BoxId: string | null
   day20Answers: Record<number, string>
   day13Solved: boolean
@@ -180,6 +209,26 @@ const DEFAULT_DAY14_DREAM_DATE: Day14DreamDateProgress = {
   finaleSaved: false,
 }
 
+const DEFAULT_DAY15_LETTERS: Day15LettersProgress = {
+  fsmState: 'INTRO',
+  started: false,
+  mailboxOpened: false,
+  discoveredLetterIds: [],
+  allSixSaved: false,
+}
+
+const DEFAULT_DAY16_BAKERY: Day16BakeryProgress = {
+  fsmState: 'INTRO',
+  started: false,
+  selectedIngredientIds: [],
+  mixProgress: 0,
+  selectedShape: null,
+  baked: false,
+  frosting: 'crema_rosa',
+  placedToppings: [],
+  recipeSaved: false,
+}
+
 const DEFAULT_STATE: AdventProgressState = {
   completedDays: [],
   prizes: [],
@@ -194,6 +243,8 @@ const DEFAULT_STATE: AdventProgressState = {
   day12Universe: DEFAULT_DAY12_UNIVERSE,
   day13Crossword: DEFAULT_DAY13_CROSSWORD,
   day14DreamDate: DEFAULT_DAY14_DREAM_DATE,
+  day15Letters: DEFAULT_DAY15_LETTERS,
+  day16Bakery: DEFAULT_DAY16_BAKERY,
   day12BoxId: null,
   day20Answers: {},
   day13Solved: false,
@@ -216,6 +267,8 @@ function loadInitialState(): AdventProgressState {
     const parsedCrossword = parsed.day13Crossword as Partial<Day13CrosswordProgress> | undefined
     const validDay13Revision = parsedCrossword?.revision === DAY13_CROSSWORD_REVISION
     const parsedDay14 = parsed.day14DreamDate as Partial<Day14DreamDateProgress> | undefined
+    const parsedDay15 = parsed.day15Letters as Partial<Day15LettersProgress> | undefined
+    const parsedDay16 = parsed.day16Bakery as Partial<Day16BakeryProgress> | undefined
     const rawCompletedDays = Array.isArray(parsed.completedDays) ? parsed.completedDays : []
     return {
       completedDays: validDay13Revision ? rawCompletedDays : rawCompletedDays.filter((d) => d !== 13),
@@ -328,6 +381,47 @@ function loadInitialState(): AdventProgressState {
             )
           : [],
         finaleSaved: Boolean(parsedDay14?.finaleSaved),
+      },
+      day15Letters: {
+        fsmState: typeof parsedDay15?.fsmState === 'string' ? (parsedDay15.fsmState as Day15FSMState) : 'INTRO',
+        started: Boolean(parsedDay15?.started),
+        mailboxOpened: Boolean(parsedDay15?.mailboxOpened),
+        discoveredLetterIds: Array.isArray(parsedDay15?.discoveredLetterIds)
+          ? parsedDay15.discoveredLetterIds.filter((n) => typeof n === 'number' && n >= 1 && n <= 6)
+          : [],
+        allSixSaved: Boolean(parsedDay15?.allSixSaved),
+      },
+      day16Bakery: {
+        fsmState: typeof parsedDay16?.fsmState === 'string' ? (parsedDay16.fsmState as Day16FSMState) : 'INTRO',
+        started: Boolean(parsedDay16?.started),
+        selectedIngredientIds: Array.isArray(parsedDay16?.selectedIngredientIds)
+          ? parsedDay16.selectedIngredientIds.filter((s) => typeof s === 'string')
+          : [],
+        mixProgress: typeof parsedDay16?.mixProgress === 'number' ? parsedDay16.mixProgress : 0,
+        selectedShape:
+          parsedDay16?.selectedShape === 'corazon' ||
+          parsedDay16?.selectedShape === 'redondo' ||
+          parsedDay16?.selectedShape === 'cuadrado'
+            ? parsedDay16.selectedShape
+            : null,
+        baked: Boolean(parsedDay16?.baked),
+        frosting:
+          parsedDay16?.frosting === 'crema_blanca' ||
+          parsedDay16?.frosting === 'crema_rosa' ||
+          parsedDay16?.frosting === 'chocolate_derretido'
+            ? parsedDay16.frosting
+            : 'crema_rosa',
+        placedToppings: Array.isArray(parsedDay16?.placedToppings)
+          ? parsedDay16.placedToppings.filter(
+              (t): t is PlacedCakeTopping =>
+                Boolean(t) &&
+                typeof t.id === 'string' &&
+                typeof t.kind === 'string' &&
+                typeof t.x === 'number' &&
+                typeof t.z === 'number',
+            )
+          : [],
+        recipeSaved: Boolean(parsedDay16?.recipeSaved),
       },
       day12BoxId: typeof parsed.day12BoxId === 'string' ? parsed.day12BoxId : null,
       day20Answers:
@@ -489,6 +583,20 @@ export function useAdventProgress() {
     }))
   }, [])
 
+  const updateDay15Letters = useCallback((patch: Partial<Day15LettersProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day15Letters: { ...prev.day15Letters, ...patch },
+    }))
+  }, [])
+
+  const updateDay16Bakery = useCallback((patch: Partial<Day16BakeryProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day16Bakery: { ...prev.day16Bakery, ...patch },
+    }))
+  }, [])
+
   const setDay12BoxId = useCallback((boxId: string) => {
     setState((prev) => {
       if (prev.day12BoxId) return prev // Keep original choice when replaying
@@ -535,6 +643,8 @@ export function useAdventProgress() {
     updateDay12Universe,
     updateDay13Crossword,
     updateDay14DreamDate,
+    updateDay15Letters,
+    updateDay16Bakery,
     setDay12BoxId,
     saveDay20Answer,
     setDay13Solved,

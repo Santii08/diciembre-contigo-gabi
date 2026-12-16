@@ -50,9 +50,9 @@ export function getBogotaDateParts(now: Date = new Date()): BogotaDateParts {
 }
 
 /**
- * Maximum advent day currently released in production (Days 15-24 held locked for now).
+ * Maximum advent day currently released in production (Days 16-24 held locked for now).
  */
-export const MAX_RELEASED_DAY = 14
+export const MAX_RELEASED_DAY = 15
 
 /**
  * Effective unlock calendar day in December.
@@ -73,7 +73,7 @@ export function getUnlockTimestampBogota(day: number): number {
 
 /**
  * Checks in real time (America/Bogota) whether the given Advent day (3..24) is unlocked.
- * Days above MAX_RELEASED_DAY (15..24) remain locked regardless of calendar date.
+ * Days above MAX_RELEASED_DAY (16..24) remain locked regardless of calendar date.
  */
 export function isDayUnlocked(day: number, now: Date = new Date()): boolean {
   if (day < ADVENT_FIRST_DAY || day > ADVENT_LAST_DAY) return false

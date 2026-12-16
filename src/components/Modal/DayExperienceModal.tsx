@@ -9,7 +9,8 @@ import { Day11TreasureGame } from '../Day11Treasure/Day11TreasureGame'
 import { Day12UniverseGame } from '../Day12Universe/Day12UniverseGame'
 import { Day13CrosswordGame } from '../Day13Crossword/Day13CrosswordGame'
 import { Day14DreamDateGame } from '../Day14DreamDate/Day14DreamDateGame'
-import { FlowerGardenGame } from '../FlowerGarden/FlowerGardenGame'
+import { Day15LettersGame } from '../Day15Letters/Day15LettersGame'
+import { Day16BakeryGame } from '../Day16Bakery/Day16BakeryGame'
 import { FortuneCookieGame } from '../FortuneCookie/FortuneCookieGame'
 import { HeartPopGame } from '../HeartGame/HeartPopGame'
 import { HeartKeysGame } from '../HeartKeys/HeartKeysGame'
@@ -22,7 +23,6 @@ import { QuestionWheelGame } from '../QuestionWheel/QuestionWheelGame'
 import { ScratchCardGame } from '../ScratchCard/ScratchCardGame'
 import { SealedLetterGame } from '../SealedLetter/SealedLetterGame'
 import { SnowGlobeGame } from '../SnowGlobe/SnowGlobeGame'
-import { StarConnectGame } from '../StarGame/StarConnectGame'
 import { WelcomeLetterDay2 } from '../WelcomeLetter/WelcomeLetterDay2'
 import { EditorialModal, type EditorialTemplate } from './EditorialModal'
 import { NarrativeReveal } from './NarrativeReveal'
@@ -39,6 +39,7 @@ function getTemplateForDay(day: number): EditorialTemplate {
     case 5:
     case 7:
     case 8:
+    case 15:
     case 23:
       return 'letter'
     case 21:
@@ -57,6 +58,7 @@ function getTemplateForDay(day: number): EditorialTemplate {
       return 'photos'
     case 12:
     case 14:
+    case 16:
     case 20:
       return 'prize'
     default:
@@ -232,16 +234,26 @@ export function DayExperienceModal({
         )
       case 15:
         return (
-          <FlowerGardenGame
-            alreadyCompleted={alreadyCompleted}
+          <Day15LettersGame
+            lettersProgress={progress.day15Letters}
+            onUpdateLetters={progress.updateDay15Letters}
             onComplete={completeDay}
             onReturn={onClose}
           />
         )
       case 16:
         return (
-          <StarConnectGame
-            alreadyCompleted={alreadyCompleted}
+          <Day16BakeryGame
+            bakeryProgress={progress.day16Bakery}
+            onUpdateBakery={progress.updateDay16Bakery}
+            onSaveRecipePrize={(summary) =>
+              progress.savePrize({
+                id: 'day-16-pasteleria',
+                day: 16,
+                title: 'Nuestra próxima cita: Una tarde de postrecitos juntos 🍓',
+                description: summary,
+              })
+            }
             onComplete={completeDay}
             onReturn={onClose}
           />
@@ -334,12 +346,12 @@ export function DayExperienceModal({
       title={dayMeta.title}
       subtitle={`${dayMeta.day} de diciembre de 2026 · ${dayMeta.category}`}
       template={template}
-      wide={dayMeta.day >= 6 && dayMeta.day <= 14}
+      wide={dayMeta.day >= 6 && dayMeta.day <= 16}
     >
       <NarrativeReveal
         day={dayMeta.day}
         template={template}
-        skipInitially={alreadyCompleted || (dayMeta.day >= 7 && dayMeta.day <= 14)}
+        skipInitially={alreadyCompleted || (dayMeta.day >= 7 && dayMeta.day <= 16)}
       >
         {/* Special early-open exception banner for Days 5 & 6 opened early */}
         {((dayMeta.day === 5 && isDay5EarlyException()) ||
@@ -352,7 +364,10 @@ export function DayExperienceModal({
         )}
 
         {/* Editorial Epigraph Instructions (replaces generic UI alert box) */}
-        {dayMeta.day !== 4 && !(dayMeta.day >= 6 && dayMeta.day <= 13) && (
+        {dayMeta.day !== 4 &&
+          !(dayMeta.day >= 6 && dayMeta.day <= 13) &&
+          dayMeta.day !== 15 &&
+          dayMeta.day !== 16 && (
           <p className="font-letter mb-5 border-l-2 border-dorado/80 pl-3.5 text-lg leading-snug text-tinta-suave italic">
             {dayMeta.instructions}
           </p>
