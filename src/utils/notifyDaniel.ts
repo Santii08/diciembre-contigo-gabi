@@ -70,18 +70,25 @@ function dispatchNotification(
 
   const { whatsappNumber, ntfyTopic, callMeBotApiKey, webhookUrl } = PERSONAL_CONFIG.notifications
 
-  // 1. Canal automático gratuito e inmediato (ntfy.sh push al celular)
+  // 1. Canal automático gratuito e inmediato (ntfy.sh push al celular sin preflight CORS)
   if (ntfyTopic.trim()) {
-    void fetch(`https://ntfy.sh/${encodeURIComponent(ntfyTopic.trim())}`, {
+    const params = new URLSearchParams({
+      title: titleText,
+      priority: 'high',
+      tags: 'gift,heart',
+    })
+    const ntfyUrl = `https://ntfy.sh/${encodeURIComponent(ntfyTopic.trim())}?${params.toString()}`
+    void fetch(ntfyUrl, {
       method: 'POST',
-      keepalive: true,
-      headers: {
-        Title: titleText,
-        Priority: 'high',
-        Tags: 'gift,heart',
-      },
+      mode: 'no-cors',
       body: message,
-    }).catch(() => {})
+    }).catch(() => {
+      try {
+        navigator.sendBeacon?.(ntfyUrl, new Blob([message], { type: 'text/plain;charset=utf-8' }))
+      } catch {
+        // Ignore beacon fallback errors
+      }
+    })
   }
 
   // 2. WhatsApp automático silencioso vía CallMeBot
