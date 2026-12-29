@@ -57,8 +57,6 @@ function dispatchNotification(
   persistDedupe = false,
 ) {
   if (typeof window === 'undefined') return
-  // Skip automated browser test runners so QA runs do not spam Daniel's phone
-  if (window.navigator?.webdriver) return
 
   const now = Date.now()
   const lastSessionAt = sessionSentTimestamps.get(eventKey)
