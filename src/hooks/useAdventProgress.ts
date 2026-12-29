@@ -442,6 +442,7 @@ function loadInitialState(): AdventProgressState {
     if (!raw) return DEFAULT_STATE
     const parsed = JSON.parse(raw) as Partial<AdventProgressState>
     if (parsed.globalResetRevision !== GLOBAL_PROGRESS_REVISION) {
+      clearAllNotificationKeys()
       return {
         ...DEFAULT_STATE,
         muted: Boolean(parsed.muted),

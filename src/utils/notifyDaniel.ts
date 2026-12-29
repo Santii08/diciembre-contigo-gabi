@@ -1,6 +1,7 @@
 import { PERSONAL_CONFIG } from '../data/config'
 
-const NOTIFIED_STORAGE_KEY = 'diciembre_gabi_notified_events_v2'
+const NOTIFIED_STORAGE_KEY = 'diciembre_gabi_notified_events_v3'
+const sessionSentTimestamps = new Map<string, number>()
 
 function getNotifiedKeys(): string[] {
   try {
@@ -24,10 +25,12 @@ function markEventNotified(key: string) {
 }
 
 /**
- * Clears the per-day notification dedupe flags when Gabi chooses to replay a day
+ * Clears notification dedupe flags for a specific day when Gabi replays it
  * so opening and finishing it again notifies Daniel cleanly.
  */
 export function clearDayNotificationKeys(day: number) {
+  sessionSentTimestamps.delete(`open-${day}`)
+  sessionSentTimestamps.delete(`done-${day}`)
   try {
     const next = getNotifiedKeys().filter((k) => k !== `open-${day}` && k !== `done-${day}`)
     window.localStorage.setItem(NOTIFIED_STORAGE_KEY, JSON.stringify(next))
@@ -37,8 +40,10 @@ export function clearDayNotificationKeys(day: number) {
 }
 
 export function clearAllNotificationKeys() {
+  sessionSentTimestamps.clear()
   try {
     window.localStorage.removeItem(NOTIFIED_STORAGE_KEY)
+    window.localStorage.removeItem('diciembre_gabi_notified_events_v2')
   } catch {
     // Ignore storage errors
   }
@@ -49,19 +54,29 @@ function dispatchNotification(
   titleText: string,
   message: string,
   payload: Record<string, unknown>,
+  persistDedupe = false,
 ) {
-  if (typeof window === 'undefined' || import.meta.env.DEV) return
-  const already = getNotifiedKeys()
-  if (already.includes(eventKey)) return
+  if (typeof window === 'undefined') return
+  // Skip automated browser test runners so QA runs do not spam Daniel's phone
+  if (window.navigator?.webdriver) return
 
-  markEventNotified(eventKey)
+  const now = Date.now()
+  const lastSessionAt = sessionSentTimestamps.get(eventKey)
+  if (lastSessionAt !== undefined && now - lastSessionAt < 8000) return
+  if (persistDedupe && getNotifiedKeys().includes(eventKey)) return
+
+  sessionSentTimestamps.set(eventKey, now)
+  if (persistDedupe) {
+    markEventNotified(eventKey)
+  }
 
   const { whatsappNumber, ntfyTopic, callMeBotApiKey, webhookUrl } = PERSONAL_CONFIG.notifications
 
-  // 1. Canal automático gratuito e inmediato (ntfy.sh push al celular sin requerir API keys)
+  // 1. Canal automático gratuito e inmediato (ntfy.sh push al celular)
   if (ntfyTopic.trim()) {
     void fetch(`https://ntfy.sh/${encodeURIComponent(ntfyTopic.trim())}`, {
       method: 'POST',
+      keepalive: true,
       headers: {
         Title: titleText,
         Priority: 'high',
@@ -76,7 +91,7 @@ function dispatchNotification(
     const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(
       whatsappNumber,
     )}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(callMeBotApiKey.trim())}`
-    void fetch(url, { mode: 'no-cors' }).catch(() => {})
+    void fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {})
   }
 
   // 3. Webhook personalizado (Make / Zapier / Twilio / Pipedream)
@@ -84,6 +99,7 @@ function dispatchNotification(
     void fetch(webhookUrl.trim(), {
       method: 'POST',
       mode: 'no-cors',
+      keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ...payload,
@@ -100,12 +116,13 @@ function dispatchNotification(
  */
 export function notifyDanielGiftOpened(day: number, title: string, category: string) {
   const message = `¡Hola Daniel! Gabi acaba de abrir el Día ${day} de diciembre (${title} · ${category}) en "Diciembre contigo, Gabi ♡".`
-  dispatchNotification(`open-${day}`, `Gabi abrio el Dia ${day}`, message, {
-    event: 'gift_opened',
-    day,
-    title,
-    category,
-  })
+  dispatchNotification(
+    `open-${day}`,
+    `Gabi abrio el Dia ${day}`,
+    message,
+    { event: 'gift_opened', day, title, category },
+    false,
+  )
 }
 
 /**
@@ -114,11 +131,13 @@ export function notifyDanielGiftOpened(day: number, title: string, category: str
 export function notifyDanielGiftCompleted(day: number, extraDetail?: string) {
   const detailText = extraDetail ? ` Detalle: ${extraDetail}` : ''
   const message = `Gabi completó el regalo del Día ${day} de diciembre.${detailText}`
-  dispatchNotification(`done-${day}`, `Gabi completo el Dia ${day}`, message, {
-    event: 'gift_completed',
-    day,
-    extraDetail,
-  })
+  dispatchNotification(
+    `done-${day}`,
+    `Gabi completo el Dia ${day}`,
+    message,
+    { event: 'gift_completed', day, extraDetail },
+    false,
+  )
 }
 
 /**
@@ -126,11 +145,13 @@ export function notifyDanielGiftCompleted(day: number, extraDetail?: string) {
  */
 export function notifyDanielVoucherCollected(voucherId: string, voucherTitle: string) {
   const message = `¡Hola Daniel! Gabi explotó un corazoncito sorpresa y reclamó: "${voucherTitle}". ♡`
-  dispatchNotification(`voucher-${voucherId}`, 'Gabi atrapo un vale sorpresa', message, {
-    event: 'voucher_collected',
-    voucherId,
-    voucherTitle,
-  })
+  dispatchNotification(
+    `voucher-${voucherId}`,
+    'Gabi atrapo un vale sorpresa',
+    message,
+    { event: 'voucher_collected', voucherId, voucherTitle },
+    true,
+  )
 }
 
 /**
