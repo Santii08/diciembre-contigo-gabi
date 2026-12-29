@@ -1,13 +1,20 @@
 import { useCallback, useEffect, useState } from 'react'
 import type {
-  CakeFrostingId,
-  CakeShapeId,
+  Day16DessertId,
   Day16FSMState,
-  PlacedCakeTopping,
+  Day16SavedRecipe,
+  LemonCakeSubStage,
+  PlacedLemonDecor,
+  SmoresSubStage,
+  TiramisuSubStage,
 } from '../data/day16Bakery'
 import type { Day15FSMState } from '../data/day15Letters'
 import type { SavedPrize } from '../data/gifts'
-import { notifyDanielGiftCompleted } from '../utils/notifyDaniel'
+import {
+  clearAllNotificationKeys,
+  clearDayNotificationKeys,
+  notifyDanielGiftCompleted,
+} from '../utils/notifyDaniel'
 
 const STORAGE_KEY = 'diciembre_gabi_progress_v1'
 
@@ -100,16 +107,99 @@ export interface Day15LettersProgress {
   allSixSaved: boolean
 }
 
+export const DAY16_BAKERY_REVISION = 2
+
 export interface Day16BakeryProgress {
+  revision?: number
   fsmState: Day16FSMState
   started: boolean
-  selectedIngredientIds: string[]
-  mixProgress: number
-  selectedShape: CakeShapeId | null
-  baked: boolean
-  frosting: CakeFrostingId
-  placedToppings: PlacedCakeTopping[]
-  recipeSaved: boolean
+  selectedDessert: Day16DessertId | null
+  // Receta A: S'mores
+  smoresStage: SmoresSubStage
+  smoresTrayPlaced: string[]
+  smoresToastLevel: number
+  smoresToastLocked: boolean
+  smoresAssembled: boolean
+  // Receta B: Tiramisú
+  tiramisuStage: TiramisuSubStage
+  tiramisuCreamIngredients: string[]
+  tiramisuCreamMixed: number
+  tiramisuDippedCount: number
+  tiramisuBuiltLayers: number
+  tiramisuCocoaCoverage: number
+  // Receta C: Torta de limón
+  lemonStage: LemonCakeSubStage
+  lemonBatterIngredients: string[]
+  lemonBatterMixed: number
+  lemonPoured: boolean
+  lemonBaked: number
+  lemonFrostingIngredients: string[]
+  lemonFrostingMixed: number
+  lemonGlazed: boolean
+  lemonDecor: PlacedLemonDecor[]
+  // Finale & Recetario
+  letterRead: boolean
+  recetario: Day16SavedRecipe[]
+}
+
+export const DAYS_17_24_REVISION = 2
+
+export interface Day17MirrorProgress {
+  started: boolean
+  discoveredStarIds: number[]
+  completed: boolean
+}
+
+export interface Day18GardenProgress {
+  started: boolean
+  plantedIds: number[]
+  wateredIds: number[]
+  completed: boolean
+}
+
+export interface Day19BoutiqueProgress {
+  started: boolean
+  openedBoxIds: number[]
+  completed: boolean
+}
+
+export interface Day20SkyProgress {
+  started: boolean
+  discoveredStarIds: number[]
+  completed: boolean
+}
+
+export interface Day21BookProgress {
+  started: boolean
+  bookOpened: boolean
+  visitedPageIds: number[]
+  currentPage: number
+  completed: boolean
+}
+
+export const GLOBAL_PROGRESS_REVISION = 3
+
+export interface Day22WorldProgress {
+  started: boolean
+  visitedDestIds: string[]
+  favoriteDestIds: string[]
+  completedActivities: string[]
+  letterOpened: boolean
+  completed: boolean
+}
+
+export interface Day23HeartProgress {
+  started: boolean
+  litIds: number[]
+  completed: boolean
+}
+
+export interface Day24FinaleProgress {
+  started: boolean
+  discoveredOrnaments: number[]
+  boxOpened: boolean
+  letterRevealed: boolean
+  finaleCompleted: boolean
 }
 
 export interface AdventProgressState {
@@ -128,9 +218,19 @@ export interface AdventProgressState {
   day14DreamDate: Day14DreamDateProgress
   day15Letters: Day15LettersProgress
   day16Bakery: Day16BakeryProgress
+  day17Mirror: Day17MirrorProgress
+  day18Garden: Day18GardenProgress
+  day19Boutique: Day19BoutiqueProgress
+  day20Sky: Day20SkyProgress
+  day21Book: Day21BookProgress
+  day22World: Day22WorldProgress
+  day23Heart: Day23HeartProgress
+  day24Finale: Day24FinaleProgress
   day12BoxId: string | null
   day20Answers: Record<number, string>
   day13Solved: boolean
+  days17to24Revision?: number
+  globalResetRevision?: number
   muted: boolean
   animationsPaused: boolean
 }
@@ -217,16 +317,89 @@ const DEFAULT_DAY15_LETTERS: Day15LettersProgress = {
   allSixSaved: false,
 }
 
-const DEFAULT_DAY16_BAKERY: Day16BakeryProgress = {
-  fsmState: 'INTRO',
+export const DEFAULT_DAY16_BAKERY: Day16BakeryProgress = {
+  revision: DAY16_BAKERY_REVISION,
+  fsmState: 'INTRO_FACHADA',
   started: false,
-  selectedIngredientIds: [],
-  mixProgress: 0,
-  selectedShape: null,
-  baked: false,
-  frosting: 'crema_rosa',
-  placedToppings: [],
-  recipeSaved: false,
+  selectedDessert: null,
+  smoresStage: 'A1_INGREDIENTES',
+  smoresTrayPlaced: [],
+  smoresToastLevel: 0,
+  smoresToastLocked: false,
+  smoresAssembled: false,
+  tiramisuStage: 'B1_CREMA',
+  tiramisuCreamIngredients: [],
+  tiramisuCreamMixed: 0,
+  tiramisuDippedCount: 0,
+  tiramisuBuiltLayers: 0,
+  tiramisuCocoaCoverage: 0,
+  lemonStage: 'C1_MASA',
+  lemonBatterIngredients: [],
+  lemonBatterMixed: 0,
+  lemonPoured: false,
+  lemonBaked: 0,
+  lemonFrostingIngredients: [],
+  lemonFrostingMixed: 0,
+  lemonGlazed: false,
+  lemonDecor: [],
+  letterRead: false,
+  recetario: [],
+}
+
+const DEFAULT_DAY17_MIRROR: Day17MirrorProgress = {
+  started: false,
+  discoveredStarIds: [],
+  completed: false,
+}
+
+const DEFAULT_DAY18_GARDEN: Day18GardenProgress = {
+  started: false,
+  plantedIds: [],
+  wateredIds: [],
+  completed: false,
+}
+
+const DEFAULT_DAY19_BOUTIQUE: Day19BoutiqueProgress = {
+  started: false,
+  openedBoxIds: [],
+  completed: false,
+}
+
+const DEFAULT_DAY20_SKY: Day20SkyProgress = {
+  started: false,
+  discoveredStarIds: [],
+  completed: false,
+}
+
+const DEFAULT_DAY21_BOOK: Day21BookProgress = {
+  started: false,
+  bookOpened: false,
+  visitedPageIds: [],
+  currentPage: 1,
+  completed: false,
+}
+
+const DEFAULT_DAY22_WORLD: Day22WorldProgress = {
+  started: false,
+  visitedDestIds: [],
+  favoriteDestIds: [],
+  completedActivities: [],
+  letterOpened: false,
+  completed: false,
+}
+
+const DEFAULT_DAY23_HEART: Day23HeartProgress = {
+  started: false,
+  litIds: [],
+  completed: false,
+}
+
+const DEFAULT_DAY24_FINALE: Day24FinaleProgress = {
+  started: false,
+  discoveredOrnaments: [],
+  boxOpened: false,
+  letterRevealed: false,
+  finaleCompleted: false,
 }
 
 const DEFAULT_STATE: AdventProgressState = {
@@ -245,9 +418,19 @@ const DEFAULT_STATE: AdventProgressState = {
   day14DreamDate: DEFAULT_DAY14_DREAM_DATE,
   day15Letters: DEFAULT_DAY15_LETTERS,
   day16Bakery: DEFAULT_DAY16_BAKERY,
+  day17Mirror: DEFAULT_DAY17_MIRROR,
+  day18Garden: DEFAULT_DAY18_GARDEN,
+  day19Boutique: DEFAULT_DAY19_BOUTIQUE,
+  day20Sky: DEFAULT_DAY20_SKY,
+  day21Book: DEFAULT_DAY21_BOOK,
+  day22World: DEFAULT_DAY22_WORLD,
+  day23Heart: DEFAULT_DAY23_HEART,
+  day24Finale: DEFAULT_DAY24_FINALE,
   day12BoxId: null,
   day20Answers: {},
   day13Solved: false,
+  days17to24Revision: DAYS_17_24_REVISION,
+  globalResetRevision: GLOBAL_PROGRESS_REVISION,
   muted: false,
   animationsPaused: false,
 }
@@ -258,6 +441,13 @@ function loadInitialState(): AdventProgressState {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return DEFAULT_STATE
     const parsed = JSON.parse(raw) as Partial<AdventProgressState>
+    if (parsed.globalResetRevision !== GLOBAL_PROGRESS_REVISION) {
+      return {
+        ...DEFAULT_STATE,
+        muted: Boolean(parsed.muted),
+        animationsPaused: Boolean(parsed.animationsPaused),
+      }
+    }
     const parsedVelitas = parsed.day7Velitas as Partial<Day7VelitasProgress> | undefined
     const parsedBirthday = parsed.day8Birthday as Partial<Day8BirthdayProgress> | undefined
     const parsedMuseum = parsed.day9Museum as Partial<Day9MuseumProgress> | undefined
@@ -269,9 +459,14 @@ function loadInitialState(): AdventProgressState {
     const parsedDay14 = parsed.day14DreamDate as Partial<Day14DreamDateProgress> | undefined
     const parsedDay15 = parsed.day15Letters as Partial<Day15LettersProgress> | undefined
     const parsedDay16 = parsed.day16Bakery as Partial<Day16BakeryProgress> | undefined
+    const validDay16Revision = parsedDay16?.revision === DAY16_BAKERY_REVISION
+    const valid17to24 = parsed.days17to24Revision === DAYS_17_24_REVISION
     const rawCompletedDays = Array.isArray(parsed.completedDays) ? parsed.completedDays : []
+    const cleaned13 = validDay13Revision ? rawCompletedDays : rawCompletedDays.filter((d) => d !== 13)
+    const cleaned16 = validDay16Revision ? cleaned13 : cleaned13.filter((d) => d !== 16)
+    const finalCompleted = valid17to24 ? cleaned16 : cleaned16.filter((d) => d < 17 || d > 24)
     return {
-      completedDays: validDay13Revision ? rawCompletedDays : rawCompletedDays.filter((d) => d !== 13),
+      completedDays: finalCompleted,
       prizes: Array.isArray(parsed.prizes) ? parsed.prizes : [],
       day4SixHearts: Array.isArray(parsed.day4SixHearts) ? parsed.day4SixHearts : [],
       day6HeardIds: Array.isArray(parsed.day6HeardIds) ? parsed.day6HeardIds : [],
@@ -391,42 +586,160 @@ function loadInitialState(): AdventProgressState {
           : [],
         allSixSaved: Boolean(parsedDay15?.allSixSaved),
       },
-      day16Bakery: {
-        fsmState: typeof parsedDay16?.fsmState === 'string' ? (parsedDay16.fsmState as Day16FSMState) : 'INTRO',
-        started: Boolean(parsedDay16?.started),
-        selectedIngredientIds: Array.isArray(parsedDay16?.selectedIngredientIds)
-          ? parsedDay16.selectedIngredientIds.filter((s) => typeof s === 'string')
-          : [],
-        mixProgress: typeof parsedDay16?.mixProgress === 'number' ? parsedDay16.mixProgress : 0,
-        selectedShape:
-          parsedDay16?.selectedShape === 'corazon' ||
-          parsedDay16?.selectedShape === 'redondo' ||
-          parsedDay16?.selectedShape === 'cuadrado'
-            ? parsedDay16.selectedShape
-            : null,
-        baked: Boolean(parsedDay16?.baked),
-        frosting:
-          parsedDay16?.frosting === 'crema_blanca' ||
-          parsedDay16?.frosting === 'crema_rosa' ||
-          parsedDay16?.frosting === 'chocolate_derretido'
-            ? parsedDay16.frosting
-            : 'crema_rosa',
-        placedToppings: Array.isArray(parsedDay16?.placedToppings)
-          ? parsedDay16.placedToppings.filter(
-              (t): t is PlacedCakeTopping =>
-                Boolean(t) &&
-                typeof t.id === 'string' &&
-                typeof t.kind === 'string' &&
-                typeof t.x === 'number' &&
-                typeof t.z === 'number',
-            )
-          : [],
-        recipeSaved: Boolean(parsedDay16?.recipeSaved),
-      },
+      day16Bakery: validDay16Revision
+        ? {
+            revision: DAY16_BAKERY_REVISION,
+            fsmState:
+              typeof parsedDay16?.fsmState === 'string'
+                ? (parsedDay16.fsmState as Day16FSMState)
+                : 'INTRO_FACHADA',
+            started: Boolean(parsedDay16?.started),
+            selectedDessert:
+              parsedDay16?.selectedDessert === 'smores' ||
+              parsedDay16?.selectedDessert === 'tiramisu' ||
+              parsedDay16?.selectedDessert === 'torta_limon'
+                ? parsedDay16.selectedDessert
+                : null,
+            smoresStage: parsedDay16?.smoresStage ?? 'A1_INGREDIENTES',
+            smoresTrayPlaced: Array.isArray(parsedDay16?.smoresTrayPlaced)
+              ? parsedDay16.smoresTrayPlaced.filter((s) => typeof s === 'string')
+              : [],
+            smoresToastLevel:
+              typeof parsedDay16?.smoresToastLevel === 'number' ? parsedDay16.smoresToastLevel : 0,
+            smoresToastLocked: Boolean(parsedDay16?.smoresToastLocked),
+            smoresAssembled: Boolean(parsedDay16?.smoresAssembled),
+            tiramisuStage: parsedDay16?.tiramisuStage ?? 'B1_CREMA',
+            tiramisuCreamIngredients: Array.isArray(parsedDay16?.tiramisuCreamIngredients)
+              ? parsedDay16.tiramisuCreamIngredients.filter((s) => typeof s === 'string')
+              : [],
+            tiramisuCreamMixed:
+              typeof parsedDay16?.tiramisuCreamMixed === 'number' ? parsedDay16.tiramisuCreamMixed : 0,
+            tiramisuDippedCount:
+              typeof parsedDay16?.tiramisuDippedCount === 'number' ? parsedDay16.tiramisuDippedCount : 0,
+            tiramisuBuiltLayers:
+              typeof parsedDay16?.tiramisuBuiltLayers === 'number' ? parsedDay16.tiramisuBuiltLayers : 0,
+            tiramisuCocoaCoverage:
+              typeof parsedDay16?.tiramisuCocoaCoverage === 'number'
+                ? parsedDay16.tiramisuCocoaCoverage
+                : 0,
+            lemonStage: parsedDay16?.lemonStage ?? 'C1_MASA',
+            lemonBatterIngredients: Array.isArray(parsedDay16?.lemonBatterIngredients)
+              ? parsedDay16.lemonBatterIngredients.filter((s) => typeof s === 'string')
+              : [],
+            lemonBatterMixed:
+              typeof parsedDay16?.lemonBatterMixed === 'number' ? parsedDay16.lemonBatterMixed : 0,
+            lemonPoured: Boolean(parsedDay16?.lemonPoured),
+            lemonBaked: typeof parsedDay16?.lemonBaked === 'number' ? parsedDay16.lemonBaked : 0,
+            lemonFrostingIngredients: Array.isArray(parsedDay16?.lemonFrostingIngredients)
+              ? parsedDay16.lemonFrostingIngredients.filter((s) => typeof s === 'string')
+              : [],
+            lemonFrostingMixed:
+              typeof parsedDay16?.lemonFrostingMixed === 'number' ? parsedDay16.lemonFrostingMixed : 0,
+            lemonGlazed: Boolean(parsedDay16?.lemonGlazed),
+            lemonDecor: Array.isArray(parsedDay16?.lemonDecor)
+              ? parsedDay16.lemonDecor.filter(
+                  (d): d is PlacedLemonDecor =>
+                    Boolean(d) && typeof d.id === 'string' && typeof d.kind === 'string',
+                )
+              : [],
+            letterRead: Boolean(parsedDay16?.letterRead),
+            recetario: Array.isArray(parsedDay16?.recetario) ? parsedDay16.recetario : [],
+          }
+        : DEFAULT_DAY16_BAKERY,
       day12BoxId: typeof parsed.day12BoxId === 'string' ? parsed.day12BoxId : null,
+      day17Mirror: valid17to24
+        ? {
+            started: Boolean(parsed.day17Mirror?.started),
+            discoveredStarIds: Array.isArray(parsed.day17Mirror?.discoveredStarIds)
+              ? parsed.day17Mirror.discoveredStarIds.filter((n) => typeof n === 'number')
+              : [],
+            completed: Boolean(parsed.day17Mirror?.completed),
+          }
+        : DEFAULT_DAY17_MIRROR,
+      day18Garden: valid17to24
+        ? {
+            started: Boolean(parsed.day18Garden?.started),
+            plantedIds: Array.isArray(parsed.day18Garden?.plantedIds)
+              ? parsed.day18Garden.plantedIds.filter((n) => typeof n === 'number')
+              : [],
+            wateredIds: Array.isArray(parsed.day18Garden?.wateredIds)
+              ? parsed.day18Garden.wateredIds.filter((n) => typeof n === 'number')
+              : [],
+            completed: Boolean(parsed.day18Garden?.completed),
+          }
+        : DEFAULT_DAY18_GARDEN,
+      day19Boutique: valid17to24
+        ? {
+            started: Boolean(parsed.day19Boutique?.started),
+            openedBoxIds: Array.isArray(parsed.day19Boutique?.openedBoxIds)
+              ? parsed.day19Boutique.openedBoxIds.filter((n) => typeof n === 'number')
+              : [],
+            completed: Boolean(parsed.day19Boutique?.completed),
+          }
+        : DEFAULT_DAY19_BOUTIQUE,
+      day20Sky: valid17to24
+        ? {
+            started: Boolean(parsed.day20Sky?.started),
+            discoveredStarIds: Array.isArray(parsed.day20Sky?.discoveredStarIds)
+              ? parsed.day20Sky.discoveredStarIds.filter((n) => typeof n === 'number')
+              : [],
+            completed: Boolean(parsed.day20Sky?.completed),
+          }
+        : DEFAULT_DAY20_SKY,
+      day21Book: valid17to24
+        ? {
+            started: Boolean(parsed.day21Book?.started),
+            bookOpened: Boolean(parsed.day21Book?.bookOpened),
+            visitedPageIds: Array.isArray(parsed.day21Book?.visitedPageIds)
+              ? parsed.day21Book.visitedPageIds.filter((n) => typeof n === 'number')
+              : [],
+            currentPage: typeof parsed.day21Book?.currentPage === 'number' ? parsed.day21Book.currentPage : 1,
+            completed: Boolean(parsed.day21Book?.completed),
+          }
+        : DEFAULT_DAY21_BOOK,
+      day22World: valid17to24
+        ? {
+            started: Boolean(parsed.day22World?.started),
+            visitedDestIds: Array.isArray(parsed.day22World?.visitedDestIds)
+              ? parsed.day22World.visitedDestIds.filter((s) => typeof s === 'string')
+              : [],
+            favoriteDestIds: Array.isArray(parsed.day22World?.favoriteDestIds)
+              ? parsed.day22World.favoriteDestIds.filter((s) => typeof s === 'string')
+              : [],
+            completedActivities: Array.isArray(parsed.day22World?.completedActivities)
+              ? parsed.day22World.completedActivities.filter((s) => typeof s === 'string')
+              : [],
+            letterOpened: Boolean(parsed.day22World?.letterOpened),
+            completed: Boolean(parsed.day22World?.completed),
+          }
+        : DEFAULT_DAY22_WORLD,
+      day23Heart: valid17to24
+        ? {
+            started: Boolean(parsed.day23Heart?.started),
+            litIds: Array.isArray(parsed.day23Heart?.litIds)
+              ? parsed.day23Heart.litIds.filter((n) => typeof n === 'number')
+              : [],
+            completed: Boolean(parsed.day23Heart?.completed),
+          }
+        : DEFAULT_DAY23_HEART,
+      day24Finale: valid17to24
+        ? {
+            started: Boolean(parsed.day24Finale?.started),
+            discoveredOrnaments: Array.isArray(parsed.day24Finale?.discoveredOrnaments)
+              ? parsed.day24Finale.discoveredOrnaments.filter((n) => typeof n === 'number')
+              : [],
+            boxOpened: Boolean(parsed.day24Finale?.boxOpened),
+            letterRevealed: Boolean(parsed.day24Finale?.letterRevealed),
+            finaleCompleted: Boolean(parsed.day24Finale?.finaleCompleted),
+          }
+        : DEFAULT_DAY24_FINALE,
       day20Answers:
-        parsed.day20Answers && typeof parsed.day20Answers === 'object' ? parsed.day20Answers : {},
+        valid17to24 && parsed.day20Answers && typeof parsed.day20Answers === 'object'
+          ? parsed.day20Answers
+          : {},
       day13Solved: Boolean(parsed.day13Solved),
+      days17to24Revision: DAYS_17_24_REVISION,
+      globalResetRevision: GLOBAL_PROGRESS_REVISION,
       muted: Boolean(parsed.muted),
       animationsPaused: Boolean(parsed.animationsPaused),
     }
@@ -597,6 +910,62 @@ export function useAdventProgress() {
     }))
   }, [])
 
+  const updateDay17Mirror = useCallback((patch: Partial<Day17MirrorProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day17Mirror: { ...prev.day17Mirror, ...patch },
+    }))
+  }, [])
+
+  const updateDay18Garden = useCallback((patch: Partial<Day18GardenProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day18Garden: { ...prev.day18Garden, ...patch },
+    }))
+  }, [])
+
+  const updateDay19Boutique = useCallback((patch: Partial<Day19BoutiqueProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day19Boutique: { ...prev.day19Boutique, ...patch },
+    }))
+  }, [])
+
+  const updateDay20Sky = useCallback((patch: Partial<Day20SkyProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day20Sky: { ...prev.day20Sky, ...patch },
+    }))
+  }, [])
+
+  const updateDay21Book = useCallback((patch: Partial<Day21BookProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day21Book: { ...prev.day21Book, ...patch },
+    }))
+  }, [])
+
+  const updateDay22World = useCallback((patch: Partial<Day22WorldProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day22World: { ...prev.day22World, ...patch },
+    }))
+  }, [])
+
+  const updateDay23Heart = useCallback((patch: Partial<Day23HeartProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day23Heart: { ...prev.day23Heart, ...patch },
+    }))
+  }, [])
+
+  const updateDay24Finale = useCallback((patch: Partial<Day24FinaleProgress>) => {
+    setState((prev) => ({
+      ...prev,
+      day24Finale: { ...prev.day24Finale, ...patch },
+    }))
+  }, [])
+
   const setDay12BoxId = useCallback((boxId: string) => {
     setState((prev) => {
       if (prev.day12BoxId) return prev // Keep original choice when replaying
@@ -626,6 +995,54 @@ export function useAdventProgress() {
     setState((prev) => ({ ...prev, animationsPaused: !prev.animationsPaused }))
   }, [])
 
+  const resetDay = useCallback((day: number) => {
+    clearDayNotificationKeys(day)
+    setState((prev) => {
+      const next: AdventProgressState = {
+        ...prev,
+        completedDays: prev.completedDays.filter((d) => d !== day),
+      }
+      if (day === 4) next.day4SixHearts = []
+      if (day === 6) next.day6HeardIds = []
+      if (day === 7) next.day7Velitas = DEFAULT_DAY7_VELITAS
+      if (day === 8) next.day8Birthday = DEFAULT_DAY8_BIRTHDAY
+      if (day === 9) next.day9Museum = DEFAULT_DAY9_MUSEUM
+      if (day === 10) next.day10Destinations = DEFAULT_DAY10_DESTINATIONS
+      if (day === 11) next.day11Treasure = DEFAULT_DAY11_TREASURE
+      if (day === 12) next.day12Universe = DEFAULT_DAY12_UNIVERSE
+      if (day === 13) {
+        next.day13Crossword = DEFAULT_DAY13_CROSSWORD
+        next.day13Solved = false
+      }
+      if (day === 14) next.day14DreamDate = DEFAULT_DAY14_DREAM_DATE
+      if (day === 15) next.day15Letters = DEFAULT_DAY15_LETTERS
+      if (day === 16) next.day16Bakery = DEFAULT_DAY16_BAKERY
+      if (day === 17) next.day17Mirror = DEFAULT_DAY17_MIRROR
+      if (day === 18) next.day18Garden = DEFAULT_DAY18_GARDEN
+      if (day === 19) next.day19Boutique = DEFAULT_DAY19_BOUTIQUE
+      if (day === 20) next.day20Sky = DEFAULT_DAY20_SKY
+      if (day === 21) next.day21Book = DEFAULT_DAY21_BOOK
+      if (day === 22) next.day22World = DEFAULT_DAY22_WORLD
+      if (day === 23) next.day23Heart = DEFAULT_DAY23_HEART
+      if (day === 24) next.day24Finale = DEFAULT_DAY24_FINALE
+      return next
+    })
+  }, [])
+
+  const resetAllProgress = useCallback(() => {
+    clearAllNotificationKeys()
+    try {
+      window.localStorage.removeItem(STORAGE_KEY)
+    } catch {
+      // ignore storage errors
+    }
+    setState({
+      ...DEFAULT_STATE,
+      days17to24Revision: DAYS_17_24_REVISION,
+      globalResetRevision: GLOBAL_PROGRESS_REVISION,
+    })
+  }, [])
+
   return {
     ...state,
     markDayCompleted,
@@ -645,10 +1062,20 @@ export function useAdventProgress() {
     updateDay14DreamDate,
     updateDay15Letters,
     updateDay16Bakery,
+    updateDay17Mirror,
+    updateDay18Garden,
+    updateDay19Boutique,
+    updateDay20Sky,
+    updateDay21Book,
+    updateDay22World,
+    updateDay23Heart,
+    updateDay24Finale,
     setDay12BoxId,
     saveDay20Answer,
     setDay13Solved,
     toggleMuted,
     toggleAnimationsPaused,
+    resetDay,
+    resetAllProgress,
   }
 }

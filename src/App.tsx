@@ -11,7 +11,7 @@ import { PrizesVaultModal } from './components/PrizesVaultModal/PrizesVaultModal
 import type { CalendarDayMeta } from './data/calendarDays'
 import { useAdventProgress } from './hooks/useAdventProgress'
 import { countCompletedGifts, isDayUnlocked, isSpecialLoveQuestionNight } from './utils/dateUtils'
-import { notifyDanielGiftOpened } from './utils/notifyDaniel'
+import { notifyDanielGiftOpened, notifyDanielVoucherCollected } from './utils/notifyDaniel'
 import { soundEngine } from './utils/sound'
 
 export function App() {
@@ -69,10 +69,23 @@ export function App() {
                 key="calendar"
                 completedDays={progress.completedDays}
                 prizesCount={progress.prizes.length}
+                collectedVoucherIds={progress.prizes
+                  .filter((p) => p.id.startsWith('voucher-'))
+                  .map((p) => p.id.slice('voucher-'.length))}
                 muted={progress.muted}
                 animationsPaused={progress.animationsPaused}
                 onToggleMuted={progress.toggleMuted}
                 onToggleAnimations={progress.toggleAnimationsPaused}
+                onResetProgress={import.meta.env.DEV ? progress.resetAllProgress : undefined}
+                onCollectVoucher={(v) => {
+                  progress.savePrize({
+                    id: `voucher-${v.id}`,
+                    day: 0,
+                    title: v.title,
+                    description: v.description,
+                  })
+                  notifyDanielVoucherCollected(v.id, v.title)
+                }}
                 onSelectDay={handleSelectDay}
                 onOpenVault={() => {
                   soundEngine.playSoftTap()

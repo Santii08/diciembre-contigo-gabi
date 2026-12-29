@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { Gift, Home, Pause, Play, Volume2, VolumeX } from 'lucide-react'
+import { Gift, Home, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { CALENDAR_DAYS, type CalendarDayMeta } from '../../data/calendarDays'
 import {
@@ -10,14 +10,19 @@ import {
   TOTAL_DAYS,
 } from '../../utils/dateUtils'
 import { MosaicTile } from './MosaicTile'
+import { FloatingVoucherHearts } from './FloatingVoucherHearts'
+import type { FloatingVoucher } from '../../data/floatingVouchers'
 
 interface AdventCalendarProps {
   completedDays: number[]
   prizesCount: number
+  collectedVoucherIds: string[]
   muted: boolean
   animationsPaused: boolean
   onToggleMuted: () => void
   onToggleAnimations: () => void
+  onResetProgress?: () => void
+  onCollectVoucher: (voucher: FloatingVoucher) => void
   onSelectDay: (meta: CalendarDayMeta) => void
   onOpenVault: () => void
   onBackToCover: () => void
@@ -26,10 +31,13 @@ interface AdventCalendarProps {
 export function AdventCalendar({
   completedDays,
   prizesCount,
+  collectedVoucherIds,
   muted,
   animationsPaused,
   onToggleMuted,
   onToggleAnimations,
+  onResetProgress,
+  onCollectVoucher,
   onSelectDay,
   onOpenVault,
   onBackToCover,
@@ -121,15 +129,32 @@ export function AdventCalendar({
               )}
               <span className="hidden sm:inline">{animationsPaused ? 'Animar' : 'Nieve'}</span>
             </button>
+
+            {onResetProgress && (
+              <button
+                type="button"
+                onClick={onResetProgress}
+                title="Reiniciar todas las actividades desde cero (solo modo pruebas)"
+                className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-vino/35 bg-rosa-suave/65 px-2.5 py-1 text-[11px] font-semibold text-vino transition-colors hover:bg-rosa-suave"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reiniciar todo</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
 
-      {/* === ROMANTIC PROMISE EPIGRAPH === */}
-      <p className="font-letter mb-4 max-w-xl px-2 text-center text-base leading-relaxed text-vino italic sm:text-lg">
+      <p className="font-letter mb-3 max-w-xl px-2 text-center text-base leading-relaxed text-vino italic sm:text-lg">
         “Puede que sea el primer diciembre a tu lado, y con este te prometo que siempre encontraré una
         forma para que cada diciembre sea especial.”
       </p>
+
+      {/* === FLOATING SURPRISE VOUCHER HEARTS === */}
+      <FloatingVoucherHearts
+        collectedVoucherIds={collectedVoucherIds}
+        onCollectVoucher={onCollectVoucher}
+      />
 
       {/* === ADVENT MOSAIC CENTERPIECE (12x12 Gap-Free Square Puzzle) === */}
       <div className="paper-artisan relative w-full max-w-[700px] rounded-2xl border border-dorado/60 p-2 shadow-[0_24px_60px_-24px_rgba(121,45,71,0.34),0_4px_14px_-4px_rgba(121,45,71,0.1)] sm:rounded-3xl sm:p-3.5">

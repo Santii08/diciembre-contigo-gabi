@@ -17,7 +17,7 @@ Hace un tiempo se me ocurrió una idea: ¿y si este diciembre te regalaba algo d
 
 Así nació este pequeño calendario.
 
-Detrás de cada casillita hay un pedacito de tiempo que dediqué a pensar en ti. Hay cartas que escribí con mucho cariño, pequeños juegos, acertijos, sorpresas, canciones, recuerdos, premios y algunas cositas que espero que te hagan sonreír. También hay flores, estrellas, corazones y uno que otro detalle que probablemente te hará decir: «JAJAJA, ¿y este qué se inventó ahora?».
+Detrás de cada casillita hay un pedacito de tiempo que dediqué a pensar en ti. Hay cartas que escribí con mucho cariño, pequeños juegos, acertijos, sorpresas, canciones, recuerdos, premios y algunas cositas que espero que te hagan sonreír. También hay flores, estrellas, corazones y uno que otro detalle que probablemente te hará decir: “JAJAJA, ¿y este qué se inventó ahora?”.
 
 Quise que no todos los días fueran iguales. Algunos tendrán pequeñas sorpresas para jugar, otros te invitarán a recordar momentos bonitos, algunos tendrán palabras que quizás no siempre encuentro la manera de decirte y también habrá regalitos que podremos disfrutar juntos.
 
@@ -85,7 +85,7 @@ export const DAY_4_CONTENT = {
     {
       id: 5,
       title: 'Cuando te veo',
-      body: 'En Cantares 4:7 dice «Toda tú eres hermosa», y cada vez que te veo entiendo más por qué. Dios se lució demasiado contigo. No importa cuántas veces te mire, siempre encuentro algo nuevo que me gusta de ti.',
+      body: 'En Cantares 4:7 dice “Toda tú eres hermosa”, y cada vez que te veo entiendo más por qué. Dios se lució demasiado contigo. No importa cuántas veces te mire, siempre encuentro algo nuevo que me gusta de ti.',
     },
   ],
   allFoundText:

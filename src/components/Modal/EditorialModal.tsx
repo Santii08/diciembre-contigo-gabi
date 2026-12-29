@@ -1,4 +1,4 @@
-import { ArrowLeft, X } from 'lucide-react'
+import { ArrowLeft, RotateCcw, X } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 export type EditorialTemplate =
@@ -22,6 +22,7 @@ interface EditorialModalProps {
   dayNumber?: number
   template?: EditorialTemplate
   wide?: boolean
+  onReplayDay?: () => void
   children: ReactNode
 }
 
@@ -182,6 +183,7 @@ export function EditorialModal({
   dayNumber,
   template = 'keepsake',
   wide = false,
+  onReplayDay,
   children,
 }: EditorialModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -323,6 +325,18 @@ export function EditorialModal({
               <div className="hidden sm:block">
                 <CornerOrnament motif={cfg.cornerMotif} />
               </div>
+              {onReplayDay && (
+                <button
+                  type="button"
+                  onClick={onReplayDay}
+                  title="Volver a jugar este día desde cero"
+                  aria-label="Volver a jugar este día desde cero"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border border-dorado/60 bg-blanco/80 px-3 text-xs font-medium text-vino transition-colors hover:bg-rosa-suave"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Volver a jugar</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}

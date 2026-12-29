@@ -331,7 +331,7 @@ export function Day15LettersGame({
             className="paper-artisan rounded-2xl border border-dorado/60 px-5 py-6 text-center shadow-sm sm:px-8"
           >
             <p className="font-letter mx-auto max-w-2xl text-xl leading-relaxed text-tinta sm:text-2xl">
-              «{DAY_15_TEXT.introLead}»
+              {DAY_15_TEXT.introLead}
             </p>
 
             <h3 className="font-display mt-4 text-xl font-semibold text-vino sm:text-2xl">
@@ -409,7 +409,7 @@ export function Day15LettersGame({
                         {letter.title}
                       </h4>
                       <p className="font-letter mt-1 text-base leading-snug text-tinta-suave italic">
-                        «{letter.exteriorLabel}»
+                        {letter.exteriorLabel}
                       </p>
                     </div>
                   </button>
@@ -431,7 +431,7 @@ export function Day15LettersGame({
                 </div>
 
                 <p className="font-letter mx-auto mt-3 max-w-2xl text-xl leading-relaxed text-tinta sm:text-2xl">
-                  «{DAY_15_TEXT.allSixMessage}»
+                  {DAY_15_TEXT.allSixMessage}
                 </p>
 
                 {!lettersProgress.allSixSaved ? (
@@ -481,7 +481,7 @@ export function Day15LettersGame({
               </h3>
 
               <p className="font-letter mt-1 text-lg text-tinta-suave italic">
-                «{activeLetter.exteriorLabel}»
+                {activeLetter.exteriorLabel}
               </p>
             </div>
 

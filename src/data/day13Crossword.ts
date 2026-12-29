@@ -58,8 +58,8 @@ export const CROSSWORD_CLUES: CrosswordClue[] = [
       'Así describe Cantares 4:7 a una mujer a quien contempla con admiración: “Toda tú eres ___, amiga mía”.',
     biblicalRef: {
       citation: 'Cantares 4:7',
-      maskedVerse: '«Toda tú eres _______, amiga mía, y en ti no hay mancha».',
-      fullVerse: '«Toda tú eres hermosa, amiga mía, y en ti no hay mancha».',
+      maskedVerse: '“Toda tú eres _______, amiga mía, y en ti no hay mancha”.',
+      fullVerse: '“Toda tú eres hermosa, amiga mía, y en ti no hay mancha”.',
     },
   },
   {

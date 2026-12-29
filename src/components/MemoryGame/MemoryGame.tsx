@@ -217,7 +217,7 @@ export function MemoryGame({ alreadyCompleted, onComplete, onReturn }: MemoryGam
                   key={id}
                   className="rounded-full border border-dorado/50 bg-rosa-suave/50 px-3 py-1 text-xs font-medium text-tinta"
                 >
-                  {pair.label}: «{pair.fragment}»
+                  {pair.label}: {pair.fragment}
                 </span>
               )
             })}

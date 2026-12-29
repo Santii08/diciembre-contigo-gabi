@@ -290,7 +290,7 @@ export function ScratchCardGame({
             <div className="space-y-3">
               <p className="inline-flex items-center gap-1.5 border-y border-dorado/55 bg-rosa-suave/40 px-4 py-1.5 text-xs font-semibold text-vino">
                 <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                Cupón guardado en «Mis premios y recuerdos»
+                Cupón guardado en "Mis premios y recuerdos"
               </p>
               <div>
                 <button

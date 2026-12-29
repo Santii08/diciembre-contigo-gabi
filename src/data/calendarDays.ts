@@ -261,10 +261,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 16,
-    title: 'Nuestra pequeña pastelería',
+    title: 'Una receta contigo sabe mejor',
     category: 'Pastelería 3D',
     instructions:
-      'Prepara, hornea y decora un postrecito único en nuestra pastelería 3D para descubrir nuestra próxima cita.',
+      'Escoge entre S’mores, Tiramisú o Torta de limón en nuestra pastelería 3D, prepáralo paso a paso y comparte una mesa romántica para dos.',
     mosaic: {
       colStart: 10,
       colSpan: 3,
@@ -276,10 +276,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 17,
-    title: 'Galleta de la fortuna',
-    category: 'Dulce sorpresa',
+    title: 'El espejo que ve lo que yo veo',
+    category: 'Tocador mágico',
     instructions:
-      'Toca la galleta de la fortuna para partirla en dos y leer el papelito que esconde.',
+      'Toca las seis estrellas que rodean el espejo para descubrir todo lo que admiro de ti.',
     mosaic: {
       colStart: 3,
       colSpan: 2,
@@ -291,10 +291,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 18,
-    title: 'Segundo raspa y gana',
-    category: 'Cupón dorado',
+    title: 'El jardín de todas las cosas bonitas que hay en ti',
+    category: 'Jardín 3D',
     instructions:
-      'Raspa esta nueva tarjeta dorada con tu dedo o cursor para descubrir tu premio.',
+      'Planta y riega las seis semillas luminosas para hacer florecer nuestro jardín.',
     mosaic: {
       colStart: 4,
       colSpan: 2,
@@ -306,10 +306,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 19,
-    title: 'Nuestro pequeño fotomatón',
-    category: 'Tres Polaroids',
+    title: 'La boutique de los regalos que no se compran',
+    category: 'Boutique 3D',
     instructions:
-      'Pulsa «Revelar nuestros recuerdos» para capturar e imprimir tus tres fotografías.',
+      'Abre cada caja de terciopelo para descubrir los cinco regalos que siempre quiero darte.',
     mosaic: {
       colStart: 1,
       colSpan: 2,
@@ -321,10 +321,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 20,
-    title: 'Ruleta de preguntas',
-    category: 'Nuestra historia',
+    title: 'El cielo de todos tus sueños',
+    category: 'Observatorio',
     instructions:
-      'Gira la ruleta, lee la pregunta que te tocó y guarda tu respuesta para compartirla juntos.',
+      'Explora el cielo nocturno con el telescopio y enciende las ocho estrellas de deseos.',
     mosaic: {
       colStart: 8,
       colSpan: 2,
@@ -336,10 +336,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 21,
-    title: 'La llave del corazón',
-    category: 'Cofre y poema',
+    title: 'Las páginas de las mil razones por las que te elijo',
+    category: 'Libro romántico',
     instructions:
-      'Prueba las cinco llaves mágicas hasta encontrar la única que abre este cofre.',
+      'Abre el libro y recorre las diez páginas que guardan por qué te elijo todos los días.',
     mosaic: {
       colStart: 4,
       colSpan: 2,
@@ -351,10 +351,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 22,
-    title: 'Tu pequeña burbuja de Navidad',
-    category: 'Globo de nieve',
+    title: 'Los lugares del mundo que sueño descubrir contigo',
+    category: 'Atlas de sueños',
     instructions:
-      'Agita suavemente el globo de nieve pulsando el botón o deslizándolo para despertar la magia.',
+      'Recorre el atlas interactivo con diez destinos por el mundo, guarda tus favoritos, colecciona los sellos del pasaporte y descubre mi carta final.',
     mosaic: {
       colStart: 8,
       colSpan: 2,
@@ -366,10 +366,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 23,
-    title: 'Si la naturaleza pudiera hablarte',
-    category: 'Tres regalos en orden',
+    title: 'Todo lo que despiertas en mi corazón',
+    category: 'Corazón de cristal',
     instructions:
-      'Abre los tres regalos en orden (estrella, flor y corazón) para leer toda la carta.',
+      'Enciende las seis luces alrededor del corazón de cristal para iluminarlo por completo.',
     mosaic: {
       colStart: 6,
       colSpan: 2,
@@ -381,10 +381,10 @@ export const CALENDAR_DAYS: CalendarDayMeta[] = [
   },
   {
     day: 24,
-    title: 'Gran Final Navideño',
-    category: 'La última sorpresa',
+    title: 'Mi regalo más bonito eres tú',
+    category: 'Gran Final',
     instructions:
-      'Disfruta la escena de Nochebuena y abre tu último regalo de este diciembre.',
+      'Descubre los ocho adornos del árbol y abre tu último gran regalo de Nochebuena.',
     mosaic: {
       colStart: 1,
       colSpan: 4,

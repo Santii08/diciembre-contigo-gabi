@@ -305,7 +305,7 @@ export function PuzzleGame({
       if (audio) {
         audio.volume = musicVolumeRef.current / 100
         void audio.play().catch(() => {
-          setPlayerError('Pulsa «Reproducir» para iniciar el audio de esta canción.')
+          setPlayerError('Pulsa "Reproducir" para iniciar el audio de esta canción.')
         })
       }
       setTurntablePhase('playing')
@@ -329,7 +329,7 @@ export function PuzzleGame({
             })
             .catch(() => {
               setTurntablePhase('paused')
-              setPlayerError('Pulsa «Reproducir» para activar el sonido en tu navegador.')
+              setPlayerError('Pulsa "Reproducir" para activar el sonido en tu navegador.')
             })
         } else {
           setTurntablePhase('playing')
@@ -784,7 +784,7 @@ export function PuzzleGame({
                         </p>
                         {placingMiniSong.transitionAfter && (
                           <p className="font-letter mt-1 text-[1.02rem] leading-snug text-[#FFF8F0] italic sm:text-lg">
-                            «{placingMiniSong.transitionAfter}»
+                            {placingMiniSong.transitionAfter}
                           </p>
                         )}
                         <p className="mt-1 text-[10px] text-[#F5DCE2]/80">
@@ -1044,7 +1044,7 @@ export function PuzzleGame({
                           </h3>
                           {currentSong.transitionAfter && (
                             <p className="mt-1.5 rounded-md border border-[#E6D4BA] bg-[#F6EBD8] px-3 py-1.5 font-letter text-sm leading-snug text-[#5A2D38] italic">
-                              «{currentSong.transitionAfter}»
+                              {currentSong.transitionAfter}
                             </p>
                           )}
                         </div>

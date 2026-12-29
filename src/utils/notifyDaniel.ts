@@ -23,7 +23,33 @@ function markEventNotified(key: string) {
   }
 }
 
-function dispatchNotification(eventKey: string, titleText: string, message: string, payload: Record<string, unknown>) {
+/**
+ * Clears the per-day notification dedupe flags when Gabi chooses to replay a day
+ * so opening and finishing it again notifies Daniel cleanly.
+ */
+export function clearDayNotificationKeys(day: number) {
+  try {
+    const next = getNotifiedKeys().filter((k) => k !== `open-${day}` && k !== `done-${day}`)
+    window.localStorage.setItem(NOTIFIED_STORAGE_KEY, JSON.stringify(next))
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearAllNotificationKeys() {
+  try {
+    window.localStorage.removeItem(NOTIFIED_STORAGE_KEY)
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function dispatchNotification(
+  eventKey: string,
+  titleText: string,
+  message: string,
+  payload: Record<string, unknown>,
+) {
   if (typeof window === 'undefined' || import.meta.env.DEV) return
   const already = getNotifiedKeys()
   if (already.includes(eventKey)) return
@@ -45,7 +71,7 @@ function dispatchNotification(eventKey: string, titleText: string, message: stri
     }).catch(() => {})
   }
 
-  // 2. WhatsApp automático silencioso a +57 3013453853 vía CallMeBot (cuando Daniel agregue su apiKey)
+  // 2. WhatsApp automático silencioso vía CallMeBot
   if (callMeBotApiKey.trim()) {
     const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(
       whatsappNumber,
@@ -70,17 +96,16 @@ function dispatchNotification(eventKey: string, titleText: string, message: stri
 }
 
 /**
- * Se dispara automáticamente en silencio en cuanto Gabi abre un día del calendario,
- * sin que ella tenga que presionar ningún botón de enviar mensaje.
+ * Se dispara automáticamente en silencio en cuanto Gabi abre un día del calendario.
  */
 export function notifyDanielGiftOpened(day: number, title: string, category: string) {
   const message = `¡Hola Daniel! Gabi acaba de abrir el Día ${day} de diciembre (${title} · ${category}) en "Diciembre contigo, Gabi ♡".`
-  dispatchNotification(
-    `open-${day}`,
-    `Gabi abrio el Dia ${day}`,
-    message,
-    { event: 'gift_opened', day, title, category },
-  )
+  dispatchNotification(`open-${day}`, `Gabi abrio el Dia ${day}`, message, {
+    event: 'gift_opened',
+    day,
+    title,
+    category,
+  })
 }
 
 /**
@@ -89,19 +114,30 @@ export function notifyDanielGiftOpened(day: number, title: string, category: str
 export function notifyDanielGiftCompleted(day: number, extraDetail?: string) {
   const detailText = extraDetail ? ` Detalle: ${extraDetail}` : ''
   const message = `Gabi completó el regalo del Día ${day} de diciembre.${detailText}`
-  dispatchNotification(
-    `done-${day}`,
-    `Gabi completo el Dia ${day}`,
-    message,
-    { event: 'gift_completed', day, extraDetail },
-  )
+  dispatchNotification(`done-${day}`, `Gabi completo el Dia ${day}`, message, {
+    event: 'gift_completed',
+    day,
+    extraDetail,
+  })
 }
 
 /**
- * Genera el enlace directo de WhatsApp para que Gabi pueda escribirle a Daniel si lo desea.
+ * Se dispara cuando Gabi atrapa uno de los corazones flotantes de vales sorpresa.
+ */
+export function notifyDanielVoucherCollected(voucherId: string, voucherTitle: string) {
+  const message = `¡Hola Daniel! Gabi explotó un corazoncito sorpresa y reclamó: "${voucherTitle}". ♡`
+  dispatchNotification(`voucher-${voucherId}`, 'Gabi atrapo un vale sorpresa', message, {
+    event: 'voucher_collected',
+    voucherId,
+    voucherTitle,
+  })
+}
+
+/**
+ * Genera el enlace directo de WhatsApp para que Gabi pueda escribirle a Daniel al terminar un día.
  */
 export function buildWhatsAppReplyLink(day: number, title: string): string {
-  const text = `Hola Daniel ♡ Acabo de abrir el regalito del ${day} de diciembre (${title}) y me encantó.`
+  const text = `Hola Daniel ♡ Ya terminé el regalito del ${day} de diciembre (${title}) y me encantó.`
   return `https://wa.me/${PERSONAL_CONFIG.notifications.whatsappNumber}?text=${encodeURIComponent(
     text,
   )}`

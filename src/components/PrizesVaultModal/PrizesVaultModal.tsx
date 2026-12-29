@@ -55,7 +55,9 @@ export function PrizesVaultModal({
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div>
                       <span className="inline-block border-y border-dorado/60 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-vino uppercase">
-                        Vale del {prize.day} de diciembre
+                        {prize.day === 0
+                          ? 'Vale sorpresa del calendario ♡'
+                          : `Vale del ${prize.day} de diciembre`}
                       </span>
                       <h3 className="font-display mt-1.5 text-lg font-semibold text-vino">
                         {prize.title}

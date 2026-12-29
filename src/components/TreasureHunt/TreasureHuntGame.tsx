@@ -183,7 +183,7 @@ export function TreasureHuntGame({
               <Letter body={DAY_11_CONTENT.chestContent} />
               <CelebrationBanner
                 day={11}
-                message="Tu invitación a cita sorpresa quedó guardada en «Mis premios y recuerdos»."
+                message='Tu invitación a cita sorpresa quedó guardada en "Mis premios y recuerdos".'
                 onReturn={onReturn}
               />
             </motion.div>
