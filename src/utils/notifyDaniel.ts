@@ -70,8 +70,34 @@ function dispatchNotification(
 
   const { whatsappNumber, ntfyTopic, callMeBotApiKey, webhookUrl } = PERSONAL_CONFIG.notifications
 
-  // 1. Canal automático gratuito e inmediato (ntfy.sh push al celular sin preflight CORS)
-  if (ntfyTopic.trim()) {
+  // 1. Puente Cloudflare Worker -> ntfy.sh (recomendado: evita el bloqueo 40399 de ntfy.sh al navegador)
+  if (webhookUrl.trim()) {
+    const body = JSON.stringify({
+      ...payload,
+      topic: ntfyTopic.trim(),
+      title: titleText,
+      phone: `+${whatsappNumber}`,
+      message,
+      timestamp: new Date().toISOString(),
+    })
+    void fetch(webhookUrl.trim(), {
+      method: 'POST',
+      mode: 'cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body,
+    }).catch(() => {
+      try {
+        navigator.sendBeacon?.(
+          webhookUrl.trim(),
+          new Blob([body], { type: 'text/plain;charset=UTF-8' }),
+        )
+      } catch {
+        // Ignore beacon fallback errors
+      }
+    })
+  } else if (ntfyTopic.trim()) {
+    // Respaldo directo si aún no se ha configurado webhookUrl
     const params = new URLSearchParams({
       title: titleText,
       priority: 'high',
@@ -82,13 +108,7 @@ function dispatchNotification(
       method: 'POST',
       mode: 'no-cors',
       body: message,
-    }).catch(() => {
-      try {
-        navigator.sendBeacon?.(ntfyUrl, new Blob([message], { type: 'text/plain;charset=utf-8' }))
-      } catch {
-        // Ignore beacon fallback errors
-      }
-    })
+    }).catch(() => {})
   }
 
   // 2. WhatsApp automático silencioso vía CallMeBot
@@ -97,22 +117,6 @@ function dispatchNotification(
       whatsappNumber,
     )}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(callMeBotApiKey.trim())}`
     void fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {})
-  }
-
-  // 3. Webhook personalizado (Make / Zapier / Twilio / Pipedream)
-  if (webhookUrl.trim()) {
-    void fetch(webhookUrl.trim(), {
-      method: 'POST',
-      mode: 'no-cors',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...payload,
-        phone: `+${whatsappNumber}`,
-        message,
-        timestamp: new Date().toISOString(),
-      }),
-    }).catch(() => {})
   }
 }
 

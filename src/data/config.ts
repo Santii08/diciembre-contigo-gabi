@@ -28,7 +28,7 @@ export const PERSONAL_CONFIG = {
     // 1. Guarda +34 644 52 74 88 (CallMeBot) y envíale: "I allow callmebot to send me messages"
     // 2. Pega aquí el apikey que te responda el bot:
     callMeBotApiKey: '',
-    // Opcional: si usas Make, Zapier, Pipedream o Twilio, pega aquí tu webhook URL:
+    // URL de tu Cloudflare Worker (ver archivo cloudflare-worker-ntfy.js en la raíz) para reenviar a ntfy sin bloqueo CORS:
     webhookUrl: '',
   },
 
