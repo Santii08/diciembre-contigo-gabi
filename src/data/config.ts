@@ -29,7 +29,7 @@ export const PERSONAL_CONFIG = {
     // 2. Pega aquí el apikey que te responda el bot:
     callMeBotApiKey: '',
     // URL de tu Cloudflare Worker (ver archivo cloudflare-worker-ntfy.js en la raíz) para reenviar a ntfy sin bloqueo CORS:
-    webhookUrl: '',
+    webhookUrl: 'https://ntfy-gabi.daniel-santiago-rc2005.workers.dev/',
   },
 
   // DÍA 8: Canción especial (pega tu enlace real de Spotify o YouTube aquí)
