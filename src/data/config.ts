@@ -28,8 +28,9 @@ export const PERSONAL_CONFIG = {
     // 1. Guarda +34 644 52 74 88 (CallMeBot) y envíale: "I allow callmebot to send me messages"
     // 2. Pega aquí el apikey que te responda el bot:
     callMeBotApiKey: '',
-    // URL de tu Cloudflare Worker (ver archivo cloudflare-worker-ntfy.js en la raíz) para reenviar a ntfy sin bloqueo CORS:
-    webhookUrl: 'https://ntfy-gabi.daniel-santiago-rc2005.workers.dev/',
+    // URL de tu puente Google Apps Script para reenviar a ntfy sin bloqueo del navegador:
+    webhookUrl:
+      'https://script.google.com/macros/s/AKfycbzAJMyD7TIaqQ50J_2xnC6BsiikNJPjkeDc2iueVPuYBEuED9lbeldYuzT6WATGBoYA/exec',
   },
 
   // DÍA 8: Canción especial (pega tu enlace real de Spotify o YouTube aquí)

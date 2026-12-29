@@ -82,7 +82,7 @@ function dispatchNotification(
     })
     void fetch(webhookUrl.trim(), {
       method: 'POST',
-      mode: 'cors',
+      mode: 'no-cors',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
       body,
